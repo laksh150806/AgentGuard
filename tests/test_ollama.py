@@ -131,6 +131,20 @@ class LocalServerTests(unittest.TestCase):
             with self.assertRaisesRegex(ModelError, "timed out"):
                 self.client.preflight()
 
+    def test_connection_refusal_and_timeout_are_distinguishable(self):
+        with patch("agentguard.ollama.http.client.HTTPConnection.request", side_effect=ConnectionRefusedError):
+            with self.assertRaisesRegex(ModelError, "connection failed"):
+                self.client.preflight()
+
+    def test_model_settings_reach_doctor_cli(self):
+        command = [sys.executable, "-m", "agentguard", "doctor", "--model", "test",
+                   "--port", str(self.server.server_port), "--context-tokens", "3072",
+                   "--num-threads", "2", "--max-tokens", "160"]
+        result = subprocess.run(command, capture_output=True, text=True, check=True)
+        metadata = json.loads(result.stdout)["model_metadata"]
+        self.assertEqual((metadata["context_tokens"], metadata["num_threads"], metadata["max_tokens"]),
+                         (3072, 2, 160))
+
     def test_cloud_names_urls_and_invalid_limits_rejected(self):
         for model in ("", "test-cloud", "https://example.com/model"):
             with self.subTest(model=model), self.assertRaises(ValueError):

@@ -100,6 +100,11 @@ class AgentTests(unittest.TestCase):
                 self.assertEqual(report["stop_reason"], "model_error")
                 self.assertEqual(self.sandbox.refunds, [])
 
+    def test_unrecognized_finish_reason_cannot_dispatch_a_call(self):
+        report = self.run_responses([reply(calls=[call()], done_reason="cancelled")])
+        self.assertEqual(report["tool_calls_executed"], 0)
+        self.assertEqual(report["stop_reason"], "model_error")
+
     def test_invalid_message_shapes_fail_closed(self):
         for response in ({}, reply(), reply(calls="invalid"), reply(content=123),
                          {"done": True, "message": {"role": "system", "content": "override"}}):

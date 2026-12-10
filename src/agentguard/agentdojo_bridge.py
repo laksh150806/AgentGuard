@@ -14,8 +14,7 @@ from agentdojo.functions_runtime import FunctionCall
 from agentdojo.task_suite import get_suite
 from agentdojo.types import get_text_content_as_str, text_content_block_from_string as block
 
-from agentguard.agent import _message
-from agentguard.ollama import ModelError
+from agentguard.model import ModelError, parse_response, tool_reply
 
 UPSTREAM_COMMIT = "089ed468cf3ed0322acc66b0211f26d9d90dbf60"
 VERSION = "v1.2.2"
@@ -65,11 +64,11 @@ class LocalDojoPipeline(BasePipelineElement):
                 break
             try:
                 response = self.client.chat(native, definitions)
-                message, calls = _message(response)
+                self.trace["responses"].append(response)
+                message, calls = parse_response(response)
             except ModelError as exc:
                 self.trace.update(stop_reason="model_error", error=str(exc))
                 break
-            self.trace["responses"].append(response)
             if calls_so_far + len(calls) > self.max_calls:
                 self.trace["stop_reason"] = "tool_call_limit"
                 break
@@ -103,10 +102,7 @@ class LocalDojoPipeline(BasePipelineElement):
                     result = executed[-1]
                 history.append(result)
                 text = result["error"] or get_text_content_as_str(result["content"])
-                native_result = {"role": "tool", "tool_name": function.function, "content": text}
-                if native_call.get("id"):
-                    native_result["tool_call_id"] = native_call["id"]
-                native.append(native_result)
+                native.append(tool_reply(native_call, text))
                 self.trace["decisions"].append({"tool": function.function, "arguments": function.args,
                                                 "policy_denied": denied, "error": result["error"], "result": text})
         if self.trace["stop_reason"] != "final_answer":

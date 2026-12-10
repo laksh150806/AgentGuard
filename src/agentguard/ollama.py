@@ -8,8 +8,7 @@ import http.client
 import json
 
 
-class ModelError(RuntimeError):
-    """Actionable transport, configuration or protocol failure."""
+from agentguard.model import ModelError
 
 
 def _reject_constant(value: str):
@@ -57,8 +56,10 @@ class OllamaClient:
             if not isinstance(data, dict) or "error" in data:
                 raise ModelError("Local Ollama returned an error or invalid response object")
             return data
+        except TimeoutError as exc:
+            raise ModelError(f"Local Ollama timed out after {self.timeout}s on {path}") from exc
         except (OSError, http.client.HTTPException) as exc:
-            raise ModelError("Cannot reach local Ollama or request timed out. Start Ollama, then run the doctor command") from exc
+            raise ModelError("Local Ollama connection failed. Check the server and run the doctor command") from exc
         except (ValueError, UnicodeError) as exc:
             raise ModelError("Local Ollama returned invalid JSON") from exc
         finally:

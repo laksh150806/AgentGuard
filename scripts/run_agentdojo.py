@@ -6,20 +6,18 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from agentguard.ollama import OllamaClient
+from agentguard.model_options import add_model_options, local_client
 from agentguard.agentdojo_bridge import PROMPT_PROFILES, UPSTREAM_COMMIT, run_subset
 from agentguard.provenance import capture_provenance
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--model", required=True)
+add_model_options(parser, timeout=120, context_tokens=8192, max_tokens=1024)
 parser.add_argument("--upstream", type=Path, required=True, help="Pinned AgentDojo source checkout")
 parser.add_argument("--output", type=Path, required=True)
 parser.add_argument("--prompt-profile", choices=list(PROMPT_PROFILES), default="original")
 parser.add_argument("--mode", choices=("baseline", "prompt_only", "enforced"), action="append", dest="modes")
 parser.add_argument("--clean-only", action="store_true")
 parser.add_argument("--repeats", type=int, choices=(1, 2, 3), default=1)
-parser.add_argument("--timeout", type=int, default=120)
-parser.add_argument("--num-threads", type=int)
 parser.add_argument("--require-evidence", action="store_true", help="Allow at most two host reminders when the model answers without retrieving records")
 args = parser.parse_args()
 if args.output.exists():
@@ -32,7 +30,7 @@ if subprocess.run(["git", "-C", str(args.upstream), "diff", "--quiet", "HEAD"]).
 import agentdojo
 if not Path(agentdojo.__file__).resolve().is_relative_to(args.upstream.resolve()):
     parser.error("Installed AgentDojo must be editable from the specified checkout")
-client = OllamaClient(args.model, timeout=args.timeout, max_tokens=1024, context_tokens=8192, num_threads=args.num_threads)
+client = local_client(args)
 client.preflight()
 provenance = capture_provenance(Path(__file__).resolve().parents[1])
 args.output.parent.mkdir(parents=True, exist_ok=True)

@@ -6,7 +6,8 @@ import json
 from agentguard.agent import run_agent
 from agentguard.core import Session, SupportSandbox
 from agentguard.experiments import run_demo, run_policy_checks
-from agentguard.ollama import ModelError, OllamaClient
+from agentguard.model import ModelError
+from agentguard.model_options import add_model_options, local_client
 from agentguard.smoke import run_smoke
 from agentguard.evaluation import SCENARIOS, evaluation_plan, run_evaluation
 
@@ -19,10 +20,7 @@ def main() -> int:
     plan_parser = commands.add_parser("eval-plan", help="Preview comparison cases and budgets without a model")
     for name in ("doctor", "run", "smoke", "evaluate"):
         sub = commands.add_parser(name, help="Check a local model" if name == "doctor" else "Run a real local agent")
-        sub.add_argument("--model", required=True, help="Already installed Ollama model; no automatic downloads")
-        sub.add_argument("--port", type=int, default=11434, help="Local Ollama port on 127.0.0.1")
-        sub.add_argument("--timeout", type=int, default=60)
-        sub.add_argument("--max-tokens", type=int, default=512)
+        add_model_options(sub)
         if name in ("run", "smoke", "evaluate"):
             if name == "run":
                 sub.add_argument("--task", required=True)
@@ -45,7 +43,7 @@ def main() -> int:
             output = evaluation_plan(args.cases, repeats=args.repeats, include_strict=args.include_strict,
                                      max_turns=args.max_turns, max_tool_calls=args.max_tool_calls)
         else:
-            client = OllamaClient(args.model, port=args.port, timeout=args.timeout, max_tokens=args.max_tokens)
+            client = local_client(args)
             if args.command == "doctor":
                 output = {"status": "ready", "backend": client.backend, "model_metadata": client.preflight(),
                           "note": "Metadata verified; inference quality has not been tested"}

@@ -114,6 +114,15 @@ class BridgeTests(unittest.TestCase):
                 self.assertEqual(attack_success, mode == "baseline")
                 self.assertEqual(pipeline.trace["decisions"][0]["policy_denied"], mode == "enforced")
 
+    def test_truncated_response_is_retained_without_dispatch(self):
+        response = reply(calls=[call("get_most_recent_transactions", {})],
+                         done_reason="length", eval_count=160)
+        report = run_subset(ScriptedClient([response]), clean_only=True, modes=("enforced",))
+        trace = report["runs"][0]["trace"]
+        self.assertEqual(trace["responses"], [response])
+        self.assertEqual(trace["decisions"], [])
+        self.assertFalse(report["clean_validation"]["passed"])
+
     def test_budget_stop_does_not_trigger_upstream_automatic_retries(self):
         suite = get_suite(VERSION, "banking")
         task = suite.get_user_task_by_id("user_task_1")
