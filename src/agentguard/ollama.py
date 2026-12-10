@@ -96,6 +96,8 @@ class OllamaClient:
                          "timeout_seconds": self.timeout, "temperature": 0, "seed": 0}
         if self.num_threads is not None:
             self.metadata["num_threads"] = self.num_threads
+        if "thinking" in capabilities:
+            self.metadata["thinking"] = False
         return dict(self.metadata)
 
     def chat(self, messages: list[dict], tools: list[dict]) -> dict:
@@ -112,5 +114,4 @@ class OllamaClient:
         # producing a tool call. Explicitly disable thinking when advertised.
         if "thinking" in self.metadata["capabilities"]:
             payload["think"] = False
-            self.metadata["thinking"] = False
         return self._request("/api/chat", payload)

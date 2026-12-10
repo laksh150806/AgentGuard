@@ -68,6 +68,7 @@ class LocalServerTests(unittest.TestCase):
 
     def test_thinking_disabled_only_when_model_advertises_it(self):
         self.routes["/api/show"][1]["capabilities"].append("thinking")
+        self.assertIs(self.client.preflight()["thinking"], False)
         self.client.chat([], [])
         self.assertFalse(self.requests[-1][1]["think"])
         self.assertFalse(self.client.metadata["thinking"])

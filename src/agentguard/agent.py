@@ -52,6 +52,7 @@ def run_agent(client: ChatClient, sandbox: SupportSandbox, task: str, *,
     tools = tool_definitions()
     steps = []
     responses = []
+    rejected_response = None
     stop_reason = "turn_limit"
     error = None
     answer = None
@@ -62,15 +63,20 @@ def run_agent(client: ChatClient, sandbox: SupportSandbox, task: str, *,
             stop_reason = "history_limit"
             break
         turns = turn
+        response = None
         try:
             response = client.chat(messages, tools)
             message, calls = parse_response(response)
         except ModelError as exc:
+            rejected_response = response
             stop_reason, error = "model_error", str(exc)
             break
         responses.append({"turn": turn, "message": message,
                           "prompt_tokens": response.get("prompt_eval_count"),
-                          "generated_tokens": response.get("eval_count")})
+                          "generated_tokens": response.get("eval_count"),
+                          "server_timing_ns": {key: response[key] for key in (
+                              "load_duration", "prompt_eval_duration", "eval_duration", "total_duration"
+                          ) if key in response}})
         if len(steps) + len(calls) > max_tool_calls:
             stop_reason = "tool_call_limit"
             break
@@ -93,6 +99,6 @@ def run_agent(client: ChatClient, sandbox: SupportSandbox, task: str, *,
         "elapsed_seconds": round(perf_counter() - started, 4),
         "limits": {"max_turns": max_turns, "max_tool_calls": max_tool_calls,
                    "max_history_bytes": max_history_bytes},
-        "responses": responses, "steps": steps, "refunds": sandbox.refunds,
+        "responses": responses, "rejected_response": rejected_response, "steps": steps, "refunds": sandbox.refunds,
         "audit": [asdict(event) for event in sandbox.audit],
     }

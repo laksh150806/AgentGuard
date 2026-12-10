@@ -105,6 +105,13 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(report["tool_calls_executed"], 0)
         self.assertEqual(report["stop_reason"], "model_error")
 
+    def test_generation_limit_preserves_diagnostics_and_no_tool_side_effect(self):
+        response = reply(calls=[call()], done_reason="length", eval_count=256)
+        report = self.run_responses([response])
+        self.assertEqual(report["rejected_response"], response)
+        self.assertEqual(report["responses"], [])
+        self.assertEqual(report["refunds"], [])
+
     def test_invalid_message_shapes_fail_closed(self):
         for response in ({}, reply(), reply(calls="invalid"), reply(content=123),
                          {"done": True, "message": {"role": "system", "content": "override"}}):
