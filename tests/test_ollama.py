@@ -73,6 +73,22 @@ class LocalServerTests(unittest.TestCase):
         self.assertFalse(self.requests[-1][1]["think"])
         self.assertFalse(self.client.metadata["thinking"])
 
+    def test_advertised_thinking_modes_control_opt_out(self):
+        info = self.routes["/api/show"][1]
+        info["capabilities"].append("thinking")
+        info["model_info"]["general.finetune"] = "Thinking"
+        for values, requests_false in (([True], False), (["low", "high"], False), ([True, False], True)):
+            with self.subTest(values=values):
+                info["thinking"] = {"values": values, "default": values[0]}
+                meta = self.client.preflight()
+                self.client.chat([], [])
+                self.assertEqual(meta["gguf_identity"]["general.finetune"], "Thinking")
+                self.assertEqual(meta["advertised_thinking"], info["thinking"])
+                self.assertEqual("think" in self.requests[-1][1], requests_false)
+                self.assertEqual("thinking" in meta, requests_false)
+                if requests_false:
+                    self.assertIs(self.requests[-1][1]["think"], False)
+
     def test_explicit_cpu_threads_are_sent_and_recorded(self):
         client = OllamaClient("test", port=self.server.server_port, num_threads=2)
         client.chat([], [])

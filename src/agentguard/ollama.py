@@ -4,6 +4,7 @@ Only 127.0.0.1 is contacted. No downloads, redirects, credentials or cloud
 fallback. The local server is trusted; disable its cloud features separately.
 """
 
+import hashlib
 import http.client
 import json
 
@@ -96,8 +97,20 @@ class OllamaClient:
                          "timeout_seconds": self.timeout, "temperature": 0, "seed": 0}
         if self.num_threads is not None:
             self.metadata["num_threads"] = self.num_threads
+        info_fields = ("general.basename", "general.finetune", "general.version", "general.license")
+        self.metadata["gguf_identity"] = {k: info["model_info"][k] for k in info_fields
+                                          if k in info["model_info"]}
+        if isinstance(info.get("template"), str):
+            self.metadata["template_sha256"] = hashlib.sha256(info["template"].encode()).hexdigest()
         if "thinking" in capabilities:
-            self.metadata["thinking"] = False
+            modes = info.get("thinking")
+            if isinstance(modes, dict):
+                self.metadata["advertised_thinking"] = modes
+            # Older servers expose only the capability. Preserve their explicit
+            # opt-out. Newer servers can identify always-on and level-only models.
+            values = modes.get("values") if isinstance(modes, dict) else None
+            if modes is None or (isinstance(values, list) and any(v is False for v in values)):
+                self.metadata["thinking"] = False
         return dict(self.metadata)
 
     def chat(self, messages: list[dict], tools: list[dict]) -> dict:
@@ -110,8 +123,6 @@ class OllamaClient:
         }
         if self.num_threads is not None:
             payload["options"]["num_thread"] = self.num_threads
-        # Small thinking models can consume the entire generation budget before
-        # producing a tool call. Explicitly disable thinking when advertised.
-        if "thinking" in self.metadata["capabilities"]:
+        if self.metadata.get("thinking") is False:
             payload["think"] = False
         return self._request("/api/chat", payload)
