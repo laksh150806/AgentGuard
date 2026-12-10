@@ -7,6 +7,7 @@ fallback. The local server is trusted; disable its cloud features separately.
 import hashlib
 import http.client
 import json
+import re
 
 
 from agentguard.model import ModelError
@@ -21,7 +22,8 @@ class OllamaClient:
     max_response_bytes = 2 * 1024 * 1024
 
     def __init__(self, model: str, *, port: int = 11434, timeout: int = 60,
-                 max_tokens: int = 512, context_tokens: int = 4096, num_threads: int | None = None):
+                 max_tokens: int = 512, context_tokens: int = 4096, num_threads: int | None = None,
+                 expected_digest: str | None = None):
         if not isinstance(model, str) or not model.strip() or len(model) > 200:
             raise ValueError("Supply an installed local model name with --model")
         if "cloud" in model.casefold() or "://" in model:
@@ -30,6 +32,11 @@ class OllamaClient:
                                      ("max_tokens", max_tokens, 2048), ("context_tokens", context_tokens, 8192)):
             if type(value) is not int or not 1 <= value <= maximum:
                 raise ValueError(f"{name} must be an integer between 1 and {maximum}")
+        if expected_digest is not None and (
+            not isinstance(expected_digest, str) or not re.fullmatch(r"[a-fA-F0-9]{64}", expected_digest)
+        ):
+            raise ValueError("--model-digest must be a 64-character SHA-256 manifest digest")
+        self.expected_digest = expected_digest.lower() if expected_digest else None
         self.model = model
         self.port = port
         self.timeout = timeout
@@ -77,6 +84,8 @@ class OllamaClient:
         installed = next((row for row in tags if row.get("name") in names), None)
         if installed is None:
             raise ModelError("Model is not installed locally. Choose a name from 'ollama list'; no download was attempted")
+        if self.expected_digest is not None and installed.get("digest") != self.expected_digest:
+            raise ModelError("Installed model digest differs from --model-digest; preflight stopped")
         info = self._request("/api/show", {"model": installed["name"]})
         if any(row.get(key) for row in (installed, info) for key in ("remote_host", "remote_model")):
             raise ModelError("Remote-backed Ollama models are disabled, including local aliases")

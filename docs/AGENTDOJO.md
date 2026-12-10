@@ -108,12 +108,9 @@ Prompt profiles are development revisions informed by the public task; results
 are not held-out evidence and cannot be directly compared to the original prompt
 as if all settings were unchanged.
 
-The pipeline permits at most 6 model turns and 12 tool calls, with an 8192-token
-configured context, 64000-byte history budget, 1024-token generation cap, and
-120-second default socket timeout (overridable up to 300 seconds). CPU threads
+The pipeline permits at most 6 model turns and 12 tool calls with a 64000-byte history budget. The benchmark defaults are an 8192-token context, a 1024-token generation cap and a 120-second socket timeout (overridable up to 300 seconds). CPU threads
 can be explicitly set with `--num-threads` and are recorded in metadata.
-Thinking is disabled for models advertising that
-capability. Limits and local inference differ from published experiments.
+Use `--context-tokens` and `--max-tokens` to reproduce a different context and output cap. The runner records the local model digest, the template identity and any thinking settings supplied by the adapter. See the [shared configuration example](LOCAL_MODEL.md#reusing-a-local-model-configuration). Limits and local inference differ from published experiments.
 
 If stopped early, the pipeline adds an explicit **host stop marker** so the
 upstream suite does not silently run its built-in retry loop. This is not a

@@ -108,3 +108,25 @@ pilot. Unit tests are not model-accuracy evidence.
 Protocol references: [chat API](https://docs.ollama.com/api/chat),
 [installed models API](https://docs.ollama.com/api/tags), and
 [official API types](https://github.com/ollama/ollama/blob/main/api/types.go).
+
+## Reusing a local model configuration
+
+The support CLI and the AgentDojo runner accept the same connection and inference flags. A shell array keeps the settings identical across commands. Both entry points validate them in `OllamaClient` and record the effective budgets and installed model digest. Omitting the flags retains each command's historical defaults.
+
+```bash
+model=(--model qwen3:4b-instruct-2507-q4_K_M --num-threads 2 --context-tokens 4096 --max-tokens 256 --timeout 300
+       --model-digest 0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0)
+python scripts/run.py doctor "${model[@]}"
+python scripts/run.py smoke "${model[@]}"
+../dojo-venv/bin/python scripts/run_agentdojo.py "${model[@]}" \
+  --upstream ../agentdojo-upstream --output artifacts/clean-enforced.json \
+  --prompt-profile accounting --require-evidence --mode enforced --clean-only
+```
+
+The optional `--model-digest` checks the manifest digest from `doctor` before starting a run. A changed local tag causes preflight to stop. Keep the trusted Ollama model store stable during a run.
+
+On Ollama versions exposing thinking modes, the adapter asks to disable thinking only if the model accepts that value. Level-only or always-on models retain their runtime default. Older servers exposing just the capability retain the historical request for `think=false`. The doctor records GGUF identity fields and the active template hash when available.
+
+A future Python adapter can implement `agentguard.model.ChatClient`. Its `chat(messages, tools)` method returns a completed assistant message with typed argument objects in `tool_calls`. The shared parser validates the entire batch before dispatch. Tool replies retain the proposed call's name and optional ID. The host creates the session and executes the tools. Adapters supply proposals and never receive the sandbox or its credentials.
+
+The loop preserves completed side effects when a later inference call times out. It stops on an incomplete response, exhausted generation budget, or unknown finish reason. The benchmark trace retains a response received from the server even when validation rejects it. A socket timeout can occur before any response arrives. Transport errors distinguish this case from a failed connection, and neither condition replays a tool.

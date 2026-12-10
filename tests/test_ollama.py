@@ -98,6 +98,17 @@ class LocalServerTests(unittest.TestCase):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 OllamaClient("test", num_threads=invalid)
 
+    def test_digest_pin_fails_before_inference_if_a_tag_changes(self):
+        self.routes["/api/tags"][1]["models"][0]["digest"] = "a" * 64
+        def client(pin):
+            return OllamaClient("test", port=self.server.server_port, expected_digest=pin)
+        with self.assertRaisesRegex(ModelError, "differs"):
+            client("b" * 64).chat([], [])
+        self.assertEqual([path for path, _ in self.requests], ["/api/tags"])
+        self.assertEqual(client("A" * 64).preflight()["digest"], "a" * 64)
+        with self.assertRaisesRegex(ValueError, "SHA-256"):
+            client("not-a-digest")
+
     def test_missing_model_does_not_download_or_infer(self):
         self.routes["/api/tags"] = (200, {"models": []})
         with self.assertRaisesRegex(ModelError, "not installed"):
