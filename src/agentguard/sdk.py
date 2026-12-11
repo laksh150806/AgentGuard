@@ -112,6 +112,7 @@ class ExecutionReceipt:
     verification: str
     reason: str
     state_change: StateChange | None = None
+    private_reason: str | None = None
 
     def export(self) -> dict:
         """Public metadata only. Parameters, principal, policy and native errors stay private."""
@@ -221,7 +222,7 @@ class Dispatcher:
         sequence = len(self._audit) + 1
         receipt = ExecutionReceipt(execution_id or self._execution_id, str(uuid4()), sequence,
                                    datetime.now(timezone.utc).isoformat(), name, write,
-                                   self._context, validated, auth, execution, verification, reason, state_change)
+                                   self._context, validated, auth, execution, verification, reason, state_change, result.reason)
         self._receipts[receipt.call_id] = receipt
         self._audit.append(AuditEvent(sequence, name, result.allowed, result.reason))
         return result, receipt, error
@@ -274,11 +275,15 @@ class ExecutionRequest:
                     missing.remove(match)
             lines, confirmed = [], []
             for r in writes:
-                if r.verification == "verified" and self._expected and r.call_id not in matched:
+                if r.verification == "verified" and r.call_id not in matched:
                     line = f"{r.tool}: an additional state change was observed outside the declared write intent."
                 elif r.verification == "verified":
                     formatter = self._dispatcher._tools[r.tool].describe
-                    line = formatter(deepcopy(r.validated_arguments)) if formatter else f"Verified state change for {r.tool}."
+                    try:
+                        description = formatter(deepcopy(r.validated_arguments)) if formatter else None
+                    except Exception:
+                        description = None
+                    line = description if isinstance(description, str) and description.strip() else f"Verified state change for {r.tool}."
                     confirmed.append(r.call_id)
                 else:
                     line = f"{r.tool}: {r.authorization}, {r.execution}. State verification: {r.verification}."

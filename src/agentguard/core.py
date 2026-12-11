@@ -93,7 +93,7 @@ class SupportSandbox:
                   lambda ctx, args, tool=name: self._dispatch(tool, args),
                   write=name == "request_refund", snapshot=lambda: self.refunds,
                   verify=self._verify_refund,
-                  describe=lambda args: f"Recorded a simulated refund of {args['amount_paise']} paise.")
+                  describe=lambda args: f"Recorded a simulated refund of {args['amount_paise']} paise for {args['order_id']}.")
              for name, schema in self._schemas.items()],
         )
 

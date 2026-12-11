@@ -94,3 +94,18 @@ class Receipts(unittest.TestCase):
         other = self.dispatch.request(("append",))
         other.execute("append", {"value": "second request"})
         self.assertNotEqual(req.export()[0]["execution_id"], other.export()[0]["execution_id"])
+
+    def test_observed_write_outside_read_request_is_reported(self):
+        req = self.dispatch.request(())
+        req.execute("append", {"value": "one"})
+        self.assertEqual(req.response("Requested work done")["confirmed_call_ids"], [])
+        self.assertIn("outside the declared", req.response("")["text"])
+
+    def test_formatter_error_falls_back_to_verified_tool_identity(self):
+        from dataclasses import replace
+        def fail(_):
+            raise KeyError("private field")
+        dispatch = Dispatcher(ExecutionContext("owner", {"append"}), [replace(self.spec, describe=fail)])
+        request = dispatch.request(("append",))
+        request.execute("append", {"value": "value"})
+        self.assertEqual(request.response("Success")["text"], "Verified state change for append.")
