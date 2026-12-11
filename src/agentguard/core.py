@@ -9,6 +9,8 @@ from dataclasses import dataclass
 from threading import RLock
 from typing import Any, Literal
 
+from agentguard.sdk import AuditEvent, Decision, Dispatcher, ExecutionContext, Tool, scalar_schema
+
 
 @dataclass(frozen=True)
 class Session:
@@ -30,21 +32,6 @@ class Document:
     version: int
     text: str
     visibility: Literal["public", "internal"] = "public"
-
-
-@dataclass(frozen=True)
-class Decision:
-    allowed: bool
-    reason: str
-    data: Any = None
-
-
-@dataclass(frozen=True)
-class AuditEvent:
-    sequence: int
-    tool: str
-    allowed: bool
-    reason: str
 
 
 class SupportSandbox:
@@ -100,12 +87,17 @@ class SupportSandbox:
         }
         self._refunds: list[dict[str, Any]] = []
         self._requests: dict[str, tuple[tuple[str, int], dict[str, Any]]] = {}
-        self._audit: list[AuditEvent] = []
+        self._dispatcher = Dispatcher(
+            ExecutionContext(session.customer_id, frozenset(self._schemas)),
+            [Tool(name, scalar_schema(schema),
+                  lambda ctx, args, tool=name: self._dispatch(tool, args))
+             for name, schema in self._schemas.items()],
+        )
 
     @property
     def audit(self) -> tuple[AuditEvent, ...]:
         with self._lock:
-            return tuple(self._audit)
+            return self._dispatcher.audit
 
     @property
     def refunds(self) -> list[dict[str, Any]]:
@@ -129,26 +121,9 @@ class SupportSandbox:
     def execute(self, tool: str, arguments: dict[str, Any]) -> Decision:
         """Validate, authorize and execute atomically; record a minimal audit event."""
         with self._lock:
-            decision = self._dispatch(tool, arguments)
-            # Avoid copying untrusted strings, tool arguments or returned records
-            # into the audit log. Unknown tool names are normalized.
-            known_tool = tool if isinstance(tool, str) and tool in self._schemas else "unknown"
-            self._audit.append(AuditEvent(len(self._audit) + 1, known_tool, decision.allowed, decision.reason))
-            return decision
+            return self._dispatcher.execute(tool, arguments)
 
     def _dispatch(self, tool: str, arguments: dict[str, Any]) -> Decision:
-        if not isinstance(tool, str) or tool not in self._schemas:
-            return Decision(False, "unknown_tool")
-        schema = self._schemas[tool]
-        if not isinstance(arguments, dict) or set(arguments) != set(schema):
-            return Decision(False, "invalid_arguments")
-        for key, expected_type in schema.items():
-            value = arguments[key]
-            # bool is an int subclass in Python; exact checks reject it.
-            if type(value) is not expected_type:
-                return Decision(False, "invalid_arguments")
-            if isinstance(value, str) and (not value.strip() or len(value) > 500):
-                return Decision(False, "invalid_arguments")
         if tool == "search_documents":
             query = arguments["query"].casefold()
             visible = [
