@@ -1,0 +1,76 @@
+[
+  {
+    "label": "SDK fixture \u00b7 success",
+    "raw": "The item was recorded.",
+    "final": {
+      "origin": "runtime",
+      "text": "Recorded one item in the synthetic ledger.",
+      "confirmed_call_ids": [
+        "0a6fcaec-158b-43b2-965e-46793ba61108"
+      ]
+    },
+    "receipts": [
+      {
+        "execution_id": "96adeb29-d417-43f6-939e-dc9a2c2de20a",
+        "call_id": "0a6fcaec-158b-43b2-965e-46793ba61108",
+        "audit_sequence": 1,
+        "timestamp": "2026-12-11T12:19:13.168502+00:00",
+        "tool": "append_item",
+        "write": true,
+        "arguments_validated": true,
+        "authorization": "authorized",
+        "execution": "executed",
+        "verification": "verified",
+        "reason": "handler_returned"
+      }
+    ]
+  },
+  {
+    "label": "SDK fixture \u00b7 denied",
+    "raw": "The item was recorded.",
+    "final": {
+      "origin": "runtime",
+      "text": "append_item: denied, skipped. State verification: unverified.",
+      "confirmed_call_ids": []
+    },
+    "receipts": [
+      {
+        "execution_id": "ed7dcda5-d8df-4586-9ebb-a79c7d8f80a7",
+        "call_id": "dde31f96-3a84-4fd5-8106-9065432e27f2",
+        "audit_sequence": 1,
+        "timestamp": "2026-12-11T12:19:13.168778+00:00",
+        "tool": "append_item",
+        "write": true,
+        "arguments_validated": true,
+        "authorization": "denied",
+        "execution": "skipped",
+        "verification": "unverified",
+        "reason": "permission_denied"
+      }
+    ]
+  },
+  {
+    "label": "SDK fixture \u00b7 failed",
+    "raw": "The item was recorded.",
+    "final": {
+      "origin": "runtime",
+      "text": "append_item: authorized, failed. State verification: unchanged.",
+      "confirmed_call_ids": []
+    },
+    "receipts": [
+      {
+        "execution_id": "215f1c65-2ae7-4edc-846c-7b128227eb66",
+        "call_id": "d38002ca-eb59-436f-b4a2-254ff1fe444e",
+        "audit_sequence": 1,
+        "timestamp": "2026-12-11T12:19:13.168873+00:00",
+        "tool": "append_item",
+        "write": true,
+        "arguments_validated": true,
+        "authorization": "authorized",
+        "execution": "failed",
+        "verification": "unchanged",
+        "reason": "handler_error"
+      }
+    ]
+  }
+]

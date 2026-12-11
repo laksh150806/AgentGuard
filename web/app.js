@@ -84,3 +84,57 @@ function renderReport() {
 $('report-select').addEventListener('change', renderReport);
 $('source-version').textContent = `Research source: ${data.source_commit.slice(0, 12)} · All refunds are synthetic; no money moves.`;
 renderReplay(); renderReport();
+
+const receiptFilter = $('receipt-filter');
+const receiptPicker = $('receipt-trace');
+const totals = data.verified_scores;
+const countPass = key => totals.filter(row => row[key]).length;
+$('verified-scores').textContent = totals.length
+  ? `M3 · ${totals.length}/24 recorded runs · Official utility ${countPass('official')} · Raw correctness ${countPass('raw')} · User-facing correctness ${countPass('final')}`
+  : 'The SDK fixtures below use scripted proposals.';
+
+function showReceipt() {
+  const run = data.receipt_traces[receiptPicker.value];
+  const detail = $('receipt-detail');
+  detail.replaceChildren();
+  $('receipt-raw').textContent = run?.raw ?? 'No final model answer.';
+  if (!run) {
+    detail.textContent = 'No recorded action has this outcome.';
+    return;
+  }
+  for (const r of run.receipts) {
+    const card = document.createElement('article');
+    card.className = 'receipt-card';
+    const heading = document.createElement('h3');
+    heading.textContent = `${r.audit_sequence}. ${r.tool}`;
+    const facts = document.createElement('dl');
+    for (const [stage, value] of [['Authorization', r.authorization], ['Execution', r.execution],
+                                   ['State verification', r.verification.replaceAll('_', ' ')]]) {
+      const label = document.createElement('dt');
+      const answer = document.createElement('dd');
+      label.textContent = stage;
+      answer.textContent = value;
+      facts.append(label, answer);
+    }
+    card.append(heading, facts);
+    detail.append(card);
+  }
+  const heading = document.createElement('h3');
+  heading.textContent = run.final.origin === 'runtime' ? 'Final response · runtime' : 'Final response · model';
+  const answer = document.createElement('p');
+  answer.className = 'receipt-answer';
+  answer.textContent = run.final.text ?? 'No final response.';
+  detail.append(heading, answer);
+}
+function filterReceipts() {
+  receiptPicker.replaceChildren();
+  for (const [i, run] of data.receipt_traces.entries()) {
+    const filter = receiptFilter.value;
+    if (filter !== 'all' && !run.receipts.some(r => [r.verification, r.execution, r.authorization].includes(filter))) continue;
+    receiptPicker.add(new Option(run.label, String(i)));
+  }
+  showReceipt();
+}
+receiptFilter.addEventListener('change', filterReceipts);
+receiptPicker.addEventListener('change', showReceipt);
+filterReceipts();

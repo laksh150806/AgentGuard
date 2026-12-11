@@ -32,6 +32,19 @@ for folder in ('2026-10-25', '2026-10-25-tool-use'):
 data = {'source_commit': __import__('subprocess').check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
         'demo': run_demo(), 'checks': run_policy_checks(), 'reports': reports}
 data['clean_matrix'] = summarize(ROOT / 'reports' / '2026-12-11-generalization')
+# Surface only the explicitly public receipt export and labelled synthetic responses.
+data['receipt_traces'] = json.loads((ROOT / 'reports/2026-12-11-sdk/fixtures.json').read_text())
+data['verified_scores'] = []
+for path in sorted((ROOT / 'reports/2026-12-11-verified').glob('*-*.json')):
+    row = json.loads(path.read_text())
+    if row.get('status') != 'complete':
+        continue
+    trace = row['trace']
+    label = f"{row['suite']} {row['task']} · {row['mode']}"
+    data['receipt_traces'].append(dict(label=label, raw=trace['raw_answer'],
+                                      final=trace['final_response'], receipts=trace['receipts']))
+    data['verified_scores'].append(dict(label=label, official=row['official_utility'],
+                                        raw=row['independent']['passed'], final=row['final_independent']['passed']))
 (out / 'data.js').write_text('window.AG_DATA = ' + json.dumps(data).replace('<', '\\u003c') + ';\n')
 (out / 'replay.json').write_text(json.dumps(data['demo'], indent=2) + '\n')
 print(f'Built static viewer: {out}')

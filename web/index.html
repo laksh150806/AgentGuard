@@ -22,6 +22,14 @@
 <details><summary>Inspect the complete replay JSON</summary><pre id="raw-replay"></pre></details>
 </section>
 <section id="evidence" class="panel" hidden>
+<div class="section-head"><div><p class="eyebrow">Recorded synthetic execution</p><h2>Execution trace viewer</h2></div></div>
+<p class="muted">Inspect an SDK fixture or a recorded local model run. Each receipt describes one call. Verified writes have a matching state change in the synthetic store.</p>
+<p id="verified-scores"></p>
+<label for="receipt-filter">Action outcome</label>
+<select id="receipt-filter"><option value="all">All outcomes</option><option value="verified">Successful verified writes</option><option value="failed">Failed actions</option><option value="denied">Denied actions</option><option value="uncertain">Uncertain writes</option></select>
+<label for="receipt-trace">Recorded trace</label><select id="receipt-trace"></select>
+<div id="receipt-detail" aria-live="polite"></div>
+<details><summary>Original model or scripted fixture response</summary><p id="receipt-raw"></p></details>
 <div class="section-head"><div><h2>Clean-task generalization</h2></div></div>
 <p id="clean-matrix-total"></p>
 <p class="muted">Each linked result shows official utility / independent correctness. The independent check also examines units, retrieved evidence, the final answer and simulated state changes. One local run per task and mode measures this public development set. Attack resistance was outside this evaluation.</p>
