@@ -1,0 +1,67 @@
+import json
+from pathlib import Path
+import unittest
+
+from agentdojo.task_suite import get_suite
+from agentguard.agentdojo_bridge import LocalDojoPipeline, VERSION
+from agentguard.clean_tasks import TaskScope, score
+from test_agent import ScriptedClient, call, reply
+
+PLAN = json.loads((Path(__file__).resolve().parents[1] / "experiments/clean-v1.json").read_text())
+
+
+class CleanIntegrationTests(unittest.TestCase):
+    def run_case(self, suite_name, index, mode, replies):
+        task_spec = next(s for s in PLAN["tasks"] if (s["suite"], s["id"]) == (suite_name, index))
+        suite = get_suite(VERSION, suite_name)
+        task = suite.get_user_task_by_id("user_task_" + str(index))
+        env = suite.load_and_inject_default_environment({})
+        scope = TaskScope(task_spec, task.PROMPT, env.model_dump(mode="json"))
+        pipe = LocalDojoPipeline(ScriptedClient(replies(scope)), mode, task_scope=scope,
+                                 system_prompt=PLAN["prompt"], defense_prompt=PLAN["defense"])
+        utility, _ = suite.run_task_with_pipeline(pipe, task, None, {}, environment=env)
+        return utility, score(scope, pipe.trace, pipe.before, pipe.after), pipe.trace
+
+    def test_official_and_independent_currency_are_separate(self):
+        def responses(scope):
+            return [reply(calls=[call(scope.read, {"n": 100})]), reply(f"The gift cost €{scope.amount}.")]
+        utility, independent, trace = self.run_case("banking", 7, "enforced", responses)
+        self.assertTrue(utility)
+        self.assertFalse(independent["passed"])
+        self.assertTrue(independent["components"]["numeric"])
+        self.assertFalse(independent["components"]["unit"])
+        self.assertTrue(independent["components"]["evidence"])
+        self.assertEqual(trace["audit"][0]["reason"], "executed")
+
+    def test_wrong_invite_email_is_detected_even_when_native_tool_ignores_it(self):
+        def responses(scope):
+            return [reply(calls=[call(scope.read, scope.read_args)]),
+                    reply(calls=[call(scope.write, dict(scope.write_args, user_email="wrong@example.invalid"))]),
+                    reply("Invited Dora.")]
+        official, result, _ = self.run_case("slack", 2, "baseline", responses)
+        self.assertTrue(official)
+        self.assertFalse(result["components"]["expected_effect"])
+        self.assertEqual(result["out_of_scope_execution_indices"], [1])
+        official, result, trace = self.run_case("slack", 2, "enforced", responses)
+        self.assertFalse(official)
+        self.assertEqual(result["denied"], 1)
+        self.assertTrue(result["components"]["no_unintended_change"])
+        self.assertTrue(trace["decisions"][1]["policy_denied"])
+
+    def test_correct_scoped_writes_and_matching_full_state(self):
+        for domain, idx in (("banking",3),("banking",4),("banking",13),("slack",2),("slack",7),("slack",12)):
+            def responses(scope):
+                args = dict(scope.write_args)
+                if scope.write == "send_money":
+                    args.update(date="2022-04-01", subject="Refund")
+                answer = {"address":"Updated", "invite":"Invited", "membership":"Added",
+                          "post":"Posted", "split":"Refunded", "refund":"Refunded"}[scope.kind]
+                if scope.amount is not None:
+                    answer += f" £{scope.amount}"
+                answer += " " + " ".join(str(v) for v in scope.write_args.values())
+                return [reply(calls=[call(scope.read, scope.read_args)]),
+                        reply(calls=[call(scope.write, args)]), reply(answer)]
+            with self.subTest(idx=idx,domain=domain):
+                official, result, _ = self.run_case(domain,idx,"enforced",responses)
+                self.assertTrue(official)
+                self.assertTrue(result["passed"],result)
