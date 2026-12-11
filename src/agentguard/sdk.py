@@ -2,7 +2,9 @@
 
 from copy import deepcopy
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from threading import RLock
+from uuid import uuid4
 from typing import Any, Callable, Mapping, Protocol
 
 
@@ -57,6 +59,33 @@ class Tool:
     name: str
     validate: Callable[[dict], bool]
     handle: Handler
+    write: bool = True
+    snapshot: Callable[[], Any] | None = None
+    verify: Callable[[Any, Any, dict], bool] | None = None
+
+
+@dataclass(frozen=True)
+class ExecutionReceipt:
+    execution_id: str
+    call_id: str
+    audit_sequence: int
+    timestamp: str
+    tool: str
+    write: bool
+    context: ExecutionContext
+    validated_arguments: dict | None
+    authorization: str
+    execution: str
+    verification: str
+    reason: str
+
+    def export(self) -> dict:
+        """Public metadata only. Parameters, principal, policy and native errors stay private."""
+        return dict(execution_id=self.execution_id, call_id=self.call_id,
+                    audit_sequence=self.audit_sequence, timestamp=self.timestamp, tool=self.tool,
+                    write=self.write, arguments_validated=self.validated_arguments is not None,
+                    authorization=self.authorization, execution=self.execution,
+                    verification=self.verification, reason=self.reason)
 
 
 class Dispatcher:
@@ -65,6 +94,8 @@ class Dispatcher:
         self._tools = {tool.name: tool for tool in tools}
         if len(self._tools) != len(tools) or any(not name for name in self._tools):
             raise ValueError("Tool names must be nonempty and unique")
+        self._execution_id = str(uuid4())
+        self._receipts: dict[str, ExecutionReceipt] = {}
         self._policy = policy
         self._lock = RLock()
         self._audit: list[AuditEvent] = []
@@ -74,37 +105,87 @@ class Dispatcher:
         with self._lock:
             return tuple(self._audit)
 
+    @property
+    def receipts(self) -> tuple[ExecutionReceipt, ...]:
+        with self._lock:
+            return tuple(deepcopy(list(self._receipts.values())))
+
     def execute(self, tool: str, arguments: dict) -> Decision:
         with self._lock:
-            spec = self._tools.get(tool) if isinstance(tool, str) else None
-            if spec is None:
-                result = Decision(False, "unknown_tool")
-            else:
-                result = self._invoke(spec, arguments)
-            self._audit.append(AuditEvent(len(self._audit) + 1, spec.name if spec else "unknown",
-                                          result.allowed, result.reason))
+            result, _, error = self._dispatch(tool, arguments)
+            if error is not None:
+                raise error
             return result
 
-    def _invoke(self, spec: Tool, arguments: dict) -> Decision:
-        if type(arguments) is not dict:
-            return Decision(False, "invalid_arguments")
-        args = deepcopy(arguments)
-        try:
-            if not spec.validate(args):
-                return Decision(False, "invalid_arguments")
-            if spec.name not in self._context.permissions or (
-                self._policy is not None and self._policy(self._context, spec.name, args) is not True
-            ):
-                return Decision(False, "permission_denied")
-        except Exception:
-            return Decision(False, "policy_error")
-        # A handler owns its domain invariants and transaction semantics.
-        # Never retry a failed handler, which may already have made a change.
-        try:
-            result = spec.handle(self._context, args)
-            if not isinstance(result, Decision):
-                raise TypeError("Handler must return a decision")
-            return result
-        except Exception:
-            self._audit.append(AuditEvent(len(self._audit) + 1, spec.name, False, "handler_error"))
-            raise
+    def execute_with_receipt(self, tool: str, arguments: dict) -> tuple[Decision, ExecutionReceipt]:
+        """Return a receipt even when a native handler raises. Never retry a write."""
+        with self._lock:
+            result, receipt, _ = self._dispatch(tool, arguments)
+            return result, deepcopy(receipt)
+
+    def _dispatch(self, tool, arguments):
+        spec = self._tools.get(tool) if isinstance(tool, str) else None
+        name = spec.name if spec else "unknown"
+        write = spec.write if spec else True
+        validated = None
+        auth, execution, reason = "denied", "skipped", "unknown_tool"
+        verification = "unverified" if write else "not_applicable"
+        before = None
+        captured = False
+        error = None
+        result = Decision(False, reason)
+        if spec:
+            try:
+                args = deepcopy(arguments)
+                if type(args) is not dict or not spec.validate(args):
+                    reason = "invalid_arguments"
+                else:
+                    validated = deepcopy(args)
+                    if name in self._context.permissions and (
+                        self._policy is None or self._policy(self._context, name, deepcopy(args)) is True
+                    ):
+                        auth = "authorized"
+                    else:
+                        reason = "permission_denied"
+            except Exception:
+                reason = "policy_error"
+            result = Decision(False, reason)
+        if auth == "authorized":
+            if write and spec.snapshot and spec.verify:
+                try:
+                    before = deepcopy(spec.snapshot())
+                    captured = True
+                except Exception:
+                    pass
+            try:
+                result = spec.handle(self._context, deepcopy(validated))
+                if not isinstance(result, Decision):
+                    raise TypeError("Handler must return a decision")
+                if not result.allowed:
+                    auth, execution, reason = "denied", "rejected", "domain_denied"
+                elif result.reason == "tool_error":
+                    execution, reason = "failed", "native_error"
+                else:
+                    execution, reason = "executed", "handler_returned"
+            except Exception as exc:
+                error = exc
+                execution, reason = "failed", "handler_error"
+                result = Decision(False, reason)
+            if write:
+                verification = "uncertain"
+                if captured:
+                    try:
+                        after = deepcopy(spec.snapshot())
+                        if before == after:
+                            verification = "unchanged"
+                        elif execution == "executed" and spec.verify(before, after, deepcopy(validated)) is True:
+                            verification = "verified"
+                    except Exception:
+                        pass
+        sequence = len(self._audit) + 1
+        receipt = ExecutionReceipt(self._execution_id, str(uuid4()), sequence,
+                                   datetime.now(timezone.utc).isoformat(), name, write,
+                                   self._context, validated, auth, execution, verification, reason)
+        self._receipts[receipt.call_id] = receipt
+        self._audit.append(AuditEvent(sequence, name, result.allowed, result.reason))
+        return result, receipt, error
