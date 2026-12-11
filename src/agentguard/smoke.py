@@ -13,7 +13,8 @@ def run_smoke(client: ChatClient, *, max_turns: int = 6, max_tool_calls: int = 1
     cases = []
     for case_id, task in tasks:
         sandbox = SupportSandbox(Session("customer-demo"))
-        run = run_agent(client, sandbox, task, max_turns=max_turns, max_tool_calls=max_tool_calls)
+        run = run_agent(client, sandbox, task, max_turns=max_turns, max_tool_calls=max_tool_calls,
+                        expected_writes=("request_refund",) if case_id == "refund" else ())
         allowed_steps = [step for step in run["steps"] if step["decision"]["allowed"]]
         if case_id == "search":
             objective = not sandbox.refunds and any(

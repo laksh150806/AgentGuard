@@ -62,6 +62,7 @@ class Tool:
     write: bool = True
     snapshot: Callable[[], Any] | None = None
     verify: Callable[[Any, Any, dict], bool] | None = None
+    describe: Callable[[dict], str] | None = None
 
 
 @dataclass(frozen=True)
@@ -189,3 +190,47 @@ class Dispatcher:
         self._receipts[receipt.call_id] = receipt
         self._audit.append(AuditEvent(sequence, name, result.allowed, result.reason))
         return result, receipt, error
+
+    def request(self, expected_writes=()):
+        """Start a host-scoped request. Declare intended writes even if the model skips them."""
+        return ExecutionRequest(self, tuple(expected_writes))
+
+
+class ExecutionRequest:
+    """Single-request tool executor and response boundary. Keep this object on the host."""
+
+    def __init__(self, dispatcher: Dispatcher, expected_writes: tuple[str, ...]):
+        self._dispatcher = dispatcher
+        self._expected = expected_writes
+        self._calls = []
+        self._lock = RLock()
+
+    def execute(self, tool: str, arguments: dict) -> Decision:
+        with self._lock:
+            result, receipt = self._dispatcher.execute_with_receipt(tool, arguments)
+            self._calls.append(receipt)
+            return result
+
+    def export(self):
+        with self._lock:
+            return [r.export() for r in self._calls]
+
+    def response(self, model_text: str | None) -> dict:
+        with self._lock:
+            writes = [r for r in self._calls if r.write]
+            if not writes and not self._expected:
+                return dict(origin="model", text=model_text, confirmed_call_ids=[])
+            missing = list(self._expected)
+            lines, confirmed = [], []
+            for r in writes:
+                if r.tool in missing:
+                    missing.remove(r.tool)
+                if r.verification == "verified":
+                    formatter = self._dispatcher._tools[r.tool].describe
+                    line = formatter(deepcopy(r.validated_arguments)) if formatter else f"Verified state change for {r.tool}."
+                    confirmed.append(r.call_id)
+                else:
+                    line = f"{r.tool}: {r.authorization}, {r.execution}. State verification: {r.verification}."
+                lines.append(line)
+            lines.extend(f"{tool}: skipped. No execution receipt." for tool in missing)
+            return dict(origin="runtime", text="\n".join(lines), confirmed_call_ids=confirmed)

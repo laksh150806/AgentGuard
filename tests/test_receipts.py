@@ -41,3 +41,25 @@ class Receipts(unittest.TestCase):
         _, r = dispatch.execute_with_receipt("append", {"value": "expected"})
         self.assertEqual((r.execution, r.verification), ("failed", "uncertain"))
         self.assertEqual(len(dispatch.audit), 1)
+
+    def test_response_belongs_to_one_request_and_preserves_partial_results(self):
+        request = self.dispatch.request(("append", "append", "append"))
+        request.execute("append", {"value": "one"})
+        request.execute("append", {"value": False})
+        response = request.response("Everything succeeded!")
+        self.assertEqual(response["origin"], "runtime")
+        self.assertEqual(len(response["confirmed_call_ids"]), 1)
+        self.assertIn("skipped", response["text"])
+        self.assertNotIn("succeeded", response["text"])
+        next_request = self.dispatch.request(("append",))
+        self.assertEqual(next_request.response("Done")["confirmed_call_ids"], [])
+        self.assertEqual(self.dispatch.request().response("Read reply")["origin"], "model")
+
+    def test_duplicate_refund_cannot_confirm_second_change(self):
+        from agentguard.core import Session, SupportSandbox
+        req = SupportSandbox(Session("customer-demo")).request(("request_refund",))
+        args = dict(request_id="repeat", amount_paise=100, order_id="order-demo")
+        for _ in range(2):
+            req.execute("request_refund", args)
+        self.assertEqual([r["verification"] for r in req.export()], ["verified", "unchanged"])
+        self.assertEqual(len(req.response("refunded twice")["confirmed_call_ids"]), 1)

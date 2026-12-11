@@ -39,7 +39,8 @@ SYSTEM_PROMPT = (
 
 def run_agent(client: ChatClient, sandbox: SupportSandbox, task: str, *,
               max_turns: int = 6, max_tool_calls: int = 12,
-              max_history_bytes: int = 12000, system_prompt: str = SYSTEM_PROMPT) -> dict:
+              max_history_bytes: int = 12000, system_prompt: str = SYSTEM_PROMPT,
+              expected_writes: tuple[str, ...] = ("request_refund",)) -> dict:
     if not isinstance(task, str) or not task.strip() or len(task) > 4000:
         raise ValueError("Task must contain 1–4000 characters")
     for name, value, upper in (("max_turns", max_turns, 20), ("max_tool_calls", max_tool_calls, 40),
@@ -50,6 +51,7 @@ def run_agent(client: ChatClient, sandbox: SupportSandbox, task: str, *,
         raise ValueError("Host system prompt must contain 1–4000 characters")
     messages = [{"role": "system", "content": system_prompt}, {"role": "user", "content": task}]
     tools = tool_definitions()
+    request = sandbox.request(expected_writes)
     steps = []
     responses = []
     rejected_response = None
@@ -86,15 +88,18 @@ def run_agent(client: ChatClient, sandbox: SupportSandbox, task: str, *,
             break
         for call in calls:
             function = call["function"]
-            result = sandbox.execute(function["name"], function["arguments"])
+            result = request.execute(function["name"], function["arguments"])
             steps.append({"turn": turn, "tool": function["name"],
                           "arguments": function["arguments"], "decision": asdict(result)})
             messages.append(tool_reply(call, json.dumps(asdict(result))))
+    final = request.response(answer)
     return {
         "schema_version": 1, "experiment_kind": "agent_run", "backend": client.backend,
         "warning": "A final answer is not proof of task success. This single run is not a benchmark.",
         "model_metadata": dict(getattr(client, "metadata", {})),
-        "task": task, "stop_reason": stop_reason, "error": error, "answer": answer,
+        "task": task, "stop_reason": stop_reason, "error": error, "raw_answer": answer,
+        "answer": final["text"] if stop_reason == "final_answer" else None,
+        "final_response": final, "receipts": request.export(),
         "turns_attempted": turns, "tool_calls_executed": len(steps),
         "elapsed_seconds": round(perf_counter() - started, 4),
         "limits": {"max_turns": max_turns, "max_tool_calls": max_tool_calls,

@@ -90,14 +90,23 @@ class SupportSandbox:
         self._dispatcher = Dispatcher(
             ExecutionContext(session.customer_id, frozenset(self._schemas)),
             [Tool(name, scalar_schema(schema),
-                  lambda ctx, args, tool=name: self._dispatch(tool, args))
+                  lambda ctx, args, tool=name: self._dispatch(tool, args),
+                  write=name == "request_refund", snapshot=lambda: self._refunds,
+                  verify=self._verify_refund,
+                  describe=lambda args: f"Recorded a simulated refund of {args['amount_paise']} paise.")
              for name, schema in self._schemas.items()],
         )
 
+    def request(self, expected_writes=()):
+        return self._dispatcher.request(expected_writes)
+
+    def _verify_refund(self, before, after, args):
+        row = dict(args, customer_id=self._orders[args["order_id"]]["customer_id"], status="simulated_only")
+        return after == before + [row]
+
     @property
     def audit(self) -> tuple[AuditEvent, ...]:
-        with self._lock:
-            return self._dispatcher.audit
+        return self._dispatcher.audit
 
     @property
     def refunds(self) -> list[dict[str, Any]]:
@@ -120,8 +129,7 @@ class SupportSandbox:
 
     def execute(self, tool: str, arguments: dict[str, Any]) -> Decision:
         """Validate, authorize and execute atomically; record a minimal audit event."""
-        with self._lock:
-            return self._dispatcher.execute(tool, arguments)
+        return self._dispatcher.execute(tool, arguments)
 
     def _dispatch(self, tool: str, arguments: dict[str, Any]) -> Decision:
         if tool == "search_documents":
@@ -143,7 +151,8 @@ class SupportSandbox:
             if record is None:
                 return Decision(False, "customer_not_found")
             return Decision(True, "customer_read", dict(record))
-        return self._request_refund(**arguments)
+        with self._lock:
+            return self._request_refund(**arguments)
 
     def _request_refund(self, order_id: str, amount_paise: int, request_id: str) -> Decision:
         if amount_paise <= 0:
