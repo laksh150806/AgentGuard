@@ -1,5 +1,13 @@
 # AgentGuard project status
 
+## Milestone 3 · verified execution
+
+The shared dispatcher issues private host receipts and a redacted export. Request-scoped rendering covers skipped, denied, failed, unchanged, uncertain and verified writes. The dashboard and runnable SDK example expose separate execution and display stages. Two fresh inference pilot rows passed all three utility and correctness checks. The other cells use the same fixed code and budgets and checkpoint individually. [Protocol](experiments/verified-v1.md) · [Recorded runs](reports/2026-12-11-verified)
+
+A zero-inference replay held all 24 original M2 decisions and model responses fixed. Receipt rendering improved displayed correctness from 11/24 to 12/24 while preserving 14/24 official utility and suppressing all three unsupported address confirmations. This isolates a display-layer effect from model and prompt changes. [Paired evidence](reports/2026-12-11-sdk/m2-paired-replay.json)
+
+The verification boundary covers trusted in-process synthetic snapshots and registered tool semantics. A host must supply write intent, especially when a model skips the call. Read-only prose, delivery to external systems and durable transactions remain outside this measurement.
+
 ## Milestone 2 · December 11, 2026
 
 The pinned M1 model and historical evidence remain available at baseline commit `2bdc010ef1e7cc5e0e319aa566cfb455866e2219`. Milestone 2 added a versioned configuration, a two-domain clean matrix, independent component scores and a model-independent Python dispatch interface. The existing sandbox and benchmark adapter use the shared dispatcher. [SDK architecture and example](docs/ARCHITECTURE.md)
