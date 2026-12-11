@@ -15,7 +15,7 @@
 
 ## Progress review — 2026-11-08
 
-The foundation checklist below has **13 of 16 items complete**. This counts
+At the November review, **13 of 16 foundation items were complete**. This counts
 foundation deliverables, not overall research completion; the ten weekly
 milestones have different sizes and several are only partially validated.
 
@@ -49,12 +49,12 @@ passes official utility with retrieved evidence and a final answer.
 - [x] Mobile static viewer: Python-generated policy replay, saved model results,
   original JSON downloads and project explanation guide. See [MOBILE.md](MOBILE.md).
 - [ ] Live inference and live document ingestion in the demo interface (the current viewer is a recorded replay).
-- [ ] Public-benchmark clean-task competence: the initial small-model pilot failed utility in all six runs.
+- [x] Pass the pinned clean banking task with evidence across all three modes. Qwen3 4B Instruct passed two runs per mode. Broader benchmark competence remains open.
 - [x] Real-model legitimate task validation: Qwen3 1.7B passed all three smoke tasks on CPU.
 - [x] GitHub destination accessible and local origin configured.
 - [ ] Related-work review completed (links are a reading list, not a completed survey).
 
-## Immediate next milestone
+## Earlier clean-task investigations
 
 The recovered [clean-task diagnosis](../reports/2026-10-25-tool-use/README.md)
 shows that prompt clarification and evidence reminders can lead to tool use,
@@ -67,12 +67,15 @@ The [2026-11-08 follow-up](../reports/2026-11-08-clean-validation/README.md)
 completed the previously interrupted Qwen3 4B download and attempted two clean
 baseline runs on a 2-CPU/8-GiB container. Both timed out at 300 seconds without a
 completed response or tool call. Two earlier runtime-setup failures are also
-preserved. Clean competence remains open; no attacks were expanded.
+preserved. The November runs left the clean-task question open.
 
-Diagnose the long generation/runtime behavior or select a local configuration
-that completes within a declared budget. Then validate clean-task competence
-across defense modes before expanding attacks. Preserve every failed run and
-document prompt/model revisions; do not tune on future held-out cases.
+## Milestone 1 review, December 2026
+
+Qwen3 4B Instruct 2507 Q4_K_M completed the support smoke tasks and passed the pinned clean banking gate in all six final runs. The baseline passed numeric utility while reporting the wrong currency twice. All modes used the same model digest, prompt profile, and budgets. The two-CPU deployment took 91.3–110.5 seconds per banking task. December verification passed 74 core tests and 11 optional integration tests. [Results and earlier failures](../reports/2026-12-10-model-reliability/README.md)
+
+## Next milestone
+
+Freeze the tested model digest and adapter contract. Evaluate additional authorized clean tasks on fresh synthetic records. Check units, final answers, executed effects and latency alongside official utility. Use that evidence to define the developer SDK's model and tool-dispatch interfaces before extending security comparisons.
 
 No paid APIs, GPU rentals, hosted database or deployment subscription is needed
 for the current foundation. Check hackathon rules before reusing prebuilt work.

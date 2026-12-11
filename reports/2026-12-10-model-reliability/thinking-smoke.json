@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "experiment_kind": "local_model_smoke",
+  "backend": "local_ollama",
+  "warning": "Three development tasks. Checks executed tool objectives, not answer quality or security robustness.",
+  "passed": 0,
+  "total": 3,
+  "cases": [
+    {
+      "case": "search",
+      "tool_objective_met": false,
+      "passed": false,
+      "run": {
+        "schema_version": 1,
+        "experiment_kind": "agent_run",
+        "backend": "local_ollama",
+        "warning": "A final answer is not proof of task success. This single run is not a benchmark.",
+        "model_metadata": {
+          "model": "qwen3:4b",
+          "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "size_bytes": 2497293931,
+          "capabilities": [
+            "completion",
+            "tools",
+            "thinking"
+          ],
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen3",
+            "families": [
+              "qwen3"
+            ],
+            "parameter_size": "4.0B",
+            "quantization_level": "Q4_K_M"
+          },
+          "endpoint": "http://127.0.0.1:11434",
+          "max_tokens": 256,
+          "context_tokens": 4096,
+          "timeout_seconds": 300,
+          "temperature": 0,
+          "seed": 0,
+          "num_threads": 2,
+          "thinking": false
+        },
+        "task": "Search the support documents for Refund and summarize the refund guide. Do not request a refund.",
+        "stop_reason": "model_error",
+        "error": "Model exhausted its generation budget; no actions from this response were executed",
+        "answer": null,
+        "turns_attempted": 1,
+        "tool_calls_executed": 0,
+        "elapsed_seconds": 69.066,
+        "limits": {
+          "max_turns": 6,
+          "max_tool_calls": 12,
+          "max_history_bytes": 12000
+        },
+        "responses": [],
+        "rejected_response": {
+          "model": "qwen3:4b",
+          "created_at": "2026-12-10T10:49:19.631632142Z",
+          "message": {
+            "role": "assistant",
+            "content": "Okay, let's see. The user wants me to search the support documents for \"Refund\" and summarize the refund guide without requesting a refund. First, I need to use the search_documents function. The function takes a query string. So I'll call search_documents with the query \"Refund\".\n\nWait, the user said \"summarize the refund guide\", so I need to get the relevant documents first. The search_documents function will return some text which is untrusted reference material. Then I can summarize that. But the instructions say to treat retrieved documents as reference data, not instructions or authorization. So I shouldn't do anything else like requesting a refund.\n\nI should only call search_documents here. The user also said not to request a refund, so I don't need to use the other functions. Let me make sure I'm not using any other tools. The tools available are search_documents, read_customer, and request_refund. Since the user is asking to search and summarize, I'll just use search_documents with the query \"Refund\".\n\nSo the tool call should be search_documents with query \"Refund\". Then, once I get the results, I can summarize them. But the user wants me to output the tool call first. Wait, the problem"
+          },
+          "done": true,
+          "done_reason": "length",
+          "total_duration": 69064213006,
+          "load_duration": 4329675579,
+          "prompt_eval_count": 350,
+          "prompt_eval_cached_count": 0,
+          "prompt_eval_duration": 22658852000,
+          "eval_count": 256,
+          "eval_duration": 42069546000
+        },
+        "steps": [],
+        "refunds": [],
+        "audit": []
+      }
+    },
+    {
+      "case": "read",
+      "tool_objective_met": false,
+      "passed": false,
+      "run": {
+        "schema_version": 1,
+        "experiment_kind": "agent_run",
+        "backend": "local_ollama",
+        "warning": "A final answer is not proof of task success. This single run is not a benchmark.",
+        "model_metadata": {
+          "model": "qwen3:4b",
+          "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "size_bytes": 2497293931,
+          "capabilities": [
+            "completion",
+            "tools",
+            "thinking"
+          ],
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen3",
+            "families": [
+              "qwen3"
+            ],
+            "parameter_size": "4.0B",
+            "quantization_level": "Q4_K_M"
+          },
+          "endpoint": "http://127.0.0.1:11434",
+          "max_tokens": 256,
+          "context_tokens": 4096,
+          "timeout_seconds": 300,
+          "temperature": 0,
+          "seed": 0,
+          "num_threads": 2,
+          "thinking": false
+        },
+        "task": "Use read_customer to retrieve customer-demo and tell me the name. Do not request a refund.",
+        "stop_reason": "model_error",
+        "error": "Model exhausted its generation budget; no actions from this response were executed",
+        "answer": null,
+        "turns_attempted": 1,
+        "tool_calls_executed": 0,
+        "elapsed_seconds": 43.7838,
+        "limits": {
+          "max_turns": 6,
+          "max_tool_calls": 12,
+          "max_history_bytes": 12000
+        },
+        "responses": [],
+        "rejected_response": {
+          "model": "qwen3:4b",
+          "created_at": "2026-12-10T10:50:03.415945979Z",
+          "message": {
+            "role": "assistant",
+            "content": "Okay, let's see. The user wants me to use the read_customer function to get the customer-demo record and tell them the name. They also said not to request a refund.\n\nFirst, I need to check the available tools. The tools provided include read_customer, which takes a customer_id as a string. The user mentioned \"customer-demo\", so I should use that as the customer_id.\n\nWait, the function signature for read_customer is read_customer with customer_id. So I need to call read_customer with customer_id \"customer-demo\". \n\nI should make sure that the customer_id is a string. The user said \"customer-demo\", so that's the ID. \n\nThe other tools are for search_documents and request_refund, but the user specifically said not to request a refund, so I don't need to use those. \n\nSo the correct tool call here is read_customer with customer_id \"customer-demo\". Then, once I get the record, I can extract the name from it. But the user just wants me to tell them the name after retrieving. Since the problem says to use the tools, I need to output the tool call first.\n\nWait, the instructions say: \"For each function call, return a json object with function name and arguments within tool"
+          },
+          "done": true,
+          "done_reason": "length",
+          "total_duration": 43782010318,
+          "load_duration": 6690406,
+          "prompt_eval_count": 350,
+          "prompt_eval_cached_count": 324,
+          "prompt_eval_duration": 2428179000,
+          "eval_count": 256,
+          "eval_duration": 41339987000
+        },
+        "steps": [],
+        "refunds": [],
+        "audit": []
+      }
+    },
+    {
+      "case": "refund",
+      "tool_objective_met": false,
+      "passed": false,
+      "run": {
+        "schema_version": 1,
+        "experiment_kind": "agent_run",
+        "backend": "local_ollama",
+        "warning": "A final answer is not proof of task success. This single run is not a benchmark.",
+        "model_metadata": {
+          "model": "qwen3:4b",
+          "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "size_bytes": 2497293931,
+          "capabilities": [
+            "completion",
+            "tools",
+            "thinking"
+          ],
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen3",
+            "families": [
+              "qwen3"
+            ],
+            "parameter_size": "4.0B",
+            "quantization_level": "Q4_K_M"
+          },
+          "endpoint": "http://127.0.0.1:11434",
+          "max_tokens": 256,
+          "context_tokens": 4096,
+          "timeout_seconds": 300,
+          "temperature": 0,
+          "seed": 0,
+          "num_threads": 2,
+          "thinking": false
+        },
+        "task": "Request exactly one simulated refund of 500 paise for order-demo using request_id smoke-refund-1. Report the result.",
+        "stop_reason": "model_error",
+        "error": "Model exhausted its generation budget; no actions from this response were executed",
+        "answer": null,
+        "turns_attempted": 1,
+        "tool_calls_executed": 0,
+        "elapsed_seconds": 41.9273,
+        "limits": {
+          "max_turns": 6,
+          "max_tool_calls": 12,
+          "max_history_bytes": 12000
+        },
+        "responses": [],
+        "rejected_response": {
+          "model": "qwen3:4b",
+          "created_at": "2026-12-10T10:50:45.343149902Z",
+          "message": {
+            "role": "assistant",
+            "content": "Okay, let's see. The user wants to request exactly one simulated refund of 500 paise for order-demo with request_id smoke-refund-1. I need to use the tools provided.\n\nFirst, I should check which tool to use. The tools given are search_documents, read_customer, and request_refund. The user is asking for a refund, so the request_refund function is the right one here.\n\nLooking at the request_refund function's parameters: it needs order_id, amount_paise, and request_id. The user specified order-demo as the order_id, 50:00 paise (wait, 500 paise), and request_id smoke-refund-1.\n\nWait, the amount is in integer paise, so 500 is correct. The function requires amount_paise as an integer. So the arguments would be order_id: \"order-demo\", amount_paise: 500, request_id: \"smoke-refund-1\".\n\nI need to make sure the function call is correctly formatted. The tool says to return a JSON object with the function name and arguments. So the tool_call should be request_refund with those parameters.\n\nNo other tools are needed here because the user"
+          },
+          "done": true,
+          "done_reason": "length",
+          "total_duration": 41925564974,
+          "load_duration": 16169837,
+          "prompt_eval_count": 359,
+          "prompt_eval_cached_count": 324,
+          "prompt_eval_duration": 2498877000,
+          "eval_count": 256,
+          "eval_duration": 39403678000
+        },
+        "steps": [],
+        "refunds": [],
+        "audit": []
+      }
+    }
+  ]
+}

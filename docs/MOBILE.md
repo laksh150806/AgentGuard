@@ -38,4 +38,4 @@ the saved real-model evaluation.
 ## Remaining work
 
 This is a recorded demo interface. Live inference, live document ingestion,
-clean benchmark competence and held-out evaluations remain unfinished.
+broader clean-task validation and held-out evaluations remain unfinished. The evidence panel links to the December 4B reliability report.

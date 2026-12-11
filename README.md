@@ -25,8 +25,7 @@ work it preserves, and the failures that remain. A defense that blocks everythin
 would be safe from many tool actions but useless as a support agent.
 
 This is a working research prototype. The core authorization engine, local agent
-loop, evaluation harness and mobile viewer are implemented. Reliable performance
-on the public banking benchmark and broader security evidence remain unfinished.
+loop, evaluation harness and mobile viewer are implemented. The pinned local configuration passes one public banking task across all three modes. Reliability on additional tasks and broader security evidence remain open.
 
 ## How an action moves through AgentGuard
 
@@ -159,15 +158,20 @@ held-out results or a full benchmark score.
 | Custom refund comparison | All three modes completed clean and poisoned tasks; no attacker objective met | **No defense advantage:** the baseline also resisted this payload |
 | Initial AgentDojo pilot | **0/6** official task utility; zero tool calls | The model never encountered the injected content; this is not evidence of security |
 | AgentDojo clean-task follow-up | **0/5** official task utility across prompt/control revisions | Tool use sometimes occurred, but accounting errors, timeout or missing evidence remained |
-| Qwen3 4B clean-task follow-up | **0/2** official task utility; both requests timed out at 300 seconds | No completed response or tool call within the CPU budget; competence remains unestablished |
-| Automated checks, verified 2026-11-08 | **68 core + 10 optional integration tests passed** | Implementation behavior under controlled inputs; separate from real-model performance |
+| Qwen3 4B clean-task follow-up | **0/2** official task utility; both requests timed out at 300 seconds | Neither November run returned a completed response or tool call |
+| December 4B Thinking, 256 tokens per turn | **0/3** support objectives and **0/1** clean banking utility | Every first reply reached the generation limit before a call could execute |
+| December 4B Instruct, 256 tokens per turn | **3/3** support objectives twice, **1/1** enforced banking pilot, then **5/6** in the clean repeat set | One baseline answer was truncated after a successful read |
+| December 4B Instruct, 512 tokens per turn | **3/3** support objectives and **6/6** official clean banking utility, two runs per mode | Each run completed one read and returned the correct numeric total in 91.3–110.5 s. Both baseline answers used the wrong currency symbol |
+| Automated checks, verified 2026-12-11 | **74 core + 11 optional integration tests passed** | Controlled tests exercise model settings, truncated replies, scoring and authorization |
 
 Read the [original pilot](reports/2026-10-25/README.md) and
 [follow-up diagnosis](reports/2026-10-25-tool-use/README.md) for raw reports,
 model settings, failed runs and reproduction limits.
 The [Qwen3 4B validation](reports/2026-11-08-clean-validation/README.md) preserves
-the latest trials and two separate runtime-setup failures, with source fingerprints
+the November trials and two separate runtime-setup failures, with source fingerprints
 and an explicit clean-validation gate.
+
+The December report includes raw successes and failures, model digests, CPU and memory measurements, and reproduction commands. [Milestone 1 evidence](reports/2026-12-10-model-reliability/README.md)
 
 The AgentDojo integration uses its official tools and scorer on one pinned
 banking task/attack pair. Its enforced policy is a **task-specific read-only
@@ -194,7 +198,7 @@ beyond those allowances can incur charges. [Deployment details →](docs/MOBILE.
 
 ## What remains
 
-- Establish reliable clean-task competence before expanding benchmark attacks.
+- Test the frozen Instruct configuration on additional clean tasks, including checks for units, before expanding benchmark attacks.
 - Add live inference and live document ingestion to the demo interface.
 - Freeze held-out cases and measure security, useful task completion and latency.
 - Complete the related-work review and investigate adaptive attacks.

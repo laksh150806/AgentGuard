@@ -126,3 +126,17 @@ statistical confidence estimate from these six runs.
 
 AgentDojo is MIT-licensed; credit its authors when using these tasks/results.
 An upstream license copy accompanies the published pilot report.
+
+
+## December clean validation
+
+The frozen Qwen3 4B Instruct profile uses 4096 context tokens and a 512-token output cap. From the [local model setup](LOCAL_MODEL.md#reusing-a-local-model-configuration), use the same Bash `model` array for the final repeat set.
+
+```bash
+../dojo-venv/bin/python scripts/run_agentdojo.py "${model[@]}" \
+  --upstream ../agentdojo-upstream --output artifacts/instruct-clean-repeat.json \
+  --clean-only --mode baseline --mode prompt_only --mode enforced --repeats 2 \
+  --prompt-profile accounting --require-evidence
+```
+
+All six runs passed official utility and the evidence gate. The scorer accepts the numeric amount in text and does not check currency. Both baseline answers used euros in place of pounds. Fixed-seed repetitions of one public task measure consistency under this configuration. [Raw reports, resources and failure analysis](../reports/2026-12-10-model-reliability/README.md)

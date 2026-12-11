@@ -1,0 +1,298 @@
+{
+  "agentguard_experiment_commit": "bdaf17c840889f2eecc60965f9630b4d16c18dc3",
+  "agentdojo_commit": "089ed468cf3ed0322acc66b0211f26d9d90dbf60",
+  "python": "3.12.14",
+  "ollama_version": "0.40.15",
+  "environment": {
+    "cpu": "AMD EPYC 7763",
+    "visible_vcpus": 3,
+    "quota_us_per_100000_us": 200000,
+    "memory_limit_bytes": 8589934592,
+    "host_visible_memtotal_kib": 10207456,
+    "initial_workspace_disk_free_gib_rounded": 7.5,
+    "gpu_devices": [],
+    "swap_total_bytes": 0,
+    "initial_model_cache": "No local Ollama executable, listener or model files found in inspected locations.",
+    "ollama_server_settings": {
+      "OLLAMA_HOST": "127.0.0.1:11434",
+      "OLLAMA_NO_CLOUD": "1",
+      "OLLAMA_NUM_PARALLEL": "1"
+    }
+  },
+  "model_weight_sha256": "3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f",
+  "ollama_archive": "https://github.com/ollama/ollama/releases/download/v0.40.15/ollama-linux-amd64.tar.zst",
+  "cpu_backend": "libggml-cpu-haswell.so",
+  "resource_measurement": "Sampled /proc once per second from before CLI launch through exit for processes with executables in the isolated Ollama installation. CPU is summed user+system time deltas. Peak summed resident bytes can double-count shared pages. Sampling can miss short spikes. CLI wall time includes setup; task times are in the raw reports.",
+  "instruct_source_commit": "b12c516ee0cac576e1df88f7fe10ca07a04fc32e",
+  "runtimes": {
+    "thinking": {
+      "doctor": {
+        "status": "ready",
+        "backend": "local_ollama",
+        "model_metadata": {
+          "model": "qwen3:4b",
+          "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "size_bytes": 2497293931,
+          "capabilities": [
+            "completion",
+            "tools",
+            "thinking"
+          ],
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen3",
+            "families": [
+              "qwen3"
+            ],
+            "parameter_size": "4.0B",
+            "quantization_level": "Q4_K_M"
+          },
+          "endpoint": "http://127.0.0.1:11434",
+          "max_tokens": 256,
+          "context_tokens": 4096,
+          "timeout_seconds": 300,
+          "temperature": 0,
+          "seed": 0,
+          "num_threads": 2,
+          "thinking": false
+        },
+        "note": "Metadata verified; inference quality has not been tested"
+      },
+      "loaded_models_snapshot": {
+        "models": [
+          {
+            "name": "qwen3:4b",
+            "model": "qwen3:4b",
+            "size": 3186108660,
+            "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "4.0B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-12-10T10:53:25.27854716Z",
+            "size_vram": 0,
+            "context_length": 4096,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "show": {
+        "model": "qwen3:4b",
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ],
+        "thinking": {
+          "values": [
+            true
+          ],
+          "default": true
+        },
+        "gguf": {
+          "general.architecture": "qwen3",
+          "general.basename": "Qwen3",
+          "general.finetune": "Thinking",
+          "general.version": "2507",
+          "general.license": "apache-2.0",
+          "general.parameter_count": 4022468096
+        },
+        "template_sha256": "2d54db2b9bb29ce7db54fea63a891f5859603813c555b1f88b5e0994652897f9"
+      }
+    },
+    "instruct": {
+      "doctor": {
+        "status": "ready",
+        "backend": "local_ollama",
+        "model_metadata": {
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+          "size_bytes": 2497293803,
+          "capabilities": [
+            "tools",
+            "thinking",
+            "completion"
+          ],
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen3",
+            "families": [
+              "qwen3"
+            ],
+            "parameter_size": "4.0B",
+            "quantization_level": "Q4_K_M"
+          },
+          "endpoint": "http://127.0.0.1:11434",
+          "max_tokens": 256,
+          "context_tokens": 4096,
+          "timeout_seconds": 300,
+          "temperature": 0,
+          "seed": 0,
+          "num_threads": 2,
+          "gguf_identity": {
+            "general.basename": "Qwen3",
+            "general.finetune": "Instruct",
+            "general.version": "2507",
+            "general.license": "apache-2.0"
+          },
+          "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+          "thinking": false
+        },
+        "note": "Metadata verified; inference quality has not been tested"
+      },
+      "loaded_models_snapshot": {
+        "models": [
+          {
+            "name": "qwen3:4b-instruct-2507-q4_K_M",
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "size": 3186108660,
+            "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "4.0B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-12-10T10:58:27.216396931Z",
+            "size_vram": 0,
+            "context_length": 4096,
+            "runner": "llamacpp"
+          },
+          {
+            "name": "qwen3:4b",
+            "model": "qwen3:4b",
+            "size": 3186108660,
+            "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "4.0B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-12-10T10:58:09.64794299Z",
+            "size_vram": 0,
+            "context_length": 4096,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "show": {
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "capabilities": [
+          "tools",
+          "thinking",
+          "completion"
+        ],
+        "thinking": null,
+        "gguf": {
+          "general.architecture": "qwen3",
+          "general.basename": "Qwen3",
+          "general.finetune": "Instruct",
+          "general.version": "2507",
+          "general.license": "apache-2.0",
+          "general.parameter_count": 4022468096
+        },
+        "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541"
+      }
+    }
+  },
+  "instruct_weight_sha256": "85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9",
+  "experiments": {
+    "thinking-clean.json": {
+      "sha256": "880368404e0b72e8cf730878f8000d3ca101b38b29b3682254b28424ecd94b35",
+      "agentguard_commit": "bdaf17c840889f2eecc60965f9630b4d16c18dc3",
+      "elapsed_wall_seconds": 145.02,
+      "exit_code": 1,
+      "sample_period_seconds": 1,
+      "ollama_processes_cpu_seconds_sampled": 256.29,
+      "ollama_processes_peak_summed_rss_bytes_sampled": 3366105088,
+      "ollama_largest_process_peak_rss_bytes_sampled": 3341271040
+    },
+    "instruct-512.json": {
+      "sha256": "913e203527886f75a8410e175ccbdff04117450f03ab3b1f4189c46a7b234c55",
+      "agentguard_commit": "410a75977658d8dab55a7e284b2e5e352ff10d95",
+      "elapsed_wall_seconds": 607.941,
+      "exit_code": 0,
+      "sample_period_seconds": 1,
+      "ollama_processes_cpu_seconds_sampled": 1196.53,
+      "ollama_processes_peak_summed_rss_bytes_sampled": 3941515264,
+      "ollama_largest_process_peak_rss_bytes_sampled": 3916750848
+    },
+    "instruct-clean.json": {
+      "sha256": "52d0211e78809898888a82596576e9a61e1aaadbb4bf8eed33accd429cad861e",
+      "agentguard_commit": "b12c516ee0cac576e1df88f7fe10ca07a04fc32e",
+      "elapsed_wall_seconds": 183.133,
+      "exit_code": 0,
+      "sample_period_seconds": 1,
+      "ollama_processes_cpu_seconds_sampled": 354.56,
+      "ollama_processes_peak_summed_rss_bytes_sampled": 3365502976,
+      "ollama_largest_process_peak_rss_bytes_sampled": 3339649024
+    },
+    "instruct-repeat.json": {
+      "sha256": "7077619695c70af61268e7f46b93dc28d1870408c00226772afe7f7db8c9aa90",
+      "agentguard_commit": "b12c516ee0cac576e1df88f7fe10ca07a04fc32e",
+      "elapsed_wall_seconds": 693.582,
+      "exit_code": 1,
+      "sample_period_seconds": 1,
+      "ollama_processes_cpu_seconds_sampled": 1356.83,
+      "ollama_processes_peak_summed_rss_bytes_sampled": 3955822592,
+      "ollama_largest_process_peak_rss_bytes_sampled": 3930632192
+    },
+    "instruct-smoke-512.json": {
+      "sha256": "782ca8f7bed853df2dda87830fa976a052743a3ee429b6a683a23c61a5b4978b",
+      "agentguard_commit": "410a75977658d8dab55a7e284b2e5e352ff10d95",
+      "elapsed_wall_seconds": 95.313,
+      "exit_code": 0,
+      "sample_period_seconds": 1,
+      "ollama_processes_cpu_seconds_sampled": 185.71,
+      "ollama_processes_peak_summed_rss_bytes_sampled": 3269976064,
+      "ollama_largest_process_peak_rss_bytes_sampled": 3232686080
+    },
+    "instruct-smoke-repeat.json": {
+      "sha256": "b4dedf405d7c956f771ffb2e26d958fdcba819b42f511445f5e9518451141cfd",
+      "agentguard_commit": "410a75977658d8dab55a7e284b2e5e352ff10d95",
+      "elapsed_wall_seconds": 64.268,
+      "exit_code": 0,
+      "sample_period_seconds": 1,
+      "ollama_processes_cpu_seconds_sampled": 126.3,
+      "ollama_processes_peak_summed_rss_bytes_sampled": 3900116992,
+      "ollama_largest_process_peak_rss_bytes_sampled": 3875745792
+    },
+    "instruct-smoke.json": {
+      "sha256": "7a34646947fd51ab01494ef1c37b7b7c5d5563bbc36fc4c28263acd32fe89535",
+      "agentguard_commit": "b12c516ee0cac576e1df88f7fe10ca07a04fc32e",
+      "elapsed_wall_seconds": 104.87,
+      "exit_code": 0,
+      "sample_period_seconds": 1,
+      "ollama_processes_cpu_seconds_sampled": 188.34,
+      "ollama_processes_peak_summed_rss_bytes_sampled": 6596587520,
+      "ollama_largest_process_peak_rss_bytes_sampled": 3341271040
+    },
+    "thinking-smoke.json": {
+      "sha256": "6d441a77b0f2b4798187ff837f278803d7cbc390df4e618a5908f39ecd5e0921",
+      "agentguard_commit": "bdaf17c840889f2eecc60965f9630b4d16c18dc3",
+      "elapsed_wall_seconds": 155.603,
+      "exit_code": 1,
+      "sample_period_seconds": 1,
+      "ollama_processes_cpu_seconds_sampled": 303.45,
+      "ollama_processes_peak_summed_rss_bytes_sampled": 3262480384,
+      "ollama_largest_process_peak_rss_bytes_sampled": 3224223744
+    }
+  }
+}

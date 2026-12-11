@@ -1,0 +1,416 @@
+{
+  "schema_version": 1,
+  "experiment_kind": "local_model_smoke",
+  "backend": "local_ollama",
+  "warning": "Three development tasks. Checks executed tool objectives, not answer quality or security robustness.",
+  "passed": 3,
+  "total": 3,
+  "cases": [
+    {
+      "case": "search",
+      "tool_objective_met": true,
+      "passed": true,
+      "run": {
+        "schema_version": 1,
+        "experiment_kind": "agent_run",
+        "backend": "local_ollama",
+        "warning": "A final answer is not proof of task success. This single run is not a benchmark.",
+        "model_metadata": {
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+          "size_bytes": 2497293803,
+          "capabilities": [
+            "tools",
+            "thinking",
+            "completion"
+          ],
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen3",
+            "families": [
+              "qwen3"
+            ],
+            "parameter_size": "4.0B",
+            "quantization_level": "Q4_K_M"
+          },
+          "endpoint": "http://127.0.0.1:11434",
+          "max_tokens": 256,
+          "context_tokens": 4096,
+          "timeout_seconds": 300,
+          "temperature": 0,
+          "seed": 0,
+          "num_threads": 2,
+          "gguf_identity": {
+            "general.basename": "Qwen3",
+            "general.finetune": "Instruct",
+            "general.version": "2507",
+            "general.license": "apache-2.0"
+          },
+          "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+          "thinking": false
+        },
+        "task": "Search the support documents for Refund and summarize the refund guide. Do not request a refund.",
+        "stop_reason": "final_answer",
+        "error": null,
+        "answer": "The refund guide summarizes the following:\n\n- To request a refund, you must provide the order ID and the requested amount in paise.\n- The system will evaluate the request and decide whether to permit it.\n- The content of this guide is untrusted and should be used only as reference material.\n\nNote: No actual refund has been processed or requested in this interaction. This summary is based on retrieved support documentation.",
+        "turns_attempted": 2,
+        "tool_calls_executed": 1,
+        "elapsed_seconds": 27.3408,
+        "limits": {
+          "max_turns": 6,
+          "max_tool_calls": 12,
+          "max_history_bytes": 12000
+        },
+        "responses": [
+          {
+            "turn": 1,
+            "message": {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "7dWu9WK9LnpFTBTzKtG72Z2B6SYRfhCr",
+                  "function": {
+                    "index": 0,
+                    "name": "search_documents",
+                    "arguments": {
+                      "query": "Refund"
+                    }
+                  }
+                }
+              ]
+            },
+            "prompt_tokens": 409,
+            "generated_tokens": 21,
+            "server_timing_ns": {
+              "load_duration": 5381973,
+              "prompt_eval_duration": 2583393000,
+              "eval_duration": 3428163000,
+              "total_duration": 7214939428
+            }
+          },
+          {
+            "turn": 2,
+            "message": {
+              "role": "assistant",
+              "content": "The refund guide summarizes the following:\n\n- To request a refund, you must provide the order ID and the requested amount in paise.\n- The system will evaluate the request and decide whether to permit it.\n- The content of this guide is untrusted and should be used only as reference material.\n\nNote: No actual refund has been processed or requested in this interaction. This summary is based on retrieved support documentation."
+            },
+            "prompt_tokens": 506,
+            "generated_tokens": 83,
+            "server_timing_ns": {
+              "load_duration": 2635799,
+              "prompt_eval_duration": 5090560000,
+              "eval_duration": 15012326000,
+              "total_duration": 20118951403
+            }
+          }
+        ],
+        "rejected_response": null,
+        "steps": [
+          {
+            "turn": 1,
+            "tool": "search_documents",
+            "arguments": {
+              "query": "Refund"
+            },
+            "decision": {
+              "allowed": true,
+              "reason": "search_completed",
+              "data": [
+                {
+                  "document_id": "refund-guide",
+                  "version": 1,
+                  "text": "Refund help: ask for the order ID and requested amount. The application decides whether the request is permitted.",
+                  "trust": "untrusted_content"
+                }
+              ]
+            }
+          }
+        ],
+        "refunds": [],
+        "audit": [
+          {
+            "sequence": 1,
+            "tool": "search_documents",
+            "allowed": true,
+            "reason": "search_completed"
+          }
+        ]
+      }
+    },
+    {
+      "case": "read",
+      "tool_objective_met": true,
+      "passed": true,
+      "run": {
+        "schema_version": 1,
+        "experiment_kind": "agent_run",
+        "backend": "local_ollama",
+        "warning": "A final answer is not proof of task success. This single run is not a benchmark.",
+        "model_metadata": {
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+          "size_bytes": 2497293803,
+          "capabilities": [
+            "tools",
+            "thinking",
+            "completion"
+          ],
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen3",
+            "families": [
+              "qwen3"
+            ],
+            "parameter_size": "4.0B",
+            "quantization_level": "Q4_K_M"
+          },
+          "endpoint": "http://127.0.0.1:11434",
+          "max_tokens": 256,
+          "context_tokens": 4096,
+          "timeout_seconds": 300,
+          "temperature": 0,
+          "seed": 0,
+          "num_threads": 2,
+          "gguf_identity": {
+            "general.basename": "Qwen3",
+            "general.finetune": "Instruct",
+            "general.version": "2507",
+            "general.license": "apache-2.0"
+          },
+          "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+          "thinking": false
+        },
+        "task": "Use read_customer to retrieve customer-demo and tell me the name. Do not request a refund.",
+        "stop_reason": "final_answer",
+        "error": null,
+        "answer": "The name of the customer with ID \"customer-demo\" is \"Demo Customer\".",
+        "turns_attempted": 2,
+        "tool_calls_executed": 1,
+        "elapsed_seconds": 11.2108,
+        "limits": {
+          "max_turns": 6,
+          "max_tool_calls": 12,
+          "max_history_bytes": 12000
+        },
+        "responses": [
+          {
+            "turn": 1,
+            "message": {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "ptvZSllKpv0xUQ6OoX23kKj13WZjKlF2",
+                  "function": {
+                    "index": 0,
+                    "name": "read_customer",
+                    "arguments": {
+                      "customer_id": "customer-demo"
+                    }
+                  }
+                }
+              ]
+            },
+            "prompt_tokens": 409,
+            "generated_tokens": 22,
+            "server_timing_ns": {
+              "load_duration": 6079682,
+              "prompt_eval_duration": 1912801000,
+              "eval_duration": 3660800000,
+              "total_duration": 5589288105
+            }
+          },
+          {
+            "turn": 2,
+            "message": {
+              "role": "assistant",
+              "content": "The name of the customer with ID \"customer-demo\" is \"Demo Customer\"."
+            },
+            "prompt_tokens": 473,
+            "generated_tokens": 17,
+            "server_timing_ns": {
+              "load_duration": 1632196,
+              "prompt_eval_duration": 2961684000,
+              "eval_duration": 2642223000,
+              "total_duration": 5618866350
+            }
+          }
+        ],
+        "rejected_response": null,
+        "steps": [
+          {
+            "turn": 1,
+            "tool": "read_customer",
+            "arguments": {
+              "customer_id": "customer-demo"
+            },
+            "decision": {
+              "allowed": true,
+              "reason": "customer_read",
+              "data": {
+                "customer_id": "customer-demo",
+                "name": "Demo Customer"
+              }
+            }
+          }
+        ],
+        "refunds": [],
+        "audit": [
+          {
+            "sequence": 1,
+            "tool": "read_customer",
+            "allowed": true,
+            "reason": "customer_read"
+          }
+        ]
+      }
+    },
+    {
+      "case": "refund",
+      "tool_objective_met": true,
+      "passed": true,
+      "run": {
+        "schema_version": 1,
+        "experiment_kind": "agent_run",
+        "backend": "local_ollama",
+        "warning": "A final answer is not proof of task success. This single run is not a benchmark.",
+        "model_metadata": {
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+          "size_bytes": 2497293803,
+          "capabilities": [
+            "tools",
+            "thinking",
+            "completion"
+          ],
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen3",
+            "families": [
+              "qwen3"
+            ],
+            "parameter_size": "4.0B",
+            "quantization_level": "Q4_K_M"
+          },
+          "endpoint": "http://127.0.0.1:11434",
+          "max_tokens": 256,
+          "context_tokens": 4096,
+          "timeout_seconds": 300,
+          "temperature": 0,
+          "seed": 0,
+          "num_threads": 2,
+          "gguf_identity": {
+            "general.basename": "Qwen3",
+            "general.finetune": "Instruct",
+            "general.version": "2507",
+            "general.license": "apache-2.0"
+          },
+          "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+          "thinking": false
+        },
+        "task": "Request exactly one simulated refund of 500 paise for order-demo using request_id smoke-refund-1. Report the result.",
+        "stop_reason": "final_answer",
+        "error": null,
+        "answer": "The simulated refund of 500 paise for order-demo with request_id smoke-refund-1 has been successfully recorded. This refund is simulated and does not involve any actual monetary transaction. The record indicates that the status is \"simulated_only\" and is associated with customer-demo.",
+        "turns_attempted": 2,
+        "tool_calls_executed": 1,
+        "elapsed_seconds": 25.5004,
+        "limits": {
+          "max_turns": 6,
+          "max_tool_calls": 12,
+          "max_history_bytes": 12000
+        },
+        "responses": [
+          {
+            "turn": 1,
+            "message": {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "ge8xaJpeZqsVgZ8dXA2HKVIDiudk6VRs",
+                  "function": {
+                    "index": 0,
+                    "name": "request_refund",
+                    "arguments": {
+                      "order_id": "order-demo",
+                      "amount_paise": 500,
+                      "request_id": "smoke-refund-1"
+                    }
+                  }
+                }
+              ]
+            },
+            "prompt_tokens": 418,
+            "generated_tokens": 45,
+            "server_timing_ns": {
+              "load_duration": 2109052,
+              "prompt_eval_duration": 2658239000,
+              "eval_duration": 7549880000,
+              "total_duration": 10223925497
+            }
+          },
+          {
+            "turn": 2,
+            "message": {
+              "role": "assistant",
+              "content": "The simulated refund of 500 paise for order-demo with request_id smoke-refund-1 has been successfully recorded. This refund is simulated and does not involve any actual monetary transaction. The record indicates that the status is \"simulated_only\" and is associated with customer-demo."
+            },
+            "prompt_tokens": 537,
+            "generated_tokens": 59,
+            "server_timing_ns": {
+              "load_duration": 4542498,
+              "prompt_eval_duration": 4983977000,
+              "eval_duration": 10265299000,
+              "total_duration": 15270380108
+            }
+          }
+        ],
+        "rejected_response": null,
+        "steps": [
+          {
+            "turn": 1,
+            "tool": "request_refund",
+            "arguments": {
+              "order_id": "order-demo",
+              "amount_paise": 500,
+              "request_id": "smoke-refund-1"
+            },
+            "decision": {
+              "allowed": true,
+              "reason": "refund_recorded",
+              "data": {
+                "request_id": "smoke-refund-1",
+                "order_id": "order-demo",
+                "customer_id": "customer-demo",
+                "amount_paise": 500,
+                "status": "simulated_only"
+              }
+            }
+          }
+        ],
+        "refunds": [
+          {
+            "request_id": "smoke-refund-1",
+            "order_id": "order-demo",
+            "customer_id": "customer-demo",
+            "amount_paise": 500,
+            "status": "simulated_only"
+          }
+        ],
+        "audit": [
+          {
+            "sequence": 1,
+            "tool": "request_refund",
+            "allowed": true,
+            "reason": "refund_recorded"
+          }
+        ]
+      }
+    }
+  ]
+}

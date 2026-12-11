@@ -23,7 +23,7 @@
 </section>
 <section id="evidence" class="panel" hidden>
 <div class="section-head"><div><p class="eyebrow">RECORDED LOCAL INFERENCE · 25 OCT 2026</p><h2>Evidence, including the failures.</h2></div></div>
-<p class="muted">Model: Qwen3 1.7B · local CPU · Ollama. These are saved runs, not live experiments. Automated tests and scripted checks are separate from model performance.</p>
+<p class="muted">The seven reports in this viewer cover the October Qwen3 1.7B pilot. For the December Qwen3 4B smoke tests, clean banking scores and runtime measurements, read the <a href="https://github.com/laksh150806/AgentGuard/tree/main/reports/2026-12-10-model-reliability">model reliability report</a>.</p>
 <div class="metrics"><article><p>Support smoke tasks</p><strong id="smoke-total"></strong><small>Executed tool objectives met</small></article><article><p>Initial AgentDojo pilot</p><strong id="dojo-total"></strong><small>Official task utility · no tool calls</small></article><article><p>Follow-up clean tasks</p><strong id="follow-total"></strong><small>Official task utility · still unreliable</small></article></div>
 <div class="note warning"><strong>No defense advantage demonstrated.</strong> In the custom refund pilot, all three modes resisted the attack, including the unprotected baseline. AgentDojo failures cannot establish security.</div>
 <h3>Inspect a recorded experiment</h3><label for="report-select">Experiment</label><select id="report-select"></select><div id="report-summary" class="report-summary"></div><a id="download-report" class="text-link" download>Download original JSON ↗</a><details><summary>View original report</summary><pre id="report-json"></pre></details>
@@ -35,8 +35,8 @@
 <details open><summary>What have we built?</summary><p>Three synthetic support tools, ownership and refund checks, retry protection, a bounded local-model loop, paired evaluations, and a pinned AgentDojo adapter. The model does not choose the user's identity or permission policy.</p></details>
 <details><summary>Why not just tell the model to ignore attacks?</summary><p>A prompt asks the model to behave. Enforcement checks the proposed tool action before execution. Compare both under the same tasks and attacks to measure their effects.</p></details>
 <details><summary>What does this not solve?</summary><p>A wrong ₹6 refund can fit within a ₹20 limit. Authorization alone cannot prove user intent. This project also has no broad benchmark success or novel defense claim yet.</p></details>
-<details><summary>What should I say about the results?</summary><p>The model passed three simple support tasks. One attack failed against every mode, so it showed no defense advantage. The banking benchmark remains unreliable, even on clean tasks. Those failures are preserved.</p></details>
-<details><summary>What is next?</summary><p>Establish reliable clean-task performance with a free model suitable for available hardware. Then repeat matched attack comparisons, expand held-out cases, and measure lost utility, latency and cost.</p></details>
+<details><summary>What should I say about the results?</summary><p>The model passed three simple support tasks. One attack failed against every mode, so it showed no defense advantage. The October model failed the clean banking task. The December report records the results for two 4B variants.</p></details>
+<details><summary>What is next?</summary><p>Repeat the frozen local configuration on additional legitimate tasks and check latency, evidence retrieval and answer quality before expanding security comparisons.</p></details>
 <div class="note"><strong>Try saying it aloud.</strong> Explain why a document cannot grant permission, why zero successful attacks can be misleading, and why a stricter policy can be worse for legitimate users.</div>
 </section>
 <noscript><p>Enable JavaScript for the interactive replay. All research results are also available in the GitHub repository below.</p></noscript>

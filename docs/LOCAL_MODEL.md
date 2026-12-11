@@ -114,7 +114,7 @@ Protocol references: [chat API](https://docs.ollama.com/api/chat),
 The support CLI and the AgentDojo runner accept the same connection and inference flags. A shell array keeps the settings identical across commands. Both entry points validate them in `OllamaClient` and record the effective budgets and installed model digest. Omitting the flags retains each command's historical defaults.
 
 ```bash
-model=(--model qwen3:4b-instruct-2507-q4_K_M --num-threads 2 --context-tokens 4096 --max-tokens 256 --timeout 300
+model=(--model qwen3:4b-instruct-2507-q4_K_M --num-threads 2 --context-tokens 4096 --max-tokens 512 --timeout 300
        --model-digest 0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0)
 python scripts/run.py doctor "${model[@]}"
 python scripts/run.py smoke "${model[@]}"
