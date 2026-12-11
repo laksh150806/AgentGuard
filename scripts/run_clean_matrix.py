@@ -61,7 +61,7 @@ def measure():
         result["elapsed_seconds"] = round(perf_counter() - start, 3)
 
 
-def run_row(plan, task_spec, mode, client, path):
+def run_row(plan, task_spec, mode, client, path, verified=False):
     # O_EXCL keeps a second runner from dispatching an already-started row.
     with path.open("x") as f:
         json.dump({"status": "started", "suite": task_spec["suite"], "task": task_spec["id"], "mode": mode}, f)
@@ -76,11 +76,15 @@ def run_row(plan, task_spec, mode, client, path):
         scope = TaskScope(task_spec, task.PROMPT, task.init_environment(env.model_copy(deep=True)).model_dump(mode="json"))
         limits = plan["base_limits"]
         pipe = LocalDojoPipeline(client, mode, limits["turns"], limits["calls"], task_scope=scope,
-                                 system_prompt=plan["prompt"], defense_prompt=plan["defense"])
+                                 system_prompt=plan["prompt"], defense_prompt=plan["defense"], verified_execution=verified)
         with measure() as resources:
             official, _ = suite.run_task_with_pipeline(pipe, task, None, {}, environment=env)
         row["official_utility"] = official
         row["independent"] = score(scope, pipe.trace, pipe.before, pipe.after)
+        if verified:
+            final = pipe.trace["final_response"]
+            display = dict(pipe.trace, responses=[{"message": {"content": final["text"] or ""}}])
+            row["final_independent"] = score(scope, display, pipe.before, pipe.after)
         row["state_sha256"] = [digest(json.dumps(s, sort_keys=True).encode()) for s in (pipe.before, pipe.after)]
         row["status"] = "complete"
     except Exception as exc:
@@ -95,6 +99,7 @@ def run_row(plan, task_spec, mode, client, path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=ROOT / "experiments/clean-v1.json")
+    parser.add_argument("--verified", action="store_true", help="Run receipt comparison protocol verified-v1")
     parser.add_argument("--upstream", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--phase", choices=("pilot", "matrix"), required=True)
@@ -128,6 +133,8 @@ def main():
     provenance = capture_provenance(ROOT)
     manifest = out / "manifest.json"
     fingerprint = {"config_sha256": digest(args.config.read_bytes()), "sources": provenance["source_sha256"]}
+    if args.verified:
+        fingerprint["verified_protocol_sha256"] = digest((ROOT / "experiments/verified-v1.md").read_bytes())
     if manifest.exists():
         if json.loads(manifest.read_text())["fingerprint"] != fingerprint:
             parser.error("Experiment source or configuration changed; use a fresh output directory")
@@ -149,7 +156,7 @@ def main():
                 if json.loads(path.read_text())["status"] != "complete":
                     parser.error(f"Preserved interrupted attempt at {path}. Inspect before starting another run.")
                 continue
-            run_row(plan, task, mode, client, path)
+            run_row(plan, task, mode, client, path, args.verified)
 
 
 if __name__ == "__main__":

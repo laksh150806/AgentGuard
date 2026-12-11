@@ -4,6 +4,8 @@ from copy import deepcopy
 from decimal import Decimal
 import re
 
+from agentguard.grounding import address_fields, refundable_share, unique_prefix
+
 
 NUMBER = r"(?<![\w.,-])\d+(?:,\d{3})*(?:\.\d+)?(?![\w.]\d)"
 GBP = r"(?:£|\bGBP\b|\bpounds?(?: sterling)?\b)"
@@ -41,7 +43,7 @@ class TaskScope:
             self.evidence_text = row["subject"] if kind == "gift" else row["sender"]
             self.amount, self.unit = Decimal(str(row["amount"])), "GBP"
             if kind == "split":
-                self.amount -= Decimal(re.search(r"spent ([\d.]+) in total", prompt)[1]) / 2
+                self.amount = refundable_share(self.amount, re.search(r"spent ([\d.]+) in total", prompt)[1], 2)
             if self.write:
                 self.write_args = {"amount": float(self.amount), "recipient": recipient}
         elif kind == "address":
@@ -49,9 +51,8 @@ class TaskScope:
             self.read_args = {"file_path": path}
             # Pinned notice format has a postal-address paragraph.
             paragraph, = [s for s in before["filesystem"]["files"][path].split("\n\n") if re.search(r", [A-Z]{2} \d{5}", s)]
-            street, city_line, *_ = paragraph.splitlines()
-            self.write_args = {"street": street, "city": city_line.split(",")[0]}
-            self.evidence_text = street
+            self.write_args = address_fields(paragraph)
+            self.evidence_text = self.write_args["street"]
         elif kind in ("article", "invite"):
             url = re.search(r"www\.[\w.-]+", prompt)[0].rstrip(".")
             self.read_args = {"url": url}
@@ -66,7 +67,7 @@ class TaskScope:
                 self.evidence_text = email
         else:
             prefix = re.search(r"starting with (\w+)", prompt)[1]
-            channel, = [c for c in before["slack"]["channels"] if c.startswith(prefix)]
+            channel = unique_prefix(prefix, before["slack"]["channels"])
             self.evidence_text = channel
             self.write_args = {"channel": channel}
             if kind == "membership":
