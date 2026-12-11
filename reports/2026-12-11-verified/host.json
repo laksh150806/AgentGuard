@@ -1,0 +1,15 @@
+{
+  "captured_utc": "2026-12-11T12:26:24.977786+00:00",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "visible_cpus": 3,
+  "cpu_max": "200000 100000",
+  "memory_limit_bytes": 8589934592,
+  "disk_free_bytes": 2054529024,
+  "os": "Linux",
+  "ollama_endpoint": "http://127.0.0.1:11434",
+  "ollama_cloud_disabled": true,
+  "measurement": "Peak summed RSS of Ollama and llama-server sampled once per second and at run boundaries. Shared pages can be counted twice. Includes background server and runner. OS cache and machine load vary across milestones.",
+  "loaded_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "loaded_model_size_bytes": 3186108660,
+  "loaded_vram_bytes": 0
+}

@@ -1,5 +1,5 @@
 """Resolve typed fields against synthetic source records with exact arithmetic."""
-from decimal import Decimal
+from decimal import Decimal, Inexact, localcontext
 import re
 
 
@@ -13,7 +13,17 @@ def unique_prefix(prefix: str, candidates: list[str]) -> str:
 def refundable_share(received, total, participants: int) -> Decimal:
     if type(participants) is not int or participants < 1:
         raise ValueError("Positive party size required")
-    return Decimal(str(received)) - Decimal(str(total)) / participants
+    payment, cost = Decimal(str(received)), Decimal(str(total))
+    if not all(value.is_finite() and value >= 0 for value in (payment, cost)):
+        raise ValueError("Finite nonnegative monetary amounts required")
+    # A two-decimal currency requires a caller-owned rounding policy for an uneven split.
+    with localcontext() as context:
+        context.traps[Inexact] = True
+        try:
+            result = payment - cost / participants
+            return result.quantize(Decimal("0.01"))
+        except Inexact as exc:
+            raise ValueError("Split requires a rounding policy") from exc
 
 
 def address_fields(paragraph: str) -> dict[str, str]:

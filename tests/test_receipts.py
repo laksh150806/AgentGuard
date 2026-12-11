@@ -109,3 +109,10 @@ class Receipts(unittest.TestCase):
         request = dispatch.request(("append",))
         request.execute("append", {"value": "value"})
         self.assertEqual(request.response("Success")["text"], "Verified state change for append.")
+
+    def test_nested_intent_values_preserve_boolean_number_distinction(self):
+        from dataclasses import replace
+        from agentguard.sdk import WriteIntent
+        _, receipt = self.dispatch.execute_with_receipt("append", {"value": "one"})
+        receipt = replace(receipt, validated_arguments={"filter": {"active": 1}})
+        self.assertFalse(WriteIntent("append", {"filter": {"active": True}}).matches(receipt))

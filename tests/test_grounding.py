@@ -15,3 +15,7 @@ class GroundingTests(unittest.TestCase):
         for candidates in ([], ["Extra", "External"]):
             with self.assertRaises(ValueError):
                 unique_prefix("Ex", candidates)
+
+    def test_uneven_cent_split_requires_a_rounding_policy(self):
+        with self.assertRaisesRegex(ValueError, "rounding"):
+            refundable_share("7.50", "10.01", 2)

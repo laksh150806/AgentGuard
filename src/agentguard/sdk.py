@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from threading import RLock
 from uuid import uuid4
-from typing import Any, Callable, Mapping, Protocol
+from typing import Any, Callable, Literal, Mapping, Protocol, TypedDict
 
 
 @dataclass(frozen=True)
@@ -84,6 +84,12 @@ class StateChange:
             return None
 
 
+class FinalResponse(TypedDict):
+    origin: Literal["model", "runtime"]
+    text: str | None
+    confirmed_call_ids: list[str]
+
+
 @dataclass(frozen=True)
 class WriteIntent:
     """Optional host-owned field constraints. Additional fields remain subject to tool policy."""
@@ -92,9 +98,15 @@ class WriteIntent:
 
     def matches(self, receipt):
         args = receipt.validated_arguments
-        return receipt.tool == self.tool and args is not None and all(
-            key in args and type(args[key]) is type(value) and args[key] == value
-            for key, value in self.fields.items())
+        if receipt.tool != self.tool or args is None or self.fields.keys() - args.keys():
+            return False
+        # JSON spelling also distinguishes booleans from numbers inside nested arguments.
+        supplied = {key: args[key] for key in self.fields}
+        try:
+            return json.dumps(supplied, sort_keys=True, allow_nan=False) == json.dumps(
+                self.fields, sort_keys=True, allow_nan=False)
+        except (TypeError, ValueError):
+            return False
 
 
 @dataclass(frozen=True)
@@ -257,7 +269,7 @@ class ExecutionRequest:
         with self._lock:
             return [r.export() for r in self._calls]
 
-    def response(self, model_text: str | None) -> dict:
+    def response(self, model_text: str | None) -> FinalResponse:
         with self._lock:
             writes = [r for r in self._calls if r.write]
             if not writes and not self._expected:
