@@ -18,6 +18,10 @@ has completed three smoke tasks and one paired custom scenario. `evaluate` now i
 clean/poisoned comparisons including prompt-only and enforced conditions. See
 [COMPARISON.md](COMPARISON.md) for definitions and limitations.
 
+## Clean matrix and independent correctness
+
+The v1 matrix preserves official AgentDojo utility in each row and evaluates units, source evidence, final confirmation, expected state and unintended changes separately. The benchmark scope, native tool calls, stop reasons and per-row resource measurements are available for inspection and offline replay. [Frozen protocol](../experiments/clean-v1.md) · [Results](../reports/2026-12-11-generalization/README.md)
+
 ## Next experimental stages
 
 1. Validate the implemented local model adapter and bounded tool loop on real

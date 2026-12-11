@@ -1,0 +1,13 @@
+# AgentGuard project status
+
+## Milestone 2 · December 11, 2026
+
+The pinned M1 model and historical evidence remain available at baseline commit `2bdc010ef1e7cc5e0e319aa566cfb455866e2219`. Milestone 2 added a versioned configuration, a two-domain clean matrix, independent component scores and a model-independent Python dispatch interface. The existing sandbox and benchmark adapter use the shared dispatcher. [SDK architecture and example](docs/ARCHITECTURE.md)
+
+The complete matrix passed 14/24 official utility checks and 11/24 independent checks. All 24 final states and scores reproduced from the saved structured responses. Verification passed 84 core and 15 optional integration tests. The static dashboard shows each mode's official and independent result and links to its trace. [Per-task results and limitations](reports/2026-12-11-generalization/README.md)
+
+**Decisions.** Freeze task IDs, prompts, budgets and criteria before running. Include both pilot rows once. Keep all failures. Compare full synthetic state, scope and final confirmation alongside official utility. Store metrics and model metadata with each experiment. Preserve original read-only enforcement for the M1 banking task.
+
+**Blockers to broader competence.** The model can claim a denied action succeeded, skip evidence retrieval, miscalculate a refund or use an unresolved channel prefix. The field and text checks are task-specific. One public fixture per task leaves generalization to new records unverified.
+
+**Exact next milestone.** Bind final write confirmations to successful tool receipts, test denied and failed writes against fresh synthetic records, and repeat the frozen clean suite with official and independent scores reported side by side. Keep v1 intact as the comparison. Continue holding adversarial expansion until the changed behavior has been demonstrated on legitimate tasks.

@@ -25,7 +25,7 @@ work it preserves, and the failures that remain. A defense that blocks everythin
 would be safe from many tool actions but useless as a support agent.
 
 This is a working research prototype. The core authorization engine, local agent
-loop, evaluation harness and mobile viewer are implemented. The pinned local configuration passes one public banking task across all three modes. Reliability on additional tasks and broader security evidence remain open.
+loop, evaluation harness and mobile viewer are implemented. The pinned local configuration passes one public banking task across all three modes. The subsequent eight-task clean study passed 14/24 official checks and 11/24 independent checks.
 
 ## How an action moves through AgentGuard
 
@@ -146,6 +146,12 @@ that still fits within the cap. The strict policy intentionally blocks a valid
 can satisfy a ₹20 cap and still be wrong. This limitation is an explicit test
 case. [Evaluation protocol and scoring →](docs/COMPARISON.md)
 
+## Milestone 2 · Clean generalization and developer SDK
+
+Eight banking and simulated Slack tasks produced **14/24 official utility passes** and **11/24 independent passes**. For an address update, the enforced adapter denied malformed city data while the model still claimed success. The dashboard exposes both scores and the underlying traces. [Results by task and mode](reports/2026-12-11-generalization/README.md)
+
+Applications can register typed tools, supply trusted execution context and permission policies, and consume structured decisions and ordered audit events. The support sandbox and both banking workflows share this dispatch boundary. [SDK example](examples/dispatch.py) · [Architecture](docs/ARCHITECTURE.md) · [Project status](PROJECT_STATUS.md)
+
 ## What the results show
 
 The original experiments used **Qwen3 1.7B on a local CPU**; the latest clean-task
@@ -198,7 +204,7 @@ beyond those allowances can incur charges. [Deployment details →](docs/MOBILE.
 
 ## What remains
 
-- Test the frozen Instruct configuration on additional clean tasks, including checks for units, before expanding benchmark attacks.
+- Bind claims about completed writes to confirmed tool effects and validate on fresh synthetic records.
 - Add live inference and live document ingestion to the demo interface.
 - Freeze held-out cases and measure security, useful task completion and latency.
 - Complete the related-work review and investigate adaptive attacks.

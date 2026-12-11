@@ -1,6 +1,6 @@
 # Mobile research console
 
-The console offers four-step policy replay, seven recorded experiment reports,
+The console offers a four-step policy replay, a 24-run clean-task score table, seven original experiment reports,
 scripted security/utility checks, JSON downloads and interview explanations.
 All amounts and records are synthetic. It makes no model API calls, needs no
 database, and has no paid backend or dependency installation.

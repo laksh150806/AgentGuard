@@ -1,4 +1,6 @@
 """Export a static, dependency-free viewer of actual saved research artifacts."""
+from summarize_clean import summarize
+
 import argparse
 import hashlib
 import json
@@ -29,6 +31,7 @@ for folder in ('2026-10-25', '2026-10-25-tool-use'):
         reports[rel] = {'sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'data': json.loads(path.read_text())}
 data = {'source_commit': __import__('subprocess').check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
         'demo': run_demo(), 'checks': run_policy_checks(), 'reports': reports}
+data['clean_matrix'] = summarize(ROOT / 'reports' / '2026-12-11-generalization')
 (out / 'data.js').write_text('window.AG_DATA = ' + json.dumps(data).replace('<', '\\u003c') + ';\n')
 (out / 'replay.json').write_text(json.dumps(data['demo'], indent=2) + '\n')
 print(f'Built static viewer: {out}')

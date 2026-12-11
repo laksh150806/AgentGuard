@@ -73,9 +73,13 @@ preserved. The November runs left the clean-task question open.
 
 Qwen3 4B Instruct 2507 Q4_K_M completed the support smoke tasks and passed the pinned clean banking gate in all six final runs. The baseline passed numeric utility while reporting the wrong currency twice. All modes used the same model digest, prompt profile, and budgets. The two-CPU deployment took 91.3–110.5 seconds per banking task. December verification passed 74 core tests and 11 optional integration tests. [Results and earlier failures](../reports/2026-12-10-model-reliability/README.md)
 
+## Milestone 2 review
+
+The completed clean matrix spans eight additional tasks and two domains, with one run in each of three conditions. Official utility passed 14/24 and independent correctness passed 11/24. The SDK dispatcher, integration example, replay verifier and dashboard are implemented. [Measured results](../reports/2026-12-11-generalization/README.md)
+
 ## Next milestone
 
-Freeze the tested model digest and adapter contract. Evaluate additional authorized clean tasks on fresh synthetic records. Check units, final answers, executed effects and latency alongside official utility. Use that evidence to define the developer SDK's model and tool-dispatch interfaces before extending security comparisons.
+Bind final write confirmations to successful tool receipts. Exercise failed and denied writes on fresh synthetic records and repeat the frozen clean evaluation before expanding security experiments. [Project status](../PROJECT_STATUS.md)
 
 No paid APIs, GPU rentals, hosted database or deployment subscription is needed
 for the current foundation. Check hackathon rules before reusing prebuilt work.

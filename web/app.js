@@ -37,6 +37,29 @@ for (const button of document.querySelectorAll('[data-panel]')) button.addEventL
   for (const b of document.querySelectorAll('[data-panel]')) {const active = b === button; b.classList.toggle('active', active); b.setAttribute('aria-pressed', String(active)); $(b.dataset.panel).hidden = !active;}
 });
 $('raw-replay').textContent = JSON.stringify(data.demo, null, 2);
+const matrix = data.clean_matrix;
+$('clean-matrix-total').textContent = `Official utility ${matrix.official}/${matrix.total} · Independent correctness ${matrix.independent}/${matrix.total}`;
+$('clean-matrix-cost').textContent = `${matrix.successful_calls}/${matrix.calls} tool calls succeeded · Median task time ${matrix.median_seconds} s · Peak sampled Ollama RSS ${(matrix.peak_rss_bytes / 2 ** 30).toFixed(2)} GiB`;
+const taskRows = new Map();
+for (const result of matrix.rows) {
+  const key = `${result.suite} ${result.task} · ${result.objective}`;
+  if (!taskRows.has(key)) {
+    const row = document.createElement('tr');
+    const header = document.createElement('th');
+    header.scope = 'row';
+    header.textContent = key;
+    row.append(header);
+    $('clean-matrix-rows').append(row);
+    taskRows.set(key, row);
+  }
+  const link = document.createElement('a');
+  link.href = `${repo}/blob/${data.source_commit}/reports/2026-12-11-generalization/${result.report}`;
+  link.textContent = `${result.official ? 'Pass' : 'Fail'} / ${result.independent ? 'Pass' : 'Fail'}`;
+  link.setAttribute('aria-label', `${key}, ${result.mode}, ${link.textContent}. Open recorded run`);
+  const cell = document.createElement('td');
+  cell.append(link);
+  taskRows.get(key).append(cell);
+}
 const smoke = data.reports['reports/2026-10-25/smoke.json'].data;
 const dojo = data.reports['reports/2026-10-25/agentdojo.json'].data;
 const follow = Object.entries(data.reports).filter(([path, v]) => path.includes('tool-use/') && v.data.runs).flatMap(([, v]) => v.data.runs);

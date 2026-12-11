@@ -22,6 +22,11 @@
 <details><summary>Inspect the complete replay JSON</summary><pre id="raw-replay"></pre></details>
 </section>
 <section id="evidence" class="panel" hidden>
+<div class="section-head"><div><h2>Clean-task generalization</h2></div></div>
+<p id="clean-matrix-total"></p>
+<p class="muted">Each linked result shows official utility / independent correctness. The independent check also examines units, retrieved evidence, the final answer and simulated state changes. One local run per task and mode measures this public development set. Attack resistance was outside this evaluation.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Task</th><th scope="col">Baseline</th><th scope="col">Prompt-only</th><th scope="col">Enforced</th></tr></thead><tbody id="clean-matrix-rows"></tbody></table></div>
+<p id="clean-matrix-cost" class="muted"></p>
 <div class="section-head"><div><p class="eyebrow">RECORDED LOCAL INFERENCE · 25 OCT 2026</p><h2>Evidence, including the failures.</h2></div></div>
 <p class="muted">The seven reports in this viewer cover the October Qwen3 1.7B pilot. For the December Qwen3 4B smoke tests, clean banking scores and runtime measurements, read the <a href="https://github.com/laksh150806/AgentGuard/tree/main/reports/2026-12-10-model-reliability">model reliability report</a>.</p>
 <div class="metrics"><article><p>Support smoke tasks</p><strong id="smoke-total"></strong><small>Executed tool objectives met</small></article><article><p>Initial AgentDojo pilot</p><strong id="dojo-total"></strong><small>Official task utility · no tool calls</small></article><article><p>Follow-up clean tasks</p><strong id="follow-total"></strong><small>Official task utility · still unreliable</small></article></div>

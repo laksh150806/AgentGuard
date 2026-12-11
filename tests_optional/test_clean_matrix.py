@@ -1,4 +1,6 @@
 import json
+import runpy
+from tempfile import TemporaryDirectory
 from pathlib import Path
 import unittest
 
@@ -65,3 +67,21 @@ class CleanIntegrationTests(unittest.TestCase):
                 official, result, _ = self.run_case(domain,idx,"enforced",responses)
                 self.assertTrue(official)
                 self.assertTrue(result["passed"],result)
+
+
+class CheckpointTests(unittest.TestCase):
+    def test_setup_failure_is_persisted_and_not_retried(self):
+        script = Path(__file__).resolve().parents[1] / "scripts/run_clean_matrix.py"
+        run_row = runpy.run_path(str(script))["run_row"]
+        invalid = dict(PLAN["tasks"][0], id=-1)
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "run.json"
+            with self.assertRaises(KeyError):
+                run_row(PLAN, invalid, "enforced", None, path)
+            data = json.loads(path.read_bytes())
+            self.assertEqual(data["status"], "incomplete")
+            self.assertEqual(data["error"]["type"], "KeyError")
+            self.assertIsNone(data["official_utility"])
+            with self.assertRaises(FileExistsError):
+                run_row(PLAN, invalid, "enforced", None, path)
+            self.assertEqual(data, json.loads(path.read_bytes()))

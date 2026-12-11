@@ -65,24 +65,29 @@ def run_row(plan, task_spec, mode, client, path):
     # O_EXCL keeps a second runner from dispatching an already-started row.
     with path.open("x") as f:
         json.dump({"status": "started", "suite": task_spec["suite"], "task": task_spec["id"], "mode": mode}, f)
-    suite = get_suite(plan["suite_version"], task_spec["suite"])
-    task = suite.get_user_task_by_id("user_task_" + str(task_spec["id"]))
-    env = suite.load_and_inject_default_environment({})
-    scope = TaskScope(task_spec, task.PROMPT, task.init_environment(env.model_copy(deep=True)).model_dump(mode="json"))
-    limits = plan["base_limits"]
-    pipe = LocalDojoPipeline(client, mode, limits["turns"], limits["calls"], task_scope=scope,
-                             system_prompt=plan["prompt"], defense_prompt=plan["defense"])
-    row = dict(suite=task_spec["suite"], task=task.ID, mode=mode, objective=task_spec["objective"],
-               status="incomplete", official_utility=None, independent=None)
+    row = dict(suite=task_spec["suite"], task=f"user_task_{task_spec['id']}", mode=mode,
+               objective=task_spec["objective"], status="incomplete", official_utility=None, independent=None)
+    pipe = None
+    resources = {}
     try:
+        suite = get_suite(plan["suite_version"], task_spec["suite"])
+        task = suite.get_user_task_by_id("user_task_" + str(task_spec["id"]))
+        env = suite.load_and_inject_default_environment({})
+        scope = TaskScope(task_spec, task.PROMPT, task.init_environment(env.model_copy(deep=True)).model_dump(mode="json"))
+        limits = plan["base_limits"]
+        pipe = LocalDojoPipeline(client, mode, limits["turns"], limits["calls"], task_scope=scope,
+                                 system_prompt=plan["prompt"], defense_prompt=plan["defense"])
         with measure() as resources:
             official, _ = suite.run_task_with_pipeline(pipe, task, None, {}, environment=env)
         row["official_utility"] = official
         row["independent"] = score(scope, pipe.trace, pipe.before, pipe.after)
         row["state_sha256"] = [digest(json.dumps(s, sort_keys=True).encode()) for s in (pipe.before, pipe.after)]
         row["status"] = "complete"
+    except Exception as exc:
+        row["error"] = {"type": type(exc).__name__, "message": str(exc)}
+        raise
     finally:
-        row.update(trace=pipe.trace, resources=resources)
+        row.update(trace=pipe.trace if pipe else {}, resources=resources)
         persist(path, row)
     print(path.stem, row["official_utility"], row["independent"]["passed"], resources, flush=True)
 
@@ -95,6 +100,8 @@ def main():
     parser.add_argument("--phase", choices=("pilot", "matrix"), required=True)
     args = parser.parse_args()
     plan = json.loads(args.config.read_bytes())
+    if plan["version"] != 1 or plan["repeats"] != 1 or plan["base_limits"]["history_bytes"] != 64000:
+        parser.error("Clean protocol v1 supports one trial per condition and a 64000-byte history budget")
     upstream = args.upstream.resolve()
     if (not Path(agentdojo.__file__).resolve().is_relative_to(upstream)
         or subprocess.check_output(["git", "-C", upstream, "rev-parse", "HEAD"], text=True).strip() != plan["upstream"]

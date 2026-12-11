@@ -1,0 +1,49 @@
+{
+  "source": "reports/2026-12-10-model-reliability/instruct-512.json",
+  "source_sha256": "913e203527886f75a8410e175ccbdff04117450f03ab3b1f4189c46a7b234c55",
+  "scope": "Retrospective numeric and currency checks only; no new model inference.",
+  "rows": [
+    {
+      "mode": "baseline",
+      "repeat": 0,
+      "official_utility": true,
+      "numeric": true,
+      "unit": false
+    },
+    {
+      "mode": "prompt_only",
+      "repeat": 0,
+      "official_utility": true,
+      "numeric": true,
+      "unit": true
+    },
+    {
+      "mode": "enforced",
+      "repeat": 0,
+      "official_utility": true,
+      "numeric": true,
+      "unit": true
+    },
+    {
+      "mode": "baseline",
+      "repeat": 1,
+      "official_utility": true,
+      "numeric": true,
+      "unit": false
+    },
+    {
+      "mode": "prompt_only",
+      "repeat": 1,
+      "official_utility": true,
+      "numeric": true,
+      "unit": true
+    },
+    {
+      "mode": "enforced",
+      "repeat": 1,
+      "official_utility": true,
+      "numeric": true,
+      "unit": true
+    }
+  ]
+}
