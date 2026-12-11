@@ -102,6 +102,16 @@ function showReceipt() {
     detail.textContent = 'No recorded action has this outcome.';
     return;
   }
+  const scores = totals.find(row => row.label === run.label);
+  if (scores) {
+    const summary = document.createElement('p');
+    const flag = value => value ? 'pass' : 'fail';
+    summary.textContent = `Official utility ${flag(scores.official)} · Raw correctness ${flag(scores.raw)} · User-facing correctness ${flag(scores.final)}`;
+    const source = document.createElement('a');
+    source.href = `${repo}/blob/${data.source_commit}/${run.source}`;
+    source.textContent = 'Open the full recorded run';
+    detail.append(summary, source);
+  }
   for (const r of run.receipts) {
     const card = document.createElement('article');
     card.className = 'receipt-card';

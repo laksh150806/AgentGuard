@@ -42,7 +42,8 @@ for path in sorted((ROOT / 'reports/2026-12-11-verified').glob('*-*.json')):
     trace = row['trace']
     label = f"{row['suite']} {row['task']} · {row['mode']}"
     data['receipt_traces'].append(dict(label=label, raw=trace['raw_answer'],
-                                      final=trace['final_response'], receipts=trace['receipts']))
+                                      final=trace['final_response'], receipts=trace['receipts'],
+                                      source=path.relative_to(ROOT).as_posix()))
     data['verified_scores'].append(dict(label=label, official=row['official_utility'],
                                         raw=row['independent']['passed'], final=row['final_independent']['passed']))
 (out / 'data.js').write_text('window.AG_DATA = ' + json.dumps(data).replace('<', '\\u003c') + ';\n')

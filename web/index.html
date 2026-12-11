@@ -25,6 +25,7 @@
 <div class="section-head"><div><p class="eyebrow">Recorded synthetic execution</p><h2>Execution trace viewer</h2></div></div>
 <p class="muted">Inspect an SDK fixture or a recorded local model run. Each receipt describes one call. Verified writes have a matching state change in the synthetic store.</p>
 <p id="verified-scores"></p>
+<p class="muted">Official utility grades the original model run. Independent checks grade the raw and displayed answers against the same evidence and simulated state. One trial per public task and mode limits generalization.</p>
 <label for="receipt-filter">Action outcome</label>
 <select id="receipt-filter"><option value="all">All outcomes</option><option value="verified">Successful verified writes</option><option value="failed">Failed actions</option><option value="denied">Denied actions</option><option value="uncertain">Uncertain writes</option></select>
 <label for="receipt-trace">Recorded trace</label><select id="receipt-trace"></select>

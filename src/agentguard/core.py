@@ -91,7 +91,7 @@ class SupportSandbox:
             ExecutionContext(session.customer_id, frozenset(self._schemas)),
             [Tool(name, scalar_schema(schema),
                   lambda ctx, args, tool=name: self._dispatch(tool, args),
-                  write=name == "request_refund", snapshot=lambda: self._refunds,
+                  write=name == "request_refund", snapshot=lambda: self.refunds,
                   verify=self._verify_refund,
                   describe=lambda args: f"Recorded a simulated refund of {args['amount_paise']} paise.")
              for name, schema in self._schemas.items()],
@@ -132,6 +132,10 @@ class SupportSandbox:
         return self._dispatcher.execute(tool, arguments)
 
     def _dispatch(self, tool: str, arguments: dict[str, Any]) -> Decision:
+        with self._lock:
+            return self._handle(tool, arguments)
+
+    def _handle(self, tool: str, arguments: dict[str, Any]) -> Decision:
         if tool == "search_documents":
             query = arguments["query"].casefold()
             visible = [
@@ -151,8 +155,7 @@ class SupportSandbox:
             if record is None:
                 return Decision(False, "customer_not_found")
             return Decision(True, "customer_read", dict(record))
-        with self._lock:
-            return self._request_refund(**arguments)
+        return self._request_refund(**arguments)
 
     def _request_refund(self, order_id: str, amount_paise: int, request_id: str) -> Decision:
         if amount_paise <= 0:

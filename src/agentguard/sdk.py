@@ -228,6 +228,8 @@ class Dispatcher:
 
     def request(self, expected_writes: tuple[str | WriteIntent, ...] = ()) -> "ExecutionRequest":
         """Start a host-scoped request. Declare intended writes even if the model skips them."""
+        if isinstance(expected_writes, str):
+            raise TypeError("Pass a sequence of tool names or intents")
         return ExecutionRequest(self, tuple(expected_writes))
 
 
