@@ -1,0 +1,50 @@
+{
+  "baseline": {
+    "median_us_per_request": 12.88,
+    "median_peak_python_bytes": 3160,
+    "batch_us_per_request": [
+      12.27542,
+      9.82383,
+      12.87796,
+      13.61364,
+      13.308959999999999,
+      12.56437,
+      13.229719999999999
+    ],
+    "peak_python_bytes": [
+      3160,
+      3160,
+      3160,
+      3160,
+      3160,
+      3160,
+      3160
+    ]
+  },
+  "verified": {
+    "median_us_per_request": 79.25,
+    "median_peak_python_bytes": 7260,
+    "batch_us_per_request": [
+      418.76251,
+      68.41875,
+      61.59925,
+      76.54648,
+      92.41366000000001,
+      79.25267,
+      404.40125
+    ],
+    "peak_python_bytes": [
+      7260,
+      7260,
+      7260,
+      7260,
+      7260,
+      7260,
+      7260
+    ]
+  },
+  "baseline_commit": "e07951d3a4c7a22a82f96c0fe525054aba0a0505",
+  "batch_size": 100,
+  "batches": 7,
+  "note": "One new dispatcher and one scalar write per request. Peak Python allocations sampled separately. Concurrent CPU inference can affect wall time."
+}

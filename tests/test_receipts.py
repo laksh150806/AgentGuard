@@ -15,6 +15,8 @@ class Receipts(unittest.TestCase):
     def test_verified_private_correlated(self):
         a, b = [self.dispatch.execute_with_receipt("append", {"value": "private value"})[1] for _ in range(2)]
         self.assertEqual(a.verification, "verified")
+        self.assertNotEqual(a.state_change.before_sha256, a.state_change.after_sha256)
+        self.assertNotIn("state_change", a.export())
         self.assertNotEqual(a.call_id, b.call_id)
         self.assertEqual(a.execution_id, b.execution_id)
         self.assertEqual(self.dispatch.audit[1].sequence, b.audit_sequence)
@@ -36,8 +38,7 @@ class Receipts(unittest.TestCase):
             self.rows.append("partial")
             raise RuntimeError("private exception")
         spec = Tool("append", self.spec.validate, fail, True, self.spec.snapshot, self.spec.verify)
-        dispatch = Dispatcher(
-                              ExecutionContext("owner", {"append"}), [spec])
+        dispatch = Dispatcher(ExecutionContext("owner", {"append"}), [spec])
         _, r = dispatch.execute_with_receipt("append", {"value": "expected"})
         self.assertEqual((r.execution, r.verification), ("failed", "uncertain"))
         self.assertEqual(len(dispatch.audit), 1)
@@ -63,3 +64,33 @@ class Receipts(unittest.TestCase):
             req.execute("request_refund", args)
         self.assertEqual([r["verification"] for r in req.export()], ["verified", "unchanged"])
         self.assertEqual(len(req.response("refunded twice")["confirmed_call_ids"]), 1)
+
+    def test_wrong_parameters_or_extra_write_cannot_confirm_expected_action(self):
+        from agentguard.sdk import WriteIntent
+        fields = {"value": "requested"}
+        req = self.dispatch.request((WriteIntent("append", fields),))
+        fields["value"] = "wrong"
+        req.execute("append", {"value": "wrong"})
+        response = req.response("Completed your request")
+        self.assertEqual(response["confirmed_call_ids"], [])
+        self.assertIn("outside the declared", response["text"])
+        self.assertIn("No matching", response["text"])
+
+    def test_uncertain_snapshot_and_native_result_text_cannot_attest_success(self):
+        def broken_snapshot():
+            raise OSError("snapshot unavailable")
+        tool = Tool("append", self.spec.validate, lambda *_: Decision(True, "success", {"verified": True}),
+                    True, broken_snapshot, lambda *_: True)
+        req = Dispatcher(ExecutionContext("owner", {"append"}), [tool]).request(("append",))
+        req.execute("append", {"value": "value"})
+        self.assertEqual(req.export()[0]["verification"], "uncertain")
+        self.assertEqual(req.response("Success")["confirmed_call_ids"], [])
+
+    def test_denied_attempt_does_not_consume_later_verified_intent(self):
+        req = self.dispatch.request(("append",))
+        req.execute("append", {"value": True})
+        req.execute("append", {"value": "corrected"})
+        self.assertEqual(req.response("Done")["confirmed_call_ids"], [req.export()[1]["call_id"]])
+        other = self.dispatch.request(("append",))
+        other.execute("append", {"value": "second request"})
+        self.assertNotEqual(req.export()[0]["execution_id"], other.export()[0]["execution_id"])

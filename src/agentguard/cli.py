@@ -24,6 +24,8 @@ def main() -> int:
         if name in ("run", "smoke", "evaluate"):
             if name == "run":
                 sub.add_argument("--task", required=True)
+                sub.add_argument("--intent", choices=("read", "write"), default="write",
+                                 help="Host response intent. Write requests use receipt-backed confirmations.")
             sub.add_argument("--max-turns", type=int, default=6)
             sub.add_argument("--max-tool-calls", type=int, default=12)
         if name == "evaluate":
@@ -62,6 +64,7 @@ def main() -> int:
                 exit_code = 1 if any(r["run"]["stop_reason"] != "final_answer" for r in output["runs"]) else 0
             else:
                 output = run_agent(client, SupportSandbox(Session("customer-demo")), args.task,
+                                   expected_writes=("request_refund",) if args.intent == "write" else (),
                                    max_turns=args.max_turns, max_tool_calls=args.max_tool_calls)
                 exit_code = 0 if output["stop_reason"] == "final_answer" else 1
     except (ValueError, ModelError) as exc:

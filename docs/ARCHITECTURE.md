@@ -11,3 +11,15 @@ Framework integrations implement `ChatClient` for model messages or adapt their 
 ## Run the SDK example
 
 From an installed checkout, run `python examples/dispatch.py`. With a source checkout only, use `PYTHONPATH=src python examples/dispatch.py`. A host policy admits one notebook write and refuses another. Both decisions appear in the same ordered audit stream.
+
+## Verified execution and response integrity
+
+Create one host-owned request per user operation with `dispatcher.request(expected_writes)`. Supply a sequence of tool names or `WriteIntent(tool, fields)` constraints. The request exposes the same `execute(tool, arguments)` protocol as the dispatcher. Use `request.response(raw_model_text)` for display and retain raw model output separately for evaluation. Read-only requests with no attempted write receive labelled model prose. The support CLI defaults to write intent and accepts `--intent read` for a read task.
+
+A tool registration can provide a write flag, a trusted snapshot callback, an exact state-transition verifier, and a host formatter. The dispatcher serializes the snapshot, policy check, single invocation, post-state check and audit record under its lock. Validation and permission checks precede the first snapshot. A handler exception can follow a partial mutation. The receipt preserves failed execution and uncertain state independently. An unchanged snapshot cannot attest a new write. The legacy dispatcher execute method still propagates handler exceptions. The request API returns a recorded failure.
+
+A private receipt holds the trusted context, validated arguments, execution and call identifiers, UTC timestamp, audit sequence, authorization, execution, verification and reason. Current SDK receipts also retain private JSON state fingerprints when available. Public receipt exports omit identity, arguments, native payloads and fingerprints. Full benchmark traces intentionally preserve synthetic prompts, model prose and native synthetic tool data for reproducibility. Never publish a production trace using this benchmark exporter.
+
+The response formatter accepts confirmed call IDs only from this request's internal receipt collection. A trusted formatter describes each verified invocation. Missing, denied, failed, unchanged, uncertain and additional writes are reported separately. Hosts supply field constraints when tool-level intent is too broad. Proof covers one observed transition inside the registered state boundary. It cannot attest external delivery, arbitrary prose, isolation from writers bypassing the dispatcher, or durable storage.
+
+Run `PYTHONPATH=src python examples/verified_execution.py` for three synthetic actions. The SDK example keeps the scripted success sentence visible for comparison with each runtime response.

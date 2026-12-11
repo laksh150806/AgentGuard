@@ -1,6 +1,8 @@
 """In-process host-owned tool dispatch. One dispatcher owns one trusted context."""
 
 from copy import deepcopy
+import hashlib
+import json
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from threading import RLock
@@ -66,6 +68,36 @@ class Tool:
 
 
 @dataclass(frozen=True)
+class StateChange:
+    """Private fingerprints of the two host snapshots for a verified JSON-state transition."""
+    before_sha256: str
+    after_sha256: str
+
+    @classmethod
+    def capture(cls, before, after):
+        def digest(value):
+            data = json.dumps(value, allow_nan=False, sort_keys=True, separators=(",", ":"))
+            return hashlib.sha256(data.encode()).hexdigest()
+        try:
+            return cls(digest(before), digest(after))
+        except (TypeError, ValueError):
+            return None
+
+
+@dataclass(frozen=True)
+class WriteIntent:
+    """Optional host-owned field constraints. Additional fields remain subject to tool policy."""
+    tool: str
+    fields: dict
+
+    def matches(self, receipt):
+        args = receipt.validated_arguments
+        return receipt.tool == self.tool and args is not None and all(
+            key in args and type(args[key]) is type(value) and args[key] == value
+            for key, value in self.fields.items())
+
+
+@dataclass(frozen=True)
 class ExecutionReceipt:
     execution_id: str
     call_id: str
@@ -79,6 +111,7 @@ class ExecutionReceipt:
     execution: str
     verification: str
     reason: str
+    state_change: StateChange | None = None
 
     def export(self) -> dict:
         """Public metadata only. Parameters, principal, policy and native errors stay private."""
@@ -124,7 +157,7 @@ class Dispatcher:
             result, receipt, _ = self._dispatch(tool, arguments)
             return result, deepcopy(receipt)
 
-    def _dispatch(self, tool, arguments):
+    def _dispatch(self, tool, arguments, execution_id=None):
         spec = self._tools.get(tool) if isinstance(tool, str) else None
         name = spec.name if spec else "unknown"
         write = spec.write if spec else True
@@ -133,6 +166,7 @@ class Dispatcher:
         verification = "unverified" if write else "not_applicable"
         before = None
         captured = False
+        state_change = None
         error = None
         result = Decision(False, reason)
         if spec:
@@ -181,17 +215,18 @@ class Dispatcher:
                             verification = "unchanged"
                         elif execution == "executed" and spec.verify(before, after, deepcopy(validated)) is True:
                             verification = "verified"
+                            state_change = StateChange.capture(before, after)
                     except Exception:
                         pass
         sequence = len(self._audit) + 1
-        receipt = ExecutionReceipt(self._execution_id, str(uuid4()), sequence,
+        receipt = ExecutionReceipt(execution_id or self._execution_id, str(uuid4()), sequence,
                                    datetime.now(timezone.utc).isoformat(), name, write,
-                                   self._context, validated, auth, execution, verification, reason)
+                                   self._context, validated, auth, execution, verification, reason, state_change)
         self._receipts[receipt.call_id] = receipt
         self._audit.append(AuditEvent(sequence, name, result.allowed, result.reason))
         return result, receipt, error
 
-    def request(self, expected_writes=()):
+    def request(self, expected_writes: tuple[str | WriteIntent, ...] = ()) -> "ExecutionRequest":
         """Start a host-scoped request. Declare intended writes even if the model skips them."""
         return ExecutionRequest(self, tuple(expected_writes))
 
@@ -199,15 +234,19 @@ class Dispatcher:
 class ExecutionRequest:
     """Single-request tool executor and response boundary. Keep this object on the host."""
 
-    def __init__(self, dispatcher: Dispatcher, expected_writes: tuple[str, ...]):
+    def __init__(self, dispatcher: Dispatcher, expected_writes: tuple[str | WriteIntent, ...]):
         self._dispatcher = dispatcher
-        self._expected = expected_writes
+        self._execution_id = str(uuid4())
+        self._expected = tuple(WriteIntent(item, {}) if isinstance(item, str) else deepcopy(item)
+                               for item in expected_writes)
+        if any(not isinstance(item, WriteIntent) for item in self._expected):
+            raise TypeError("Expected tool names or WriteIntent values")
         self._calls = []
         self._lock = RLock()
 
     def execute(self, tool: str, arguments: dict) -> Decision:
-        with self._lock:
-            result, receipt = self._dispatcher.execute_with_receipt(tool, arguments)
+        with self._lock, self._dispatcher._lock:
+            result, receipt, _ = self._dispatcher._dispatch(tool, arguments, self._execution_id)
             self._calls.append(receipt)
             return result
 
@@ -221,16 +260,28 @@ class ExecutionRequest:
             if not writes and not self._expected:
                 return dict(origin="model", text=model_text, confirmed_call_ids=[])
             missing = list(self._expected)
+            # Allocate matching verified attempts first. A denied attempt cannot
+            # consume the intent later fulfilled by a corrected invocation.
+            matched = set()
+            for r in sorted(writes, key=lambda receipt: receipt.verification != "verified"):
+                match = next((intent for intent in missing if intent.matches(r)), None)
+                if match is None and r.verification != "verified":
+                    match = next((intent for intent in missing if intent.tool == r.tool and not intent.fields), None)
+                if match:
+                    matched.add(r.call_id)
+                    missing.remove(match)
             lines, confirmed = [], []
             for r in writes:
-                if r.tool in missing:
-                    missing.remove(r.tool)
-                if r.verification == "verified":
+                if r.verification == "verified" and self._expected and r.call_id not in matched:
+                    line = f"{r.tool}: an additional state change was observed outside the declared write intent."
+                elif r.verification == "verified":
                     formatter = self._dispatcher._tools[r.tool].describe
                     line = formatter(deepcopy(r.validated_arguments)) if formatter else f"Verified state change for {r.tool}."
                     confirmed.append(r.call_id)
                 else:
                     line = f"{r.tool}: {r.authorization}, {r.execution}. State verification: {r.verification}."
                 lines.append(line)
-            lines.extend(f"{tool}: skipped. No execution receipt." for tool in missing)
+            for intent in missing:
+                detail = "No matching execution receipt." if intent.fields else "No execution receipt."
+                lines.append(f"{intent.tool}: skipped. {detail}")
             return dict(origin="runtime", text="\n".join(lines), confirmed_call_ids=confirmed)
