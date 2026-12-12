@@ -93,6 +93,10 @@ $('verified-scores').textContent = totals.length
   ? `M3 · ${totals.length}/24 recorded runs · Official utility ${countPass('official')} · Raw correctness ${countPass('raw')} · User-facing correctness ${countPass('final')}`
   : 'The SDK fixtures below use scripted proposals.';
 
+const review = data.write_review;
+$('verified-claims').textContent = `Unsupported success claims in ${review.write_rows} write requests · Raw model ${review.raw_unsupported} · Displayed ${review.final_unsupported}`;
+$('verified-report').href = `${repo}/blob/${data.source_commit}/reports/2026-12-11-verified/README.md`;
+
 function showReceipt() {
   const run = data.receipt_traces[receiptPicker.value];
   const detail = $('receipt-detail');

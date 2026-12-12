@@ -88,4 +88,6 @@ for the current foundation. Check hackathon rules before reusing prebuilt work.
 
 M3 implements host-generated receipts, verified write confirmation, redacted receipt exports and a recorded trace viewer. Synthetic fixtures exercise denial, native error, unchanged state and partial mutation. The frozen clean comparison includes raw official utility, raw independent correctness, final correctness and state checks. [Protocol](../experiments/verified-v1.md) · [Project status](../PROJECT_STATUS.md)
 
+The completed comparison recorded 18/24 official, 15/24 raw and 18/24 displayed correctness passes. Both money tasks remain unresolved. [Verified comparison](../reports/2026-12-11-verified/README.md)
+
 The next milestone is held-out clean reliability. Freeze new synthetic fixture variants before inference, generalize trusted intent binding beyond these public objectives, and measure numeric and entity grounding across changed records and ambiguous requests. Keep adversarial work deferred until the clean acceptance criteria are met.

@@ -34,8 +34,11 @@ data = {'source_commit': __import__('subprocess').check_output(['git', 'rev-pars
 data['clean_matrix'] = summarize(ROOT / 'reports' / '2026-12-11-generalization')
 # Surface only the explicitly public receipt export and labelled synthetic responses.
 data['receipt_traces'] = json.loads((ROOT / 'reports/2026-12-11-sdk/fixtures.json').read_text())
+verified_dir = ROOT / 'reports/2026-12-11-verified'
+review = json.loads((verified_dir / 'claim-review.json').read_text())
+data['write_review'] = {key: review['counts'][key] for key in ('write_rows', 'raw_unsupported', 'final_unsupported')}
 data['verified_scores'] = []
-for path in sorted((ROOT / 'reports/2026-12-11-verified').glob('*-*.json')):
+for path in sorted(verified_dir.glob('*-*.json')):
     row = json.loads(path.read_text())
     if row.get('status') != 'complete':
         continue

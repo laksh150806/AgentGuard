@@ -19,6 +19,8 @@ Ollama, not on the Render website. All customer records and refunds are syntheti
 
 AgentGuard now gives the host a receipt for each call and derives write confirmations from observed synthetic state changes. The SDK example runs a successful, denied and failed operation locally with `PYTHONPATH=src python examples/verified_execution.py`. The **Real results** panel on Render shows authorization, execution, state verification and the displayed response for recorded runs. [SDK architecture](docs/ARCHITECTURE.md) · [Example](examples/verified_execution.py)
 
+Fresh M3 inference passed 18/24 official checks, 15/24 independent checks on the original answer and 18/24 on the displayed answer. The host emitted zero unsupported success confirmations across 18 write requests. Both refund calculations still failed across all modes. [Per-task measurements and reviewed claims](reports/2026-12-11-verified/README.md)
+
 Replaying the original 24 M2 runs with identical model proposals and tool decisions preserved 14 official passes and 11 raw correctness passes. Receipt-backed display raised final correctness to 12/24 by naming the resolved Slack channel. It also withheld three address-update confirmations for incorrect or denied writes. A truthful failure notice still fails the requested write objective. [Paired replay](reports/2026-12-11-sdk/m2-paired-replay.json) · [Fresh-run protocol](experiments/verified-v1.md) · [Status](PROJECT_STATUS.md)
 
 ## What the project investigates

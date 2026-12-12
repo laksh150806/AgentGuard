@@ -2,7 +2,9 @@
 
 ## Milestone 3 · verified execution
 
-The shared dispatcher issues private host receipts and a redacted export. Request-scoped rendering covers skipped, denied, failed, unchanged, uncertain and verified writes. The dashboard and runnable SDK example expose separate execution and display stages. Two fresh inference pilot rows passed all three utility and correctness checks. The other cells use the same fixed code and budgets and checkpoint individually. [Protocol](experiments/verified-v1.md) · [Recorded runs](reports/2026-12-11-verified)
+The shared dispatcher issues private host receipts and a redacted export. Request-scoped rendering covers skipped, denied, failed, unchanged, uncertain and verified writes. The dashboard and runnable SDK example expose separate execution and display stages. All 24 fresh inference checkpoints completed and replayed. Official utility reached 18/24, raw correctness 15/24, displayed correctness 18/24 and expected state 18/24. Manual review found two raw unsupported completion claims and zero in 18 receipt-controlled write responses. Two unrestricted transfers wrote the wrong amount. Both money tasks failed in all three modes. Verification passed 99 core and 17 optional tests. [Results and failure analysis](reports/2026-12-11-verified/README.md)
+
+**Next milestone.** Freeze held-out synthetic variants for shared-expense and incoming-transfer refunds. Test transaction direction, counterparties, exact arithmetic, ambiguous entities and general-purpose intent registration before any adversarial expansion.
 
 A zero-inference replay held all 24 original M2 decisions and model responses fixed. Receipt rendering improved displayed correctness from 11/24 to 12/24 while preserving 14/24 official utility and suppressing all three unsupported address confirmations. This isolates a display-layer effect from model and prompt changes. [Paired evidence](reports/2026-12-11-sdk/m2-paired-replay.json)
 
