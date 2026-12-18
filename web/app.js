@@ -163,7 +163,7 @@ function showPolicy() {
   detail.replaceChildren();
   const receipt = example.receipts[example.receipts.length - 1];
   const stages = [
-    ['Requested intent', example.requested],
+    ['Requested intent and policy', {request: example.requested, policy: example.policy}],
     ['Evidence and calculation', {records: example.evidence, calculation: example.calculation, clarification: example.clarification}],
     ['Validated proposal', receipt.arguments_validated ? example.arguments : 'Invalid arguments'],
     ['Policy decision', {authorization: receipt.authorization, reason: receipt.reason, handler: example.decision}],

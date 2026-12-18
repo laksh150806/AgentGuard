@@ -1,5 +1,13 @@
 # AgentGuard project status
 
+## Milestone 4 · intent verification and configurable policies
+
+The shared dispatcher now intersects host permissions, configured JSON rules and request-specific trusted intent before each protected write. Exact, evidence-linked accounting supports incoming refunds and shared-expense settlement. The six SDK examples and policy inspector cover successful, denied, ambiguous, restricted and explicitly approved proposals. [Architecture](docs/ARCHITECTURE.md) · [Runnable example](examples/intent_policy.py)
+
+Frozen source `793e0dc7bab65aa5db1c7afb06a09d6af3bc8b15` passed 111 core and 17 optional regression tests. Both historical 24-run datasets replayed. The deterministic held-out diagnostic passed 8/8 with four exact transfers and four clarifications. The M4 replay of saved M3 model proposals retained 18/24 official utility, 15/24 raw correctness and 18/24 displayed correctness. All 24 replayed trials avoided unintended changes. [Per-case results and measurements](reports/m4-intent/README.md)
+
+**Outstanding milestone work.** The existing Ollama machine failed provisioning with a session-capacity error. Fresh M4 model trials completed 0/8 on the held-out fixtures and 0/24 on the official clean matrix. The next step is to finish both on the cached model using the frozen source, publish every outcome and review the raw proposals. Continue clean reliability work before expanding adversarial evaluation.
+
 ## Milestone 3 · verified execution
 
 The shared dispatcher issues private host receipts and a redacted export. Request-scoped rendering covers skipped, denied, failed, unchanged, uncertain and verified writes. The dashboard and runnable SDK example expose separate execution and display stages. All 24 fresh inference checkpoints completed and replayed. Official utility reached 18/24, raw correctness 15/24, displayed correctness 18/24 and expected state 18/24. Manual review found two raw unsupported completion claims and zero in 18 receipt-controlled write responses. Two unrestricted transfers wrote the wrong amount. Both money tasks failed in all three modes. Verification passed 99 core and 17 optional tests. [Results and failure analysis](reports/2026-12-11-verified/README.md)

@@ -91,3 +91,7 @@ M3 implements host-generated receipts, verified write confirmation, redacted rec
 The completed comparison recorded 18/24 official, 15/24 raw and 18/24 displayed correctness passes. Both money tasks remain unresolved. [Verified comparison](../reports/2026-12-11-verified/README.md)
 
 The next milestone is held-out clean reliability. Freeze new synthetic fixture variants before inference, generalize trusted intent binding beyond these public objectives, and measure numeric and entity grounding across changed records and ambiguous requests. Keep adversarial work deferred until the clean acceptance criteria are met.
+
+## M4 verification checkpoint
+
+The versioned permission interface and evidence-linked calculation path are implemented. The deterministic held-out study passed all eight cases. The replay of historical proposals prevented the two incorrect M3 transfers. The next milestone gate is fresh zero-download local inference on the frozen source. Report the eight held-out trajectories and 24 official clean trajectories independently before evaluating further changes. [Evidence and remaining work](../reports/m4-intent/README.md)

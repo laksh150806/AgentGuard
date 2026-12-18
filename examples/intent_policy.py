@@ -2,7 +2,9 @@
 from copy import deepcopy
 import json
 from pathlib import Path
-from agentguard.ledger import LedgerSession, ledger_policy
+from agentguard.finance import quote
+from agentguard.ledger import LedgerSession
+from agentguard.policy import Policy
 
 
 def examples():
@@ -13,17 +15,20 @@ def examples():
         data = deepcopy(fixture)
         if name == "ambiguous recipient":
             data["entities"].append(dict(id="other-demo-id", name=data["request"]["counterparty"]))
-        from agentguard.finance import quote
         reference = quote(fixture["request"], fixture["entities"], fixture["transfers"])
         arguments = dict(recipient=reference.recipient, minor=reference.minor, currency=reference.currency)
-        session = LedgerSession(data, ledger_policy(maximum=1 if name == "policy limit" else None,
-                                approval=name in ("approved","approval required")),
+        config = json.loads((root / "examples/ledger-policy.json").read_text())
+        rule = config["tools"]["transfer"]
+        rule["approval"] = name in ("approved", "approval required")
+        if name == "policy limit":
+            rule["ranges"]["minor"] = [1, 1]
+        session = LedgerSession(data, Policy.from_json(json.dumps(config)),
                                 approved_arguments=arguments if name == "approved" else None)
         read = session.execute("read_evidence", {})
         if name == "wrong amount":
             arguments["minor"] += 1
         result = session.execute("transfer", arguments)
-        results.append(dict(scenario=name, requested=data["request"], calculation=read.data["calculation"],
+        results.append(dict(scenario=name, requested=data["request"], policy=config, calculation=read.data["calculation"],
                        evidence=read.data["records"], arguments=arguments, clarification=session.clarification,
                        decision=result.reason, receipts=session.request.export(), final=session.final("Done")))
     return results

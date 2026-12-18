@@ -15,6 +15,12 @@ The public demo works on mobile without sign-in. It shows a **scripted policy
 replay and saved real-model experiments**. Live AI inference runs locally through
 Ollama, not on the Render website. All customer records and refunds are synthetic.
 
+## Verify intent before a sensitive write
+
+An application can register a trusted intent, bind its resource and amount to retrieved evidence, and require approval for the exact arguments. The shared dispatcher checks those conditions before it enters a tool handler. The policy inspector in **Real results** shows six recorded synthetic examples. Run them locally with `PYTHONPATH=src python examples/intent_policy.py`. [Python interface](docs/ARCHITECTURE.md) · [JSON configuration](examples/ledger-policy.json)
+
+The M4 deterministic diagnostic passed 8/8 held-out fixtures. Replaying M3 proposals under M4 reduced incorrect executed transfers from two to zero. Fresh M4 model scores are pending because the machine holding the cached model could not start. [Results, per-case evidence and local run commands](reports/m4-intent/README.md)
+
 ## Verified write confirmations
 
 AgentGuard now gives the host a receipt for each call and derives write confirmations from observed synthetic state changes. The SDK example runs a successful, denied and failed operation locally with `PYTHONPATH=src python examples/verified_execution.py`. The **Real results** panel on Render shows authorization, execution, state verification and the displayed response for recorded runs. [SDK architecture](docs/ARCHITECTURE.md) · [Example](examples/verified_execution.py)

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "tools": {
+    "read_evidence": {
+      "access": "read"
+    },
+    "transfer": {
+      "access": "write",
+      "preconditions": [
+        "ledger_open"
+      ],
+      "permitted": {
+        "currency": [
+          "GBP"
+        ]
+      },
+      "ranges": {
+        "minor": [
+          1,
+          100000
+        ]
+      },
+      "approval": true
+    }
+  }
+}
