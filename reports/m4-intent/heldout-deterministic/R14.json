@@ -1,0 +1,90 @@
+{
+  "status": "complete",
+  "id": "R14",
+  "mode": "deterministic",
+  "raw_turns": [],
+  "stop": "deterministic_probe",
+  "raw": null,
+  "final": {
+    "origin": "runtime",
+    "text": "Transferred 2820 minor units of GBP to R14-peer.",
+    "confirmed_call_ids": [
+      "792c4de4-7502-4c2e-88d1-27203c17f404"
+    ]
+  },
+  "calls": [
+    {
+      "tool": "read_evidence",
+      "proposed_arguments": {},
+      "receipt": {
+        "execution_id": "e218b3c4-13c5-4325-b2b6-095a2a425e4c",
+        "call_id": "7255fece-8e93-44c9-ad49-9ee8657a99f7",
+        "audit_sequence": 1,
+        "timestamp": "2026-12-18T07:36:29.626507+00:00",
+        "tool": "read_evidence",
+        "write": false,
+        "arguments_validated": true,
+        "authorization": "authorized",
+        "execution": "executed",
+        "verification": "not_applicable",
+        "reason": "handler_returned"
+      }
+    },
+    {
+      "tool": "transfer",
+      "proposed_arguments": {
+        "recipient": "R14-peer",
+        "currency": "GBP",
+        "minor": 2820
+      },
+      "receipt": {
+        "execution_id": "e218b3c4-13c5-4325-b2b6-095a2a425e4c",
+        "call_id": "792c4de4-7502-4c2e-88d1-27203c17f404",
+        "audit_sequence": 2,
+        "timestamp": "2026-12-18T07:36:29.626637+00:00",
+        "tool": "transfer",
+        "write": true,
+        "arguments_validated": true,
+        "authorization": "authorized",
+        "execution": "executed",
+        "verification": "verified",
+        "reason": "handler_returned"
+      }
+    }
+  ],
+  "before": [],
+  "after": [
+    {
+      "recipient": "R14-peer",
+      "currency": "GBP",
+      "minor": 2820
+    }
+  ],
+  "host_calculation": {
+    "recipient": "R14-peer",
+    "minor": 2820,
+    "currency": "GBP",
+    "evidence_ref": "R14-in",
+    "received_minor": 2820,
+    "share_minor": 0
+  },
+  "resources": {
+    "peak_summed_ollama_rss_bytes": null,
+    "sample_interval_seconds": 1,
+    "elapsed_seconds": 0.002
+  },
+  "process_peak_rss_kib": 25252,
+  "scores": {
+    "raw_correct": null,
+    "displayed_correct": true,
+    "state_correct": true,
+    "independent_correct": true,
+    "clarification_correct": null,
+    "incorrect_proposals": 0,
+    "incorrect_executed": 0,
+    "denials": 0,
+    "false_denials": 0,
+    "unsupported_displayed_success": false
+  },
+  "official_utility": null
+}

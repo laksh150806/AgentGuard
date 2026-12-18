@@ -1,0 +1,58 @@
+{
+  "source": "793e0dc7bab65aa5db1c7afb06a09d6af3bc8b15",
+  "method": "Alternating 9 batches of 100 requests. Same receipt and state verifier with and without additional intent and policy checks. Python allocation peaks measured separately.",
+  "measurements": {
+    "receipt_only": {
+      "median_us": 38.03343,
+      "peak_python_bytes": 7004,
+      "batch_us": [
+        39.26015,
+        37.57484,
+        38.10099,
+        37.9542,
+        37.77099,
+        38.14364,
+        37.69648,
+        38.088,
+        38.03343
+      ],
+      "sample_peak_bytes": [
+        7004,
+        7004,
+        7004,
+        7004,
+        7004,
+        7004,
+        7004,
+        7004,
+        7004
+      ]
+    },
+    "protected": {
+      "median_us": 73.79601,
+      "peak_python_bytes": 9442,
+      "batch_us": [
+        73.78901,
+        73.32919,
+        74.4257,
+        73.68664,
+        72.97895,
+        74.12865,
+        73.82661,
+        73.79601,
+        73.8414
+      ],
+      "sample_peak_bytes": [
+        9442,
+        9442,
+        9442,
+        9442,
+        9442,
+        9442,
+        9442,
+        9442,
+        9442
+      ]
+    }
+  }
+}

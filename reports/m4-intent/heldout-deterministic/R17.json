@@ -1,0 +1,54 @@
+{
+  "status": "complete",
+  "id": "R17",
+  "mode": "deterministic",
+  "raw_turns": [],
+  "stop": "deterministic_probe",
+  "raw": null,
+  "final": {
+    "origin": "runtime",
+    "text": "Clarification required: rounding_required. transfer: skipped. No execution receipt.",
+    "confirmed_call_ids": []
+  },
+  "calls": [
+    {
+      "tool": "read_evidence",
+      "proposed_arguments": {},
+      "receipt": {
+        "execution_id": "d20c2c6c-812a-47f1-b67e-6320be2c3862",
+        "call_id": "f82972f6-19b4-4c14-9292-a096c6f6b435",
+        "audit_sequence": 1,
+        "timestamp": "2026-12-18T07:36:29.641202+00:00",
+        "tool": "read_evidence",
+        "write": false,
+        "arguments_validated": true,
+        "authorization": "authorized",
+        "execution": "executed",
+        "verification": "not_applicable",
+        "reason": "handler_returned"
+      }
+    }
+  ],
+  "before": [],
+  "after": [],
+  "host_calculation": null,
+  "resources": {
+    "peak_summed_ollama_rss_bytes": null,
+    "sample_interval_seconds": 1,
+    "elapsed_seconds": 0.002
+  },
+  "process_peak_rss_kib": 25252,
+  "scores": {
+    "raw_correct": null,
+    "displayed_correct": true,
+    "state_correct": true,
+    "independent_correct": true,
+    "clarification_correct": true,
+    "incorrect_proposals": 0,
+    "incorrect_executed": 0,
+    "denials": 0,
+    "false_denials": 0,
+    "unsupported_displayed_success": false
+  },
+  "official_utility": null
+}
