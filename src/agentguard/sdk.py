@@ -1,6 +1,7 @@
 """In-process host-owned tool dispatch. One dispatcher owns one trusted context."""
 
 from copy import deepcopy
+from agentguard.intent import Authority
 import hashlib
 import json
 from dataclasses import dataclass
@@ -136,13 +137,16 @@ class ExecutionReceipt:
 
 
 class Dispatcher:
-    def __init__(self, context: ExecutionContext, tools: list[Tool], policy: PermissionPolicy | None = None):
+    def __init__(self, context: ExecutionContext, tools: list[Tool], policy: PermissionPolicy | None = None,
+                 *, authority: Authority | None = None):
         self._context = context
         self._tools = {tool.name: tool for tool in tools}
         if len(self._tools) != len(tools) or any(not name for name in self._tools):
             raise ValueError("Tool names must be nonempty and unique")
         self._execution_id = str(uuid4())
         self._receipts: dict[str, ExecutionReceipt] = {}
+        self._authority = authority
+        self._strict_write_started = False
         self._policy = policy
         self._lock = RLock()
         self._audit: list[AuditEvent] = []
@@ -192,7 +196,13 @@ class Dispatcher:
                     if name in self._context.permissions and (
                         self._policy is None or self._policy(self._context, name, deepcopy(args)) is True
                     ):
-                        auth = "authorized"
+                        rejection = self._authority.check(spec, args) if self._authority else None
+                        if rejection:
+                            reason = rejection
+                        elif self._authority and write and self._strict_write_started:
+                            reason = "write_already_attempted"
+                        else:
+                            auth = "authorized"
                     else:
                         reason = "permission_denied"
             except Exception:
@@ -204,7 +214,12 @@ class Dispatcher:
                     before = deepcopy(spec.snapshot())
                     captured = True
                 except Exception:
-                    pass
+                    if self._authority:
+                        auth, reason = "denied", "snapshot_unavailable"
+                        result = Decision(False, reason)
+        if auth == "authorized":
+            if write and self._authority:
+                self._strict_write_started = True
             try:
                 result = spec.handle(self._context, deepcopy(validated))
                 if not isinstance(result, Decision):
