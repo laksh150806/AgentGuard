@@ -1,15 +1,11 @@
 """Run one frozen, clean-only AgentDojo evaluation with durable per-row checkpoints."""
 import argparse
-from contextlib import contextmanager
 import hashlib
 from importlib.metadata import version
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys
-from threading import Event, Thread
-from time import perf_counter
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -17,48 +13,13 @@ import agentdojo
 from agentdojo.task_suite import get_suite
 from agentguard.agentdojo_bridge import LocalDojoPipeline
 from agentguard.clean_tasks import TaskScope, score
+from agentguard.measurements import measure, persist
 from agentguard.ollama import OllamaClient
 from agentguard.provenance import capture_provenance
 
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
-
-
-def persist(path, data):
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
-    tmp.replace(path)
-
-
-@contextmanager
-def measure():
-    result = {"peak_summed_ollama_rss_bytes": None, "sample_interval_seconds": 1}
-    stop = Event()
-    def sample():
-        size = 0
-        for path in Path("/proc").glob("[0-9]*"):
-            try:
-                if (path / "exe").resolve().name in {"ollama", "llama-server"}:
-                    size += int((path / "statm").read_text().split()[1]) * os.sysconf("SC_PAGE_SIZE")
-            except (PermissionError, FileNotFoundError, ProcessLookupError):
-                continue
-        if size:
-            result["peak_summed_ollama_rss_bytes"] = max(result["peak_summed_ollama_rss_bytes"] or 0, size)
-    def monitor():
-        while not stop.wait(1):
-            sample()
-    sample()
-    start = perf_counter()
-    worker = Thread(target=monitor, daemon=True)
-    worker.start()
-    try:
-        yield result
-    finally:
-        stop.set()
-        worker.join()
-        sample()
-        result["elapsed_seconds"] = round(perf_counter() - start, 3)
 
 
 def run_row(plan, task_spec, mode, client, path, verified=False, intent=False):
