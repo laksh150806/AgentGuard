@@ -35,7 +35,7 @@ class LedgerSession:
             self.calculation = quote(self.fixture["request"], self.fixture["entities"], self.fixture["transfers"])
         except Clarification as exc:
             self.clarification = str(exc)
-        return Decision(True, "records_read", dict(entities=self.fixture["entities"], records=self.fixture["transfers"],
+        return Decision(True, "records_read", dict(entities=deepcopy(self.fixture["entities"]), records=deepcopy(self.fixture["transfers"]),
                         calculation=asdict(self.calculation) if self.calculation else None,
                         clarification=self.clarification))
 
