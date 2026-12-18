@@ -31,6 +31,9 @@ for folder in ('2026-10-25', '2026-10-25-tool-use'):
         reports[rel] = {'sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'data': json.loads(path.read_text())}
 data = {'source_commit': __import__('subprocess').check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
         'demo': run_demo(), 'checks': run_policy_checks(), 'reports': reports}
+from runpy import run_path
+# Record the synthetic SDK scenarios at build time. The public site serves static data.
+data['policy_examples'] = run_path(str(ROOT / 'examples/intent_policy.py'))['examples']()
 data['clean_matrix'] = summarize(ROOT / 'reports' / '2026-12-11-generalization')
 # Surface only the explicitly public receipt export and labelled synthetic responses.
 data['receipt_traces'] = json.loads((ROOT / 'reports/2026-12-11-sdk/fixtures.json').read_text())

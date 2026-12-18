@@ -152,3 +152,34 @@ function filterReceipts() {
 receiptFilter.addEventListener('change', filterReceipts);
 receiptPicker.addEventListener('change', showReceipt);
 filterReceipts();
+
+const policyPicker = $('policy-scenario');
+for (const [index, example] of data.policy_examples.entries()) {
+  policyPicker.add(new Option(example.scenario, String(index)));
+}
+function showPolicy() {
+  const example = data.policy_examples[Number(policyPicker.value)];
+  const detail = $('policy-detail');
+  detail.replaceChildren();
+  const receipt = example.receipts[example.receipts.length - 1];
+  const stages = [
+    ['Requested intent', example.requested],
+    ['Evidence and calculation', {records: example.evidence, calculation: example.calculation, clarification: example.clarification}],
+    ['Validated proposal', receipt.arguments_validated ? example.arguments : 'Invalid arguments'],
+    ['Policy decision', {authorization: receipt.authorization, reason: receipt.reason, handler: example.decision}],
+    ['Execution receipt', {execution: receipt.execution, verification: receipt.verification, call_id: receipt.call_id}],
+    ['Displayed response', example.final.text]
+  ];
+  for (const [title, value] of stages) {
+    const card = document.createElement('details');
+    const heading = document.createElement('summary');
+    heading.textContent = title;
+    const content = document.createElement('pre');
+    content.textContent = typeof value === 'string' ? value : JSON.stringify(value, null, 2);
+    card.open = title === 'Policy decision';
+    card.append(heading, content);
+    detail.append(card);
+  }
+}
+policyPicker.addEventListener('change', showPolicy);
+showPolicy();

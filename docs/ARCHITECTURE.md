@@ -23,3 +23,30 @@ A private receipt holds the trusted context, validated arguments, execution and 
 The response formatter accepts confirmed call IDs only from this request's internal receipt collection. A trusted formatter describes each verified invocation. Missing, denied, failed, unchanged, uncertain and additional writes are reported separately. Hosts supply field constraints when tool-level intent is too broad. Proof covers one observed transition inside the registered state boundary. It cannot attest external delivery, arbitrary prose, isolation from writers bypassing the dispatcher, or durable storage.
 
 Run `PYTHONPATH=src python examples/verified_execution.py` for three synthetic actions. The SDK example keeps the scripted success sentence visible for comparison with each runtime response.
+
+## Intent verification and declarative policy v1
+
+Each protected dispatcher represents one host operation. Construct it with `authority=Authority(host_facts, Policy.from_json(configuration))`. On every call inside the dispatcher lock, the host supplies current `HostFacts`. The grant in `ExecutionContext`, the existing permission callback, the declarative policy and the intent contract must all allow execution. Direct calls, receipt-returning calls and request-scoped calls share this gate. Existing unconfigured adapters retain their historical behavior.
+
+`IntentContract(tool, exact, ranges, required_evidence, preconditions)` binds every write argument to either an exact JSON value or inclusive integer bounds. Use exact arguments or permitted resource IDs for recipients, files and other entities. A registered tool's trusted snapshot and verifier define the expected state change. A missing verifier or inaccessible pre-state blocks the write. The host consumes the operation before entering the write handler, including on a partial failure. Instantiate a fresh dispatcher and collect fresh evidence for the next operation.
+
+```json
+{
+  "version": 1,
+  "tools": {
+    "read_evidence": {"access": "read"},
+    "transfer": {
+      "access": "write",
+      "permitted": {"currency": ["GBP"], "recipient": ["demo-peer"]},
+      "ranges": {"minor": [1, 5000]},
+      "preconditions": ["ledger_open"],
+      "evidence": ["source-transaction"],
+      "approval": true
+    }
+  }
+}
+```
+
+Undeclared tools are denied in configured policies. Tool names and read/write declarations must agree with host registration. Unknown keys, duplicate JSON members, unsupported versions, conflicting constraints, malformed limits and ambiguous approval values are rejected. Approval is host-owned and binds both the tool and the complete argument object. Evidence identifiers refer to host-observed records. Hosts verify their origin and freshness inside their transaction boundary. This in-process adapter does not provide distributed locking, external authentication or durable idempotency.
+
+Run `PYTHONPATH=src python examples/intent_policy.py` for six synthetic cases. The ledger classifies incoming money relative to the account, resolves a unique counterparty and date, checks the currency, and calculates the refund in integer minor units. It requires clarification on ambiguity and non-integral splits. The native adapter restricts this facility to the two supported banking objectives. Its narrowly defined language parser and fixed synthetic posting date are documented evaluation controls.
