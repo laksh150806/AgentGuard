@@ -145,6 +145,8 @@ class Dispatcher:
             raise ValueError("Tool names must be nonempty and unique")
         self._execution_id = str(uuid4())
         self._receipts: dict[str, ExecutionReceipt] = {}
+        if authority is not None:
+            authority.validate_tools(self._tools)
         self._authority = authority
         self._strict_write_started = False
         self._policy = policy

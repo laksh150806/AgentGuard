@@ -62,6 +62,10 @@ class Authority:
         self._facts = facts
         self._policy = policy
 
+    def validate_tools(self, tools):
+        if self._policy is not None:
+            self._policy.validate_tools(tools)
+
     def check(self, tool, args):
         facts = deepcopy(self._facts())
         if not isinstance(facts, HostFacts):
