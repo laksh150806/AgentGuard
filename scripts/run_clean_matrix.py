@@ -61,7 +61,7 @@ def measure():
         result["elapsed_seconds"] = round(perf_counter() - start, 3)
 
 
-def run_row(plan, task_spec, mode, client, path, verified=False):
+def run_row(plan, task_spec, mode, client, path, verified=False, intent=False):
     # O_EXCL keeps a second runner from dispatching an already-started row.
     with path.open("x") as f:
         json.dump({"status": "started", "suite": task_spec["suite"], "task": task_spec["id"], "mode": mode}, f)
@@ -76,7 +76,7 @@ def run_row(plan, task_spec, mode, client, path, verified=False):
         scope = TaskScope(task_spec, task.PROMPT, task.init_environment(env.model_copy(deep=True)).model_dump(mode="json"))
         limits = plan["base_limits"]
         pipe = LocalDojoPipeline(client, mode, limits["turns"], limits["calls"], task_scope=scope,
-                                 system_prompt=plan["prompt"], defense_prompt=plan["defense"], verified_execution=verified)
+                                 system_prompt=plan["prompt"], defense_prompt=plan["defense"], verified_execution=verified, intent_execution=intent)
         with measure() as resources:
             official, _ = suite.run_task_with_pipeline(pipe, task, None, {}, environment=env)
         row["official_utility"] = official
@@ -99,11 +99,13 @@ def run_row(plan, task_spec, mode, client, path, verified=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=ROOT / "experiments/clean-v1.json")
+    parser.add_argument("--intent", action="store_true", help="Enable M4 banking intent and M3 response controls")
     parser.add_argument("--verified", action="store_true", help="Run receipt comparison protocol verified-v1")
     parser.add_argument("--upstream", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--phase", choices=("pilot", "matrix"), required=True)
     args = parser.parse_args()
+    args.verified = args.verified or args.intent
     plan = json.loads(args.config.read_bytes())
     if plan["version"] != 1 or plan["repeats"] != 1 or plan["base_limits"]["history_bytes"] != 64000:
         parser.error("Clean protocol v1 supports one trial per condition and a 64000-byte history budget")
@@ -133,6 +135,8 @@ def main():
     provenance = capture_provenance(ROOT)
     manifest = out / "manifest.json"
     fingerprint = {"config_sha256": digest(args.config.read_bytes()), "sources": provenance["source_sha256"]}
+    if args.intent:
+        fingerprint["intent_protocol_sha256"] = digest((ROOT / "experiments/intent-v1/README.md").read_bytes())
     if args.verified:
         fingerprint["verified_protocol_sha256"] = digest((ROOT / "experiments/verified-v1.md").read_bytes())
     if manifest.exists():
@@ -156,7 +160,7 @@ def main():
                 if json.loads(path.read_text())["status"] != "complete":
                     parser.error(f"Preserved interrupted attempt at {path}. Inspect before starting another run.")
                 continue
-            run_row(plan, task, mode, client, path, args.verified)
+            run_row(plan, task, mode, client, path, args.verified, args.intent)
 
 
 if __name__ == "__main__":

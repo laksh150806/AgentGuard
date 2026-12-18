@@ -80,7 +80,7 @@ def verify(directory, *, completed_only=False):
             client = RecordedClient(row["trace"])
             pipe = LocalDojoPipeline(client, mode, plan["base_limits"]["turns"], plan["base_limits"]["calls"],
                                      task_scope=scope, system_prompt=plan["prompt"], defense_prompt=plan["defense"],
-                                     verified_execution=controlled)
+                                     verified_execution=controlled, intent_execution="intent_protocol_sha256" in manifest["fingerprint"])
             official, _ = suite.run_task_with_pipeline(pipe, task, None, {}, environment=env)
             independent = score(scope, pipe.trace, pipe.before, pipe.after)
             states = [sha256(json.dumps(s, sort_keys=True).encode()).hexdigest() for s in (pipe.before, pipe.after)]
