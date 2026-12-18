@@ -40,3 +40,13 @@ jobs:
           python scripts/run_intent_fixtures.py --split heldout --mode deterministic --frozen-commit "$(git rev-parse HEAD)" --output /tmp/intent-rows
           python scripts/replay_intent_matrix.py
           python scripts/measure_intent_overhead.py
+  live:
+    if: contains(github.event.head_commit.message, '[verify live]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install playwright==1.56.0
+      - run: python scripts/check_policy_dashboard.py https://agentguard-laksh.onrender.com "$GITHUB_SHA"
