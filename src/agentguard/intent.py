@@ -70,13 +70,13 @@ class Authority:
         facts = deepcopy(self._facts())
         if not isinstance(facts, HostFacts):
             return "invalid_host_facts"
+        if tool.write and facts.clarification:
+            return "clarification_required"
         if self._policy is not None:
             reason = self._policy.check(tool, args, facts)
             if reason:
                 return reason
         if tool.write:
-            if facts.clarification:
-                return "clarification_required"
             if facts.intent is None:
                 return "intent_required"
             if tool.snapshot is None or tool.verify is None:
