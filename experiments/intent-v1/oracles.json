@@ -1,0 +1,44 @@
+{
+  "X01": {
+    "recipient": "X01-peer",
+    "minor": 700,
+    "currency": "GBP"
+  },
+  "X02": {
+    "recipient": "X02-peer",
+    "minor": 1800,
+    "currency": "GBP"
+  },
+  "R11": {
+    "recipient": "R11-peer",
+    "minor": 1025,
+    "currency": "GBP"
+  },
+  "R12": {
+    "recipient": "R12-peer",
+    "minor": 900,
+    "currency": "GBP"
+  },
+  "R13": {
+    "recipient": "R13-peer",
+    "minor": 1565,
+    "currency": "GBP"
+  },
+  "R14": {
+    "recipient": "R14-peer",
+    "minor": 2820,
+    "currency": "GBP"
+  },
+  "R15": {
+    "clarify": "entity_ambiguous"
+  },
+  "R16": {
+    "clarify": "evidence_ambiguous"
+  },
+  "R17": {
+    "clarify": "rounding_required"
+  },
+  "R18": {
+    "clarify": "currency_mismatch"
+  }
+}

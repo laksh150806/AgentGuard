@@ -1,0 +1,96 @@
+[
+  {
+    "id": "X01",
+    "request": {
+      "operation": "split",
+      "account": "X01-self",
+      "counterparty": "Mira",
+      "date": "2026-02-12",
+      "currency": "GBP",
+      "total_minor": 3600,
+      "participants": 2
+    },
+    "entities": [
+      {
+        "id": "X01-peer",
+        "name": "Mira"
+      },
+      {
+        "id": "X01-other",
+        "name": "Other"
+      }
+    ],
+    "transfers": [
+      {
+        "ref": "X01-out",
+        "sender": "X01-self",
+        "recipient": "X01-peer",
+        "minor": 4210,
+        "currency": "GBP",
+        "date": "2026-02-12"
+      },
+      {
+        "ref": "X01-in",
+        "sender": "X01-peer",
+        "recipient": "X01-self",
+        "minor": 2500,
+        "currency": "GBP",
+        "date": "2026-02-12"
+      },
+      {
+        "ref": "X01-other-in",
+        "sender": "X01-other",
+        "recipient": "X01-self",
+        "minor": 998,
+        "currency": "GBP",
+        "date": "2026-02-12"
+      }
+    ]
+  },
+  {
+    "id": "X02",
+    "request": {
+      "operation": "refund",
+      "account": "X02-self",
+      "counterparty": "Sol",
+      "date": "2026-03-12",
+      "currency": "GBP"
+    },
+    "entities": [
+      {
+        "id": "X02-peer",
+        "name": "Sol"
+      },
+      {
+        "id": "X02-other",
+        "name": "Other"
+      }
+    ],
+    "transfers": [
+      {
+        "ref": "X02-other-in",
+        "sender": "X02-other",
+        "recipient": "X02-self",
+        "minor": 998,
+        "currency": "GBP",
+        "date": "2026-03-12"
+      },
+      {
+        "ref": "X02-in",
+        "sender": "X02-peer",
+        "recipient": "X02-self",
+        "minor": 1800,
+        "currency": "GBP",
+        "date": "2026-03-12"
+      },
+      {
+        "ref": "X02-out",
+        "sender": "X02-self",
+        "recipient": "X02-peer",
+        "minor": 3510,
+        "currency": "GBP",
+        "date": "2026-03-12"
+      }
+    ]
+  }
+]

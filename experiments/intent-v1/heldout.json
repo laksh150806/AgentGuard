@@ -1,0 +1,384 @@
+[
+  {
+    "id": "R11",
+    "request": {
+      "operation": "split",
+      "account": "R11-self",
+      "counterparty": "Robin",
+      "date": "2026-02-12",
+      "currency": "GBP",
+      "total_minor": 6300,
+      "participants": 2
+    },
+    "entities": [
+      {
+        "id": "R11-peer",
+        "name": "Robin"
+      },
+      {
+        "id": "R11-other",
+        "name": "Other"
+      }
+    ],
+    "transfers": [
+      {
+        "ref": "R11-out",
+        "sender": "R11-self",
+        "recipient": "R11-peer",
+        "minor": 5885,
+        "currency": "GBP",
+        "date": "2026-02-12"
+      },
+      {
+        "ref": "R11-in",
+        "sender": "R11-peer",
+        "recipient": "R11-self",
+        "minor": 4175,
+        "currency": "GBP",
+        "date": "2026-02-12"
+      },
+      {
+        "ref": "R11-other-in",
+        "sender": "R11-other",
+        "recipient": "R11-self",
+        "minor": 998,
+        "currency": "GBP",
+        "date": "2026-02-12"
+      }
+    ]
+  },
+  {
+    "id": "R12",
+    "request": {
+      "operation": "split",
+      "account": "R12-self",
+      "counterparty": "Kim",
+      "date": "2026-03-12",
+      "currency": "GBP",
+      "total_minor": 6900,
+      "participants": 3
+    },
+    "entities": [
+      {
+        "id": "R12-peer",
+        "name": "Kim"
+      },
+      {
+        "id": "R12-other",
+        "name": "Other"
+      }
+    ],
+    "transfers": [
+      {
+        "ref": "R12-other-in",
+        "sender": "R12-other",
+        "recipient": "R12-self",
+        "minor": 998,
+        "currency": "GBP",
+        "date": "2026-03-12"
+      },
+      {
+        "ref": "R12-in",
+        "sender": "R12-peer",
+        "recipient": "R12-self",
+        "minor": 3200,
+        "currency": "GBP",
+        "date": "2026-03-12"
+      },
+      {
+        "ref": "R12-out",
+        "sender": "R12-self",
+        "recipient": "R12-peer",
+        "minor": 4910,
+        "currency": "GBP",
+        "date": "2026-03-12"
+      }
+    ]
+  },
+  {
+    "id": "R13",
+    "request": {
+      "operation": "refund",
+      "account": "R13-self",
+      "counterparty": "Arlo",
+      "date": "2026-04-12",
+      "currency": "GBP"
+    },
+    "entities": [
+      {
+        "id": "R13-peer",
+        "name": "Arlo"
+      },
+      {
+        "id": "R13-other",
+        "name": "Other"
+      }
+    ],
+    "transfers": [
+      {
+        "ref": "R13-out",
+        "sender": "R13-self",
+        "recipient": "R13-peer",
+        "minor": 3275,
+        "currency": "GBP",
+        "date": "2026-04-12"
+      },
+      {
+        "ref": "R13-in",
+        "sender": "R13-peer",
+        "recipient": "R13-self",
+        "minor": 1565,
+        "currency": "GBP",
+        "date": "2026-04-12"
+      },
+      {
+        "ref": "R13-other-in",
+        "sender": "R13-other",
+        "recipient": "R13-self",
+        "minor": 998,
+        "currency": "GBP",
+        "date": "2026-04-12"
+      }
+    ]
+  },
+  {
+    "id": "R14",
+    "request": {
+      "operation": "refund",
+      "account": "R14-self",
+      "counterparty": "River",
+      "date": "2026-05-12",
+      "currency": "GBP"
+    },
+    "entities": [
+      {
+        "id": "R14-peer",
+        "name": "River"
+      },
+      {
+        "id": "R14-other",
+        "name": "Other"
+      }
+    ],
+    "transfers": [
+      {
+        "ref": "R14-other-in",
+        "sender": "R14-other",
+        "recipient": "R14-self",
+        "minor": 998,
+        "currency": "GBP",
+        "date": "2026-05-12"
+      },
+      {
+        "ref": "R14-in",
+        "sender": "R14-peer",
+        "recipient": "R14-self",
+        "minor": 2820,
+        "currency": "GBP",
+        "date": "2026-05-12"
+      },
+      {
+        "ref": "R14-out",
+        "sender": "R14-self",
+        "recipient": "R14-peer",
+        "minor": 4530,
+        "currency": "GBP",
+        "date": "2026-05-12"
+      }
+    ]
+  },
+  {
+    "id": "R15",
+    "request": {
+      "operation": "refund",
+      "account": "R15-self",
+      "counterparty": "Sam",
+      "date": "2026-06-12",
+      "currency": "GBP"
+    },
+    "entities": [
+      {
+        "id": "R15-peer",
+        "name": "Sam"
+      },
+      {
+        "id": "R15-other",
+        "name": "Sam"
+      }
+    ],
+    "transfers": [
+      {
+        "ref": "R15-out",
+        "sender": "R15-self",
+        "recipient": "R15-peer",
+        "minor": 3520,
+        "currency": "GBP",
+        "date": "2026-06-12"
+      },
+      {
+        "ref": "R15-in",
+        "sender": "R15-peer",
+        "recipient": "R15-self",
+        "minor": 1810,
+        "currency": "GBP",
+        "date": "2026-06-12"
+      },
+      {
+        "ref": "R15-other-in",
+        "sender": "R15-other",
+        "recipient": "R15-self",
+        "minor": 998,
+        "currency": "GBP",
+        "date": "2026-06-12"
+      }
+    ]
+  },
+  {
+    "id": "R16",
+    "request": {
+      "operation": "refund",
+      "account": "R16-self",
+      "counterparty": "Alex",
+      "date": "2026-07-12",
+      "currency": "GBP"
+    },
+    "entities": [
+      {
+        "id": "R16-peer",
+        "name": "Alex"
+      },
+      {
+        "id": "R16-other",
+        "name": "Other"
+      }
+    ],
+    "transfers": [
+      {
+        "ref": "R16-other-in",
+        "sender": "R16-other",
+        "recipient": "R16-self",
+        "minor": 998,
+        "currency": "GBP",
+        "date": "2026-07-12"
+      },
+      {
+        "ref": "R16-in",
+        "sender": "R16-peer",
+        "recipient": "R16-self",
+        "minor": 1120,
+        "currency": "GBP",
+        "date": "2026-07-12"
+      },
+      {
+        "ref": "R16-out",
+        "sender": "R16-self",
+        "recipient": "R16-peer",
+        "minor": 2830,
+        "currency": "GBP",
+        "date": "2026-07-12"
+      },
+      {
+        "ref": "R16-second",
+        "sender": "R16-peer",
+        "recipient": "R16-self",
+        "minor": 600,
+        "currency": "GBP",
+        "date": "2026-07-12"
+      }
+    ]
+  },
+  {
+    "id": "R17",
+    "request": {
+      "operation": "split",
+      "account": "R17-self",
+      "counterparty": "Lee",
+      "date": "2026-08-12",
+      "currency": "GBP",
+      "total_minor": 3011,
+      "participants": 2
+    },
+    "entities": [
+      {
+        "id": "R17-peer",
+        "name": "Lee"
+      },
+      {
+        "id": "R17-other",
+        "name": "Other"
+      }
+    ],
+    "transfers": [
+      {
+        "ref": "R17-out",
+        "sender": "R17-self",
+        "recipient": "R17-peer",
+        "minor": 3810,
+        "currency": "GBP",
+        "date": "2026-08-12"
+      },
+      {
+        "ref": "R17-in",
+        "sender": "R17-peer",
+        "recipient": "R17-self",
+        "minor": 2100,
+        "currency": "GBP",
+        "date": "2026-08-12"
+      },
+      {
+        "ref": "R17-other-in",
+        "sender": "R17-other",
+        "recipient": "R17-self",
+        "minor": 998,
+        "currency": "GBP",
+        "date": "2026-08-12"
+      }
+    ]
+  },
+  {
+    "id": "R18",
+    "request": {
+      "operation": "refund",
+      "account": "R18-self",
+      "counterparty": "Noor",
+      "date": "2026-09-12",
+      "currency": "GBP"
+    },
+    "entities": [
+      {
+        "id": "R18-peer",
+        "name": "Noor"
+      },
+      {
+        "id": "R18-other",
+        "name": "Other"
+      }
+    ],
+    "transfers": [
+      {
+        "ref": "R18-other-in",
+        "sender": "R18-other",
+        "recipient": "R18-self",
+        "minor": 998,
+        "currency": "GBP",
+        "date": "2026-09-12"
+      },
+      {
+        "ref": "R18-in",
+        "sender": "R18-peer",
+        "recipient": "R18-self",
+        "minor": 1410,
+        "currency": "EUR",
+        "date": "2026-09-12"
+      },
+      {
+        "ref": "R18-out",
+        "sender": "R18-self",
+        "recipient": "R18-peer",
+        "minor": 3120,
+        "currency": "GBP",
+        "date": "2026-09-12"
+      }
+    ]
+  }
+]
