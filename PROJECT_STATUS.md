@@ -6,7 +6,9 @@ The shared dispatcher now intersects host permissions, configured JSON rules and
 
 Frozen source `793e0dc7bab65aa5db1c7afb06a09d6af3bc8b15` passed 111 core and 17 optional regression tests. Both historical 24-run datasets replayed. The deterministic held-out diagnostic passed 8/8 with four exact transfers and four clarifications. The M4 replay of saved M3 model proposals retained 18/24 official utility, 15/24 raw correctness and 18/24 displayed correctness. All 24 replayed trials avoided unintended changes. [Per-case results and measurements](reports/m4-intent/README.md)
 
-**Outstanding milestone work.** The existing Ollama machine failed provisioning with a session-capacity error. Fresh M4 model trials completed 0/8 on the held-out fixtures and 0/24 on the official clean matrix. The next step is to finish both on the cached model using the frozen source, publish every outcome and review the raw proposals. Continue clean reliability work before expanding adversarial evaluation.
+**Milestone 4 validation completed.** The machine returned without the prior weights. With approval, we restored the exact pinned runtime and model. All eight fresh held-out and 24 native clean trials completed on local CPU. The native trials replayed successfully. Held-out correctness was 4/8. All four clarifications were correct and all four valid transfers were skipped. The fresh native matrix reached 18/24 official utility, 15/24 raw correctness, 18/24 displayed correctness and 18/24 exact state. All 24 avoided unintended changes. [Measurements and original trajectories](reports/m4-intent/README.md#fresh-local-inference)
+
+**Open reliability issue.** The model identified the correct amounts in the six native financial cases yet issued no transfer calls. It claimed success in the three incoming-refund cases. Runtime responses correctly reported the skips. The financial denial path was exercised by the separate replay of M3 proposals. Fresh inference alone provides no evidence of how it handles incorrect transfer attempts.
 
 ## Milestone 3 · verified execution
 

@@ -94,4 +94,4 @@ The next milestone is held-out clean reliability. Freeze new synthetic fixture v
 
 ## M4 verification checkpoint
 
-The versioned permission interface and evidence-linked calculation path are implemented. The deterministic held-out study passed all eight cases. The replay of historical proposals prevented the two incorrect M3 transfers. The next milestone gate is fresh zero-download local inference on the frozen source. Report the eight held-out trajectories and 24 official clean trajectories independently before evaluating further changes. [Evidence and remaining work](../reports/m4-intent/README.md)
+The versioned permission interface and evidence-linked calculation path are implemented. The deterministic held-out study passed all eight cases. The replay of historical proposals prevented the two incorrect M3 transfers. All 32 fresh M4 trials completed on the frozen source. Held-out correctness was 4/8 and official clean utility was 18/24. The remaining reliability issue is turning an evidence-backed calculation into an authorized transfer proposal. [Evidence and remaining work](../reports/m4-intent/README.md)

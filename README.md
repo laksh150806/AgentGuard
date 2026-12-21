@@ -19,7 +19,7 @@ Ollama, not on the Render website. All customer records and refunds are syntheti
 
 An application can register a trusted intent, bind its resource and amount to retrieved evidence, and require approval for the exact arguments. The shared dispatcher checks those conditions before it enters a tool handler. The policy inspector in **Real results** shows six recorded synthetic examples. Run them locally with `PYTHONPATH=src python examples/intent_policy.py`. [Python interface](docs/ARCHITECTURE.md) · [JSON configuration](examples/ledger-policy.json)
 
-The M4 deterministic diagnostic passed 8/8 held-out fixtures. Replaying M3 proposals under M4 reduced incorrect executed transfers from two to zero. Fresh M4 model scores are pending because the machine holding the cached model could not start. [Results, per-case evidence and local run commands](reports/m4-intent/README.md)
+The M4 deterministic diagnostic passed 8/8 held-out fixtures. Replaying M3 proposals under M4 reduced incorrect executed transfers from two to zero. Fresh M4 inference passed 4/8 held-out cases and scored 18/24 official, 15/24 raw and 18/24 displayed on the clean matrix. All six native financial trials stopped before requesting the transfer. [Results, per-case evidence and local run commands](reports/m4-intent/README.md)
 
 ## Verified write confirmations
 
