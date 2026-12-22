@@ -55,3 +55,19 @@ for path in sorted(verified_dir.glob('*-*.json')):
 (out / 'data.js').write_text('window.AG_DATA = ' + json.dumps(data).replace('<', '\\u003c') + ';\n')
 (out / 'replay.json').write_text(json.dumps(data['demo'], indent=2) + '\n')
 print(f'Built static viewer: {out}')
+
+# Only the isolated synthetic fixture enters the public build.
+from tempfile import TemporaryDirectory
+from agentguard.monitor import Store
+monitor_out = out / "monitor"
+monitor_out.mkdir(exist_ok=True)
+for asset in ("index.html","console.css","console.js"):
+    shutil.copyfile(ROOT / "web/monitor" / asset, monitor_out / asset)
+with TemporaryDirectory() as tmp:
+    demo_store = Store(Path(tmp)/"demo.sqlite")
+    run_path(str(ROOT / "examples/monitored_agent.py"))["demonstrate"](lambda event: demo_store.ingest("fixture",event))
+    recording = dict(events=demo_store.query("fixture",{}), alerts=demo_store.alerts("fixture"),
+                     source_commit=data["source_commit"])
+    if len(recording["events"])!=12:
+        raise RuntimeError("Incomplete demonstration")
+    (monitor_out/"source.js").write_text("window.recording="+json.dumps(recording).replace("<","\\u003c")+";\n")

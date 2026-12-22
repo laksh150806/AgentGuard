@@ -158,7 +158,10 @@ for(const action of ['save','activate','rollback','validate','simulate']){
   };
 }
 window.refreshManagement=async()=>{
-  if(!recorded) showPolicies(await api('policies'));
+  if(!recorded) {
+    const state=await api('policies');
+    if(JSON.stringify(policyState)!==JSON.stringify(state)) showPolicies(state);
+  }
   const alerts=recorded ? window.recording.alerts : await api('alerts');
   el('alert-list').replaceChildren(...alerts.map(alert=>{
     const card=node('article','');
