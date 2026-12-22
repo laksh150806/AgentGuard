@@ -1,0 +1,64 @@
+import json
+import unittest
+from concurrent.futures import ThreadPoolExecutor
+from tempfile import TemporaryDirectory
+from threading import Thread
+from urllib.request import Request,urlopen
+from urllib.error import HTTPError
+
+from agentguard.monitor import Monitor,Store
+from agentguard.telemetry import Telemetry
+from agentguard.sdk import Dispatcher, ExecutionContext
+
+
+class MonitorTests(unittest.TestCase):
+    def setUp(self):
+        tmp=TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.path=tmp.name+"/test.db"
+        self.store=Store(self.path)
+        self.server=Monitor(self.store,{"a"*32:["one","admin"],"i"*32:["one","ingest"],
+                            "r"*32:["two","read"],"v"*32:["one","read"]},0)
+        Thread(target=self.server.serve_forever,kwargs={"poll_interval":0.01},daemon=True).start()
+        self.addCleanup(self.server.server_close)
+        self.addCleanup(self.server.shutdown)
+        events=[]
+        Dispatcher(ExecutionContext("x",set()),[],telemetry=Telemetry(events.append,{})).execute("x",{})
+        self.event=events[0]
+
+    def api(self,token,path="events",body=None):
+        req=Request("http://127.0.0.1:%s/api/%s"%(self.server.server_port,path),
+                    None if body is None else json.dumps(body).encode(),
+                    {"Authorization":"Bearer "+token*32,"Content-Type":"application/json"})
+        try:
+            with urlopen(req) as res:
+                return json.load(res)
+        except HTTPError as exc:
+            exc.close()
+            return exc.code
+
+    def test_boundary(self):
+        self.assertEqual(self.api("x"),401)
+        self.assertEqual(self.api("i"),403)
+        self.assertEqual(self.api("v",body=self.event),403)
+        self.assertEqual(self.api("i",body=dict(self.event,password="bad")),400)
+        self.assertFalse(self.api("i",body=self.event)["duplicate"])
+        self.assertTrue(self.api("i",body=self.event)["duplicate"])
+        self.assertEqual(self.api("r"),[])
+        self.assertEqual(len(self.api("v","events?session="+self.event["session"])),1)
+        self.assertEqual(len(Store(self.path).query("one",{})),1)
+        self.assertEqual(self.api("a","events?limit=-3"),400)
+
+    def test_concurrency_and_expiry(self):
+        with ThreadPoolExecutor(4) as pool:
+            rows=list(pool.map(lambda _: self.store.ingest("one",self.event),range(12)))
+        self.assertEqual(sum(not r["duplicate"] for r in rows),1)
+        with self.store.db() as db:
+            db.execute("UPDATE events SET ts=0")
+        self.store.prune()
+        self.assertEqual(self.store.query("one",{}),[])
+
+    def test_rate(self):
+        self.server.rate=1
+        self.assertEqual(self.api("a"),[])
+        self.assertEqual(self.api("a"),429)
