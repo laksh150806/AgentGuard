@@ -12,6 +12,7 @@
 <section id="activity">
 <div class="bar"><h1>Agent activity</h1><button id="download">Export audit JSON</button></div>
 <div id="metrics"></div>
+<article class="breakdown"><h2>Authorization by tool</h2><div id="distribution"></div></article>
 <div class="filters"><label>Session<select id="sessions"></select></label><label>Outcome<select id="outcome"><option value="">All outcomes</option><option>authorized</option><option>denied</option><option>failed</option><option>uncertain</option><option>verified</option></select></label><label>Tool<input type="search" id="search"></label></div>
 <div class="split"><article><h2>Calls by time</h2><div id="calls"></div><button id="more">Load earlier</button></article>
 <article><h2>Execution timeline</h2><div id="timeline"></div></article></div>
@@ -27,7 +28,7 @@
 <article><h2 id="active"></h2><label>Revision<select id="versions"></select></label>
 <button id="edit">Edit copy</button> <button id="activate">Activate</button> <button id="rollback">Roll back</button>
 <h2>Active → selected</h2><pre id="comparison"></pre><h2>Change history</h2><div id="changes"></div></article></div></section>
-<section id="alerts" hidden><h1>Security alerts</h1><p>Rule and threshold matches from ingested events</p><div id="alert-list"></div></section>
+<section id="alerts" hidden><h1>Security alerts</h1><p>Latest 100 rule and threshold matches from ingested events</p><div id="alert-list"></div></section>
 <section id="guide" hidden><h1>Developer integration</h1><article><h2>Connect a local dispatcher</h2><pre>from agentguard.telemetry import Telemetry, local_exporter
 import os
 

@@ -15,6 +15,12 @@ The public demo works on mobile without sign-in. It shows a **scripted policy
 replay and saved real-model experiments**. Live AI inference runs locally through
 Ollama, not on the Render website. All customer records and refunds are synthetic.
 
+## Monitor an agent locally
+
+Run the loopback monitoring service and connect the synthetic agent to inspect correlated calls, decisions and verification outcomes. The private console supports policy revision review, simulation, activation and rollback, rule-based alerts and audit downloads. [Setup and SDK integration](docs/MONITORING.md) · [Runnable example](examples/monitored_agent.py)
+
+The public static site shows a recorded synthetic feed generated during the build. The local dashboard polls an authenticated SQLite service every five seconds. [Recorded dashboard](https://agentguard-laksh.onrender.com/monitor/) · [Latency and storage measurements](reports/m6-monitoring/README.md)
+
 ## Verify intent before a sensitive write
 
 An application can register a trusted intent, bind its resource and amount to retrieved evidence, and require approval for the exact arguments. The shared dispatcher checks those conditions before it enters a tool handler. The policy inspector in **Real results** shows six recorded synthetic examples. Run them locally with `PYTHONPATH=src python examples/intent_policy.py`. [Python interface](docs/ARCHITECTURE.md) · [JSON configuration](examples/ledger-policy.json)

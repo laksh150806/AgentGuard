@@ -95,3 +95,9 @@ The next milestone is held-out clean reliability. Freeze new synthetic fixture v
 ## M4 verification checkpoint
 
 The versioned permission interface and evidence-linked calculation path are implemented. The deterministic held-out study passed all eight cases. The replay of historical proposals prevented the two incorrect M3 transfers. All 32 fresh M4 trials completed on the frozen source. Held-out correctness was 4/8 and official clean utility was 18/24. The remaining reliability issue is turning an evidence-backed calculation into an authorized transfer proposal. [Evidence and remaining work](../reports/m4-intent/README.md)
+
+## M5 and M6 checkpoints
+
+A single optional recovery reminder addresses the documented M4 omission in the ledger runner. Four scripted tests verify its bounds. No separate M5 acceptance plan was present in the recovered history. Model-level recovery remains unmeasured.
+
+M6 delivers optional telemetry, local SQLite monitoring, role-controlled policy revisions and a recorded public dashboard. Outstanding work for broader deployments includes durable asynchronous delivery, authenticated remote transport, operational key rotation and external monitoring of dropped events. [Measurements](../reports/m6-monitoring/README.md)

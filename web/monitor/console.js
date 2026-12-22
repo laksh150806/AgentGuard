@@ -68,6 +68,25 @@ function render() {
   el('metrics').replaceChildren(...Object.entries(counts).map(([key,value])=>{
     const box=node('article',key);box.append(node('b',value));return box;
   }));
+  const tools = new Map();
+  for(const call of calls){
+    const stats=tools.get(call.tool)||{total:0,denied:0};
+    stats.total++;
+    if(call.authorization==='denied') stats.denied++;
+    tools.set(call.tool,stats);
+  }
+  const distribution=el('distribution');
+  distribution.replaceChildren();
+  for(const [tool,stats] of tools){
+    const line=node('div','','distribution');
+    const bar=node('progress','');
+    bar.max=stats.total;
+    bar.value=stats.denied;
+    bar.setAttribute('aria-label',tool+' denial rate');
+    line.append(node('span',tool),bar,node('span',stats.denied+' of '+stats.total+' denied'));
+    distribution.append(line);
+  }
+  if(!calls.length) distribution.textContent='Waiting for the first call';
   const filter=el('outcome').value;
   const shown=calls.filter(r=>(!sessions.value||sessions.value===r.session)&&r.tool.includes(el('search').value)&&
     (!filter||[r.authorization,r.execution,r.verification].includes(filter)));
@@ -163,6 +182,8 @@ window.refreshManagement=async()=>{
     if(JSON.stringify(policyState)!==JSON.stringify(state)) showPolicies(state);
   }
   const alerts=recorded ? window.recording.alerts : await api('alerts');
+  if(el('alert-list').dataset.fingerprint===JSON.stringify(alerts)) return;
+  el('alert-list').dataset.fingerprint=JSON.stringify(alerts);
   el('alert-list').replaceChildren(...alerts.map(alert=>{
     const card=node('article','');
     card.append(node('h2',alert.rule.replaceAll('_',' ')+' · '+alert.severity),
@@ -170,7 +191,14 @@ window.refreshManagement=async()=>{
     const inspectButton=node('button','Show evidence');
     inspectButton.onclick=async()=>{
       const ids=JSON.parse(alert.evidence);
-      const rows=recorded?events:await api('events?before='+(Math.max(...ids)+1)+'&limit=500');
+      let rows=recorded?events:[];
+      let before=Math.max(...ids)+1;
+      while(!recorded && before>Math.min(...ids)){
+        const page=await api('events?before='+before+'&limit=500');
+        if(!page.length) break;
+        rows=rows.concat(page);
+        before=page.at(-1).id;
+      }
       const evidence=rows.filter(r=>ids.includes(r.id));
       card.append(node('pre',JSON.stringify(evidence,null,2)));
       inspectButton.disabled=true;

@@ -50,3 +50,11 @@ Each protected dispatcher represents one host operation. Construct it with `auth
 Undeclared tools are denied in configured policies. Tool names and read/write declarations must agree with host registration. Unknown keys, duplicate JSON members, unsupported versions, conflicting constraints, malformed limits and ambiguous approval values are rejected. Approval is host-owned and binds both the tool and the complete argument object. Evidence identifiers refer to host-observed records. Hosts verify their origin and freshness inside their transaction boundary. This in-process adapter does not provide distributed locking, external authentication or durable idempotency.
 
 Run `PYTHONPATH=src python examples/intent_policy.py` for six synthetic cases. The ledger classifies incoming money relative to the account, resolves a unique counterparty and date, checks the currency, and calculates the refund in integer minor units. It requires clarification on ambiguity and non-integral splits. The native adapter restricts this facility to the two supported banking objectives. Its narrowly defined language parser and fixed synthetic posting date are documented evaluation controls.
+
+## Local monitoring boundary
+
+The shared dispatcher completes enforcement and records its private receipt before the optional telemetry hook. The hook exports a fixed schema with a configured alias. A session groups calls from one dispatcher, a request groups a host operation and one call UUID links its decision and receipt. Failures in delivery increment a counter. The hook has no retry or authorization capability.
+
+The loopback HTTP service derives tenant and role from its token map. Parameterized SQLite queries scope records by tenant. An insert and its alert matches share a transaction. Unique tenant, event kind and call keys protect against duplicate delivery. Admin-only version operations serialize on a write transaction and require an explicit expected active version. A trusted host chooses when to construct an authority from a validated active revision. Simulation has no handler access.
+
+The Render site builds synthetic events in a temporary store and serves static assets. The private service reads its own local database. The SDK has no dependency on either server to enforce a previously bound policy. [Operations and limitations](MONITORING.md)

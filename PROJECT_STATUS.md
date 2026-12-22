@@ -1,5 +1,13 @@
 # AgentGuard project status
 
+## M6 · monitoring and policy management
+
+The local service stores authenticated tenant-scoped telemetry, configurable threshold alerts, acknowledgments and policy revisions in SQLite. Its dashboard polls every five seconds. The existing Render static site serves an isolated recorded demonstration. No monitoring credentials or customer telemetry are required for that build. [SDK and service guide](docs/MONITORING.md)
+
+Verification passed 126 core and 17 optional tests. The local and recorded dashboards passed Chromium checks at 360, 390 and 1280 pixels. Authenticated loopback delivery took 2.40 ms median per synthetic dispatch and SQLite grew by about 840 bytes per stored read event. [Verification record](reports/m6-monitoring/README.md)
+
+Operational limits include synchronous delivery, local storage, trusted reporting applications, rule-based alerting and explicit host adoption of active policies. Operators must reconcile approvals in the application that owns the action. The M5 reminder has only scripted coverage.
+
 ## M5 recovery checkpoint
 
 The recovered history ended at M4 without a separate M5 specification. The scoped implementation addresses the documented missed write. The ledger runner accepts `--recover-skip` for one optional reminder inside the original turn and call limits. The host never submits the write. Scripted tests cover correction, repeated omission, ambiguity and denial. Fresh model improvement is unmeasured.
