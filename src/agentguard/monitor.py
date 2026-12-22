@@ -17,13 +17,17 @@ from agentguard.telemetry import validate
 from agentguard.policy import unique_object
 
 
-class Store:
+from agentguard.management import Management
+
+
+class Store(Management):
     def __init__(self, path, retention_days=30):
         if type(retention_days) is not int or not 1 <= retention_days <= 3650:
             raise ValueError("invalid retention")
         self.path = path
         self.ttl = retention_days * 86400
         with self.db() as db:
+            self.initialize_management(db)
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS events(
                     id INTEGER PRIMARY KEY AUTOINCREMENT, tenant TEXT, ts REAL, kind TEXT,
@@ -180,6 +184,11 @@ class Handler(BaseHTTPRequestHandler):
             data=json.loads(self.rfile.read(length),object_pairs_hook=unique_object)
             if type(data) is not dict:
                 raise ValueError()
+        if url.path=="/api/policies":
+            if read and role in ("read","admin"):
+                return self.respond(200,store.management(tenant))
+            if not read and (role=="admin" or (role=="read" and data.get("action") in ("simulate","validate"))):
+                return self.respond(200,store.change(tenant,key.hex()[:12],data))
         if url.path=="/api/events":
             if read and role in ("read","admin"):
                 return self.respond(200,store.query(tenant,params))

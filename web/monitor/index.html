@@ -8,7 +8,7 @@
 <form id="login"><h1>Security operations</h1><label>Local monitoring token<input id="token" type="password" required autocomplete="off"></label><button>Connect</button></form>
 <p role="status" id="status"></p>
 <div id="app" hidden>
-<nav aria-label="Sections"><button data-tab="activity">Activity</button><button data-tab="issues">Investigation</button><button data-tab="guide">Integration</button></nav>
+<nav aria-label="Sections"><button data-tab="activity">Activity</button><button data-tab="issues">Investigation</button><button data-tab="policies">Policies</button><button data-tab="guide">Integration</button></nav>
 <section id="activity">
 <div class="bar"><h1>Agent activity</h1><button id="download">Export audit JSON</button></div>
 <div id="metrics"></div>
@@ -17,7 +17,16 @@
 <article><h2>Execution timeline</h2><div id="timeline"></div></article></div>
 </section>
 <section id="issues" hidden><h1>Investigation</h1><div class="split"><article><h2>Failed or uncertain</h2><div id="errors"></div></article><article><h2>Approval requests</h2><p>Review with the host application. Only the host can authorize a new attempt.</p><div id="queue"></div></article></div></section>
-<section id="policies" hidden><h1>Policy management</h1><div id="editor"></div></section>
+<section id="policies" hidden><h1>Policy management</h1><div class="split"><article><h2>Draft policy</h2>
+<label>Import JSON<input id="import" type="file" accept=".json"></label>
+<label>Version 1 JSON<textarea id="draft" spellcheck="false">{"version":1,"tools":{}}</textarea></label>
+<button id="validate">Validate</button> <button id="save">Save revision</button> <button id="export">Export</button>
+<h2>Read-only simulation</h2><p>Checks declarative constraints with empty evidence and approval facts. No tools run.</p>
+<label>Proposed call<textarea id="proposal">{"tool":"record","write":true,"arguments":{"count":1}}</textarea></label>
+<button id="simulate">Simulate</button><pre id="result" role="status"></pre></article>
+<article><h2 id="active"></h2><label>Revision<select id="versions"></select></label>
+<button id="edit">Edit copy</button> <button id="activate">Activate</button> <button id="rollback">Roll back</button>
+<h2>Active → selected</h2><pre id="comparison"></pre><h2>Change history</h2><div id="changes"></div></article></div></section>
 <section id="alerts" hidden><h1>Security alerts</h1><p>Rule and threshold matches from ingested events</p><div id="alert-list"></div></section>
 <section id="guide" hidden><h1>Developer integration</h1><article><h2>Connect a local dispatcher</h2><pre>from agentguard.telemetry import Telemetry, local_exporter
 import os

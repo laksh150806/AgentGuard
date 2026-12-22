@@ -62,3 +62,22 @@ class MonitorTests(unittest.TestCase):
         self.server.rate=1
         self.assertEqual(self.api("a"),[])
         self.assertEqual(self.api("a"),429)
+
+    def test_policy_lifecycle(self):
+        source='{"version":1,"tools":{"record":{"access":"write"}}}'
+        operation=dict(action="save",source=source)
+        self.assertEqual(self.api("v","policies",operation),403)
+        self.assertEqual(self.api("a","policies",dict(operation,source="{}")),400)
+        first=self.api("a","policies",operation)["revision"]
+        second=self.api("a","policies",dict(operation,source='{"version":1,"tools":{}}'))["revision"]
+        self.assertEqual(self.api("r","policies")["versions"],[])
+        self.assertEqual(self.api("a","policies")["active"],0)
+        self.api("a","policies",dict(action="activate",revision=first,expected=0))
+        self.assertEqual(self.api("a","policies",dict(action="activate",revision=second,expected=0)),400)
+        self.api("a","policies",dict(action="activate",revision=second,expected=first))
+        self.api("a","policies",dict(action="rollback",revision=first,expected=second))
+        self.assertEqual(Store(self.path).management("one")["active"],first)
+        self.assertEqual(len(self.api("a","policies")["changes"]),5)
+        result=self.api("v","policies",dict(action="simulate",source=source,
+                        proposal=dict(tool="record",write=True,arguments={})))
+        self.assertEqual(result["reason"],"policy_match")

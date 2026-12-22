@@ -114,3 +114,52 @@ el('mode').textContent=recorded?'Recorded · Synthetic':'Local telemetry · 5s p
 tab('activity');
 if(recorded) refresh();
 else setInterval(()=>{if(token&&!document.hidden) refresh();},5000);
+
+let policyState;
+function selectedPolicy() {
+  return policyState.versions.find(r=>r.id===Number(el('versions').value));
+}
+function compare() {
+  const current=policyState.versions.find(r=>r.id===policyState.active);
+  const pretty=row=>row?JSON.stringify(JSON.parse(row.source),null,2):'None';
+  el('comparison').textContent=pretty(current)+'\n↓\n'+pretty(selectedPolicy());
+}
+function showPolicies(state) {
+  policyState=state;
+  const select=el('versions'), previous=select.value;
+  select.replaceChildren(...state.versions.map(r=>new Option('Revision '+r.id,r.id)));
+  if(state.versions.some(r=>String(r.id)===previous)) select.value=previous;
+  el('active').textContent=state.active?'Active revision '+state.active:'No active revision';
+  el('changes').replaceChildren(...state.changes.map(r=>node('p',
+    new Date(r.ts*1000).toLocaleString()+' · '+r.actor+' · '+r.action+' '+r.revision)));
+  compare();
+}
+el('versions').onchange=compare;
+el('edit').onclick=()=>{if(selectedPolicy()) el('draft').value=selectedPolicy().source;};
+el('import').onchange=async()=>{const file=el('import').files[0];if(file) el('draft').value=await file.text();};
+el('export').onclick=()=>{try{save('policy',JSON.parse(el('draft').value));}catch{el('result').textContent='Invalid JSON';}};
+for(const action of ['save','activate','rollback','validate','simulate']){
+  el(action).onclick=async()=>{
+    try{
+      const body={action,source:el('draft').value};
+      if(action==='simulate') body.proposal=JSON.parse(el('proposal').value);
+      if(['activate','rollback'].includes(action)){
+        if(!selectedPolicy()) throw Error('Select a saved revision.');
+        body.revision=selectedPolicy().id;
+        body.expected=policyState.active;
+        if(!confirm('Replace active revision '+body.expected+' with revision '+body.revision+'?')) return;
+        delete body.source;
+      }
+      const result=await api('policies',body);
+      el('result').textContent=JSON.stringify(result,null,2);
+      showPolicies(await api('policies'));
+      if(action==='save'){el('versions').value=result.revision;compare();}
+    }catch(error){el('result').textContent=error.message;}
+  };
+}
+window.refreshManagement=async()=>{
+  if(!recorded) showPolicies(await api('policies'));
+};
+if(recorded){
+  document.querySelector('[data-tab=policies]').hidden=true;
+}
