@@ -8,6 +8,8 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from threading import RLock
 from uuid import uuid4
+from time import perf_counter_ns, thread_time_ns
+from agentguard.telemetry import Telemetry
 from typing import Any, Callable, Literal, Mapping, Protocol, TypedDict
 
 
@@ -138,7 +140,8 @@ class ExecutionReceipt:
 
 class Dispatcher:
     def __init__(self, context: ExecutionContext, tools: list[Tool], policy: PermissionPolicy | None = None,
-                 *, authority: Authority | None = None):
+                 *, authority: Authority | None = None, telemetry: Telemetry | None = None):
+        self._telemetry = telemetry
         self._context = context
         self._tools = {tool.name: tool for tool in tools}
         if len(self._tools) != len(tools) or any(not name for name in self._tools):
@@ -177,6 +180,8 @@ class Dispatcher:
             return result, deepcopy(receipt)
 
     def _dispatch(self, tool, arguments, execution_id=None):
+        started, cpu = perf_counter_ns(), thread_time_ns()
+        intent_status = "unassessed"
         spec = self._tools.get(tool) if isinstance(tool, str) else None
         name = spec.name if spec else "unknown"
         write = spec.write if spec else True
@@ -199,6 +204,11 @@ class Dispatcher:
                         self._policy is None or self._policy(self._context, name, deepcopy(args)) is True
                     ):
                         rejection = self._authority.check(spec, args) if self._authority else None
+                        if self._authority and write:
+                            if not rejection:
+                                intent_status = "checked"
+                            elif rejection.startswith("intent_") or rejection == "clarification_required":
+                                intent_status = "rejected"
                         if rejection:
                             reason = rejection
                         elif self._authority and write and self._strict_write_started:
@@ -254,6 +264,9 @@ class Dispatcher:
                                    self._context, validated, auth, execution, verification, reason, state_change, result.reason)
         self._receipts[receipt.call_id] = receipt
         self._audit.append(AuditEvent(sequence, name, result.allowed, result.reason))
+        if self._telemetry:
+            self._telemetry.emit(receipt, self._execution_id, (perf_counter_ns()-started)//1000,
+                                 (thread_time_ns()-cpu)//1000, intent_status)
         return result, receipt, error
 
     def request(self, expected_writes: tuple[str | WriteIntent, ...] = ()) -> "ExecutionRequest":
@@ -281,6 +294,14 @@ class ExecutionRequest:
             result, receipt, _ = self._dispatcher._dispatch(tool, arguments, self._execution_id)
             self._calls.append(receipt)
             return result
+
+    def report_unsupported_claim(self, call_id):
+        """Host attestation only. Never infer a claim from arbitrary natural language."""
+        with self._lock:
+            receipt = next(r for r in self._calls if r.call_id == call_id)
+            if self._dispatcher._telemetry:
+                self._dispatcher._telemetry.emit(receipt, self._dispatcher._execution_id, 0, 0,
+                                                 "unassessed", claim=True)
 
     def export(self):
         with self._lock:
