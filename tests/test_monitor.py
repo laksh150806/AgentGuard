@@ -96,3 +96,41 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(self.api("v","alerts",{"id":alerts[0]["id"]}),403)
         self.api("a","alerts",{"id":alerts[0]["id"]})
         self.assertTrue(self.api("a","alerts")[0]["acknowledged"])
+
+    def test_invalid_configuration(self):
+        for config in ({"denials":False},{"window_seconds":0},{"enabled":"failure_rate"},{"bad":3}):
+            with self.assertRaises(ValueError):
+                Store(self.path,alert_config=config)
+        with self.assertRaises(ValueError):
+            Monitor(self.store,{"short":["tenant","admin"]},0)
+
+    def test_concurrent_sessions_and_pagination(self):
+        def submit(_):
+            dispatch=Dispatcher(ExecutionContext("demo",set()),[],
+                                telemetry=Telemetry(lambda e:self.store.ingest("one",e),{}))
+            dispatch.request().execute("unknown",{})
+        with ThreadPoolExecutor(4) as pool:
+            list(pool.map(submit,range(12)))
+        page=self.api("v","events?limit=7")
+        next_page=self.api("v","events?before="+str(page[-1]["id"]))
+        self.assertEqual(len(next_page),5)
+        self.assertEqual(len({r["session"] for r in page+next_page}),12)
+
+    def test_failure_threshold_and_claim(self):
+        from agentguard.sdk import Tool
+        store=Store(self.path,alert_config={"minimum_calls":1,"failure_percent":100})
+        def fail(*args):
+            raise RuntimeError("private")
+        telemetry=Telemetry(lambda e:store.ingest("one",e),{})
+        req=Dispatcher(ExecutionContext("demo",{"x"}),[Tool("x",lambda _:True,fail)],
+                       telemetry=telemetry).request(("x",))
+        req.execute("x",{})
+        req.report_unsupported_claim(req.export()[0]["call_id"])
+        self.assertEqual({r["rule"] for r in store.alerts("one")},{"uncertain","failure_rate","unsupported_claim"})
+
+    def test_conflicting_retry_and_unknown_schema(self):
+        self.api("i",body=self.event)
+        self.assertEqual(self.api("i",body=dict(self.event,tool="different")),400)
+        self.assertEqual(self.api("i",body=dict(self.event,verification="verified")),400)
+        self.assertEqual(self.api("i",body=dict(self.event,authorization=None)),400)
+        self.assertEqual(len(self.api("v")),1)

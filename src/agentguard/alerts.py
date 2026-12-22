@@ -10,6 +10,9 @@ class Alerts:
     def initialize_alerts(self, db, config):
         if config.keys()-{"enabled","denials","window_seconds","minimum_calls","failure_percent"}:
             raise ValueError("unknown alert option")
+        if "enabled" in config and (type(config["enabled"]) is not list or
+                                    any(type(rule) is not str for rule in config["enabled"])):
+            raise ValueError("invalid enabled rules")
         self.enabled=set(config.get("enabled",RULES))
         if self.enabled-RULES:
             raise ValueError("unknown rule")
@@ -17,7 +20,7 @@ class Alerts:
         self.window=config.get("window_seconds",300)
         self.minimum=config.get("minimum_calls",10)
         self.percent=config.get("failure_percent",30)
-        if any(type(n) is not int or n<=0 for n in (self.threshold,self.window,self.minimum,self.percent)) or self.percent>100:
+        if any(type(n) is not int or not 0<n<=2**31 for n in (self.threshold,self.window,self.minimum,self.percent)) or self.percent>100:
             raise ValueError("invalid threshold")
         db.execute("""CREATE TABLE IF NOT EXISTS alerts(
             id INTEGER PRIMARY KEY AUTOINCREMENT,tenant TEXT,ts REAL,rule TEXT,severity TEXT,

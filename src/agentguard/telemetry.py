@@ -40,6 +40,12 @@ def validate(event):
             raise ValueError("invalid status")
     if (event["authorization"]=="denied") != (event["execution"] in ("skipped","rejected")):
         raise ValueError("inconsistent decision")
+    if event["execution"] in ("executed","failed") and not event["valid"]:
+        raise ValueError("invalid execution")
+    if event["write"] == (event["verification"]=="not_applicable"):
+        raise ValueError("invalid read/write status")
+    if event["kind"]=="dispatch" and (event["execution"]=="failed") != (event["reason"] in ("native_error","handler_error")):
+        raise ValueError("invalid error status")
     if event["verification"]=="verified" and not (event["write"] and event["execution"]=="executed"):
         raise ValueError("inconsistent verification")
     if (event["kind"]=="claim") != (event["reason"]=="unsupported_claim"):

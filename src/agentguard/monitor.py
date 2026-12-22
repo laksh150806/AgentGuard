@@ -15,11 +15,7 @@ from urllib.parse import urlsplit, parse_qsl
 
 from agentguard.telemetry import validate
 from agentguard.policy import unique_object
-
-
 from agentguard.management import Management
-
-
 from agentguard.alerts import Alerts
 
 
@@ -28,6 +24,8 @@ class Store(Management, Alerts):
         if type(retention_days) is not int or not 1 <= retention_days <= 3650:
             raise ValueError("invalid retention")
         self.path = path
+        if not isinstance(alert_config,(dict,type(None))):
+            raise ValueError("invalid alert configuration")
         self.ttl = retention_days * 86400
         with self.db() as db:
             self.initialize_management(db)
@@ -97,12 +95,12 @@ class Monitor(ThreadingHTTPServer):
     daemon_threads=True
 
     def __init__(self, store, tokens, port=8765, rate=600):
-        if type(rate) is not int or rate<=0 or not tokens:
+        if type(rate) is not int or rate<=0 or type(tokens) is not dict or not tokens:
             raise ValueError("invalid configuration")
         self.store=store
         self.tokens={}
         for token, identity in tokens.items():
-            if not re.fullmatch(r"[A-Za-z0-9_-]{32,128}",token) or len(identity)!=2:
+            if not isinstance(identity,(tuple,list)) or len(identity)!=2 or not re.fullmatch(r"[A-Za-z0-9_-]{32,128}",token):
                 raise ValueError("invalid token configuration")
             tenant,role=identity
             if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}",tenant) or role not in ("read","ingest","admin"):
@@ -127,7 +125,10 @@ class Monitor(ThreadingHTTPServer):
     def service_actions(self):
         if time.monotonic()>=self.next_prune:
             self.next_prune=time.monotonic()+60
-            self.store.prune()
+            try:
+                self.store.prune()
+            except sqlite3.Error:
+                self.next_prune=time.monotonic()+5
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -167,6 +168,8 @@ class Handler(BaseHTTPRequestHandler):
         if read and url.path in assets:
             path,media=assets[url.path]
             return self.respond(200,(Path(__file__).resolve().parents[2]/"web/monitor"/path).read_bytes(),media+"; charset=utf-8")
+        if self.headers.get("Origin") and self.headers["Origin"] != f"http://127.0.0.1:{self.server.server_port}":
+            return self.respond(403,{"error":"Use the loopback origin"})
         if read and url.path=="/health":
             with self.server.store.db() as db:
                 db.execute("SELECT id FROM events LIMIT 1")

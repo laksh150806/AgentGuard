@@ -4,7 +4,7 @@ import time
 from types import SimpleNamespace
 
 from agentguard.intent import HostFacts
-from agentguard.policy import Policy, unique_object
+from agentguard.policy import Policy
 
 
 class Management:

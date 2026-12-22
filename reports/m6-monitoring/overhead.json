@@ -1,0 +1,26 @@
+{
+  "disabled": {
+    "n": 300,
+    "median_us": 8.67,
+    "p95_us": 14.47
+  },
+  "memory": {
+    "n": 300,
+    "median_us": 18.45,
+    "p95_us": 71.08
+  },
+  "sqlite": {
+    "n": 300,
+    "median_us": 1522.5,
+    "p95_us": 5339.49
+  },
+  "loopback": {
+    "n": 300,
+    "median_us": 2397.39,
+    "p95_us": 4068.28
+  },
+  "events": 600,
+  "empty_bytes": 36864,
+  "total_bytes": 540672,
+  "growth_per_event_bytes": 839.68
+}
