@@ -150,6 +150,13 @@ class Handler(BaseHTTPRequestHandler):
     def route(self):
         url=urlsplit(self.path)
         read=self.command=="GET"
+        assets={"/":("index.html","text/html"),"/console.js":("console.js","application/javascript"),
+                "/console.css":("console.css","text/css")}
+        if read and url.path=="/source.js":
+            return self.respond(200,b"window.recording=null;","application/javascript")
+        if read and url.path in assets:
+            path,media=assets[url.path]
+            return self.respond(200,(Path(__file__).resolve().parents[2]/"web/monitor"/path).read_bytes(),media+"; charset=utf-8")
         if read and url.path=="/health":
             with self.server.store.db() as db:
                 db.execute("SELECT id FROM events LIMIT 1")

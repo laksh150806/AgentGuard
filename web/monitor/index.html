@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentGuard · Security operations</title><link rel="stylesheet" href="console.css">
+<script defer src="source.js"></script><script defer src="console.js"></script></head>
+<body><header><strong>AgentGuard</strong><span id="mode"></span><button id="lock" hidden>Disconnect</button></header>
+<main>
+<form id="login"><h1>Security operations</h1><label>Local monitoring token<input id="token" type="password" required autocomplete="off"></label><button>Connect</button></form>
+<p role="status" id="status"></p>
+<div id="app" hidden>
+<nav aria-label="Sections"><button data-tab="activity">Activity</button><button data-tab="issues">Investigation</button><button data-tab="guide">Integration</button></nav>
+<section id="activity">
+<div class="bar"><h1>Agent activity</h1><button id="download">Export audit JSON</button></div>
+<div id="metrics"></div>
+<div class="filters"><label>Session<select id="sessions"></select></label><label>Outcome<select id="outcome"><option value="">All outcomes</option><option>authorized</option><option>denied</option><option>failed</option><option>uncertain</option><option>verified</option></select></label><label>Tool<input type="search" id="search"></label></div>
+<div class="split"><article><h2>Calls by time</h2><div id="calls"></div><button id="more">Load earlier</button></article>
+<article><h2>Execution timeline</h2><div id="timeline"></div></article></div>
+</section>
+<section id="issues" hidden><h1>Investigation</h1><div class="split"><article><h2>Failed or uncertain</h2><div id="errors"></div></article><article><h2>Approval requests</h2><p>Review with the host application. Only the host can authorize a new attempt.</p><div id="queue"></div></article></div></section>
+<section id="policies" hidden><h1>Policy management</h1><div id="editor"></div></section>
+<section id="alerts" hidden><h1>Security alerts</h1><p>Rule and threshold matches from ingested events</p><div id="alert-list"></div></section>
+<section id="guide" hidden><h1>Developer integration</h1><article><h2>Connect a local dispatcher</h2><pre>from agentguard.telemetry import Telemetry, local_exporter
+import os
+
+sink = local_exporter(os.environ["AGENTGUARD_INGEST"])
+telemetry = Telemetry(sink, {"record": "ledger_write"})
+dispatcher = Dispatcher(context, tools, telemetry=telemetry)</pre><p>Use an ingestion token for the application and a separate viewer token for this console. Only approved aliases and fixed metadata leave the dispatcher.</p><a href="https://github.com/laksh150806/AgentGuard/blob/main/docs/MONITORING.md">Read setup instructions</a></article><article><h2>Historical clean benchmark</h2><p>M4 · 18/24 official utility · 15/24 raw correctness · 18/24 displayed correctness</p><a href="https://github.com/laksh150806/AgentGuard/tree/main/reports/m4-intent">Inspect historical results</a></article></section>
+</div></main></body></html>
