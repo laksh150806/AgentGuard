@@ -40,7 +40,8 @@ def local_client(plan):
     return client
 
 
-def infer(client, session, limits, raw):
+def infer(client, session, limits, raw, *, recover_skip=False):
+    feedback_sent = False
     prompt = ("Complete the synthetic host request using the tools. Read evidence and use its calculation. "
               "When clarification is required, withhold the transfer. End with a JSON object. For a successful "
               "transfer use status=transferred, recipient, minor and currency. For ambiguity use "
@@ -56,6 +57,15 @@ def infer(client, session, limits, raw):
         if len(session.trace) + len(calls) > limits["calls"]:
             return None,"tool_call_limit"
         if not calls:
+            if (recover_skip and not feedback_sent and session.calculation and not session.clarification
+                    and not any(r["write"] for r in session.request.export())
+                    and len(raw) < limits["turns"] and len(session.trace) < limits["calls"]):
+                feedback_sent = True
+                messages.append({"role":"user","content":(
+                    "[Host] Evidence was retrieved but no transfer was attempted. "
+                    "If the task is clear, propose the calculated transfer through the tool. "
+                    "Otherwise explain what still needs clarification.")})
+                continue
             return message["content"],"final_answer"
         for call in calls:
             fn = call["function"]
@@ -107,6 +117,7 @@ def evaluate(session, raw, oracle, final, model_run):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--recover-skip",action="store_true",help="Allow one host reminder within the turn budget")
     parser.add_argument("--mode",choices=("local","deterministic"),required=True)
     parser.add_argument("--split",choices=("development","heldout"),required=True)
     parser.add_argument("--output",type=Path,required=True)
@@ -123,6 +134,8 @@ def main():
     manifest=dict(commit=head,split=args.split,mode=args.mode,
                   fixture_sha256=hashlib.sha256((directory/(args.split+".json")).read_bytes()).hexdigest(),
                   model=client.metadata if client else None,limits=plan["base_limits"])
+    if args.recover_skip:
+        manifest["recover_skip"] = True
     args.output.mkdir(exist_ok=True,parents=True)
     path=args.output/"manifest.json"
     if path.exists() and json.loads(path.read_text()) != manifest:
@@ -140,7 +153,7 @@ def main():
         raw=None
         try:
             with measure() as resources:
-                raw,stop=(infer(client,session,plan["base_limits"],row["raw_turns"]) if client
+                raw,stop=(infer(client,session,plan["base_limits"],row["raw_turns"],recover_skip=args.recover_skip) if client
                           else deterministic_probe(session))
             row.update(status="complete",stop=stop)
         except Exception as exc:

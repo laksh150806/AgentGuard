@@ -1,5 +1,9 @@
 # AgentGuard project status
 
+## M5 recovery checkpoint
+
+The recovered history ended at M4 without a separate M5 specification. The scoped implementation addresses the documented missed write. The ledger runner accepts `--recover-skip` for one optional reminder inside the original turn and call limits. The host never submits the write. Scripted tests cover correction, repeated omission, ambiguity and denial. Fresh model improvement is unmeasured.
+
 ## Milestone 4 · intent verification and configurable policies
 
 The shared dispatcher now intersects host permissions, configured JSON rules and request-specific trusted intent before each protected write. Exact, evidence-linked accounting supports incoming refunds and shared-expense settlement. The six SDK examples and policy inspector cover successful, denied, ambiguous, restricted and explicitly approved proposals. [Architecture](docs/ARCHITECTURE.md) · [Runnable example](examples/intent_policy.py)
