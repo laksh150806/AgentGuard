@@ -20,14 +20,18 @@ from agentguard.policy import unique_object
 from agentguard.management import Management
 
 
-class Store(Management):
-    def __init__(self, path, retention_days=30):
+from agentguard.alerts import Alerts
+
+
+class Store(Management, Alerts):
+    def __init__(self, path, retention_days=30, *, alert_config=None):
         if type(retention_days) is not int or not 1 <= retention_days <= 3650:
             raise ValueError("invalid retention")
         self.path = path
         self.ttl = retention_days * 86400
         with self.db() as db:
             self.initialize_management(db)
+            self.initialize_alerts(db,{} if alert_config is None else alert_config)
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS events(
                     id INTEGER PRIMARY KEY AUTOINCREMENT, tenant TEXT, ts REAL, kind TEXT,
@@ -47,6 +51,7 @@ class Store(Management):
 
     def prune(self):
         with self.db() as db:
+            db.execute("DELETE FROM alerts WHERE ts < ?",(time.time()-self.ttl,))
             db.execute("DELETE FROM events WHERE ts < ?",(time.time()-self.ttl,))
 
     def ingest(self, tenant, event):
@@ -66,6 +71,7 @@ class Store(Management):
                 if previous[0]!=encoded:
                     raise ValueError("conflicting event")
                 return {"duplicate":True}
+            self.detect(db,tenant,event,cursor.lastrowid,now)
             return {"duplicate":False,"id":cursor.lastrowid}
 
     def query(self, tenant, params):
@@ -184,6 +190,11 @@ class Handler(BaseHTTPRequestHandler):
             data=json.loads(self.rfile.read(length),object_pairs_hook=unique_object)
             if type(data) is not dict:
                 raise ValueError()
+        if url.path=="/api/alerts":
+            if read and role in ("read","admin"):
+                return self.respond(200,store.alerts(tenant,int(params.get("before",2**63-1))))
+            if not read and role=="admin":
+                return self.respond(200,store.acknowledge(tenant,key.hex()[:12],data["id"]))
         if url.path=="/api/policies":
             if read and role in ("read","admin"):
                 return self.respond(200,store.management(tenant))
@@ -206,7 +217,8 @@ def main():
     args=parser.parse_args()
     os.umask(0o077)
     tokens=json.loads(os.environ["AGENTGUARD_TOKENS"],object_pairs_hook=unique_object)
-    with Monitor(Store(args.db,args.days),tokens,args.port,args.rate) as service:
+    rules=json.loads(os.environ.get("AGENTGUARD_ALERTS","{}"),object_pairs_hook=unique_object)
+    with Monitor(Store(args.db,args.days,alert_config=rules),tokens,args.port,args.rate) as service:
         service.serve_forever()
 
 

@@ -112,7 +112,7 @@ el('download').onclick=async()=>{
 };
 el('mode').textContent=recorded?'Recorded · Synthetic':'Local telemetry · 5s polling';
 tab('activity');
-if(recorded) refresh();
+if(recorded) queueMicrotask(refresh);
 else setInterval(()=>{if(token&&!document.hidden) refresh();},5000);
 
 let policyState;
@@ -159,6 +159,32 @@ for(const action of ['save','activate','rollback','validate','simulate']){
 }
 window.refreshManagement=async()=>{
   if(!recorded) showPolicies(await api('policies'));
+  const alerts=recorded ? window.recording.alerts : await api('alerts');
+  el('alert-list').replaceChildren(...alerts.map(alert=>{
+    const card=node('article','');
+    card.append(node('h2',alert.rule.replaceAll('_',' ')+' · '+alert.severity),
+      node('p',new Date(alert.ts*1000).toLocaleString()+' · Evidence IDs '+alert.evidence));
+    const inspectButton=node('button','Show evidence');
+    inspectButton.onclick=async()=>{
+      const ids=JSON.parse(alert.evidence);
+      const rows=recorded?events:await api('events?before='+(Math.max(...ids)+1)+'&limit=500');
+      const evidence=rows.filter(r=>ids.includes(r.id));
+      card.append(node('pre',JSON.stringify(evidence,null,2)));
+      inspectButton.disabled=true;
+    };
+    card.append(inspectButton);
+    if(alert.acknowledged) card.append(node('p','Acknowledged by '+alert.actor));
+    else if(!recorded){
+      const ack=node('button','Acknowledge');
+      ack.onclick=async()=>{
+        try{await api('alerts',{id:alert.id});await refresh();}
+        catch(error){el('status').textContent=error.message;}
+      };
+      card.append(ack);
+    }
+    return card;
+  }));
+  if(!alerts.length) el('alert-list').textContent='No alerts in this window.';
 };
 if(recorded){
   document.querySelector('[data-tab=policies]').hidden=true;

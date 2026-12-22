@@ -81,3 +81,18 @@ class MonitorTests(unittest.TestCase):
         result=self.api("v","policies",dict(action="simulate",source=source,
                         proposal=dict(tool="record",write=True,arguments={})))
         self.assertEqual(result["reason"],"policy_match")
+
+    def test_alerts_and_ack(self):
+        from uuid import uuid4
+        for i in range(3):
+            key=str(uuid4())
+            event=dict(self.event,call=key,receipt=key,decision=key)
+            self.api("i",body=event)
+        self.api("i",body=event)
+        alerts=self.api("v","alerts")
+        self.assertEqual(len(alerts),4)
+        self.assertEqual(alerts[0]["rule"],"repeated_denial")
+        self.assertEqual(self.api("r","alerts"),[])
+        self.assertEqual(self.api("v","alerts",{"id":alerts[0]["id"]}),403)
+        self.api("a","alerts",{"id":alerts[0]["id"]})
+        self.assertTrue(self.api("a","alerts")[0]["acknowledged"])
