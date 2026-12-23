@@ -54,6 +54,10 @@ class Workflow:
         self._result = Outcome(State.PENDING, "registered", tuple(self._history))
 
     @property
+    def tool(self) -> str:
+        return self._tool
+
+    @property
     def outcome(self) -> Outcome:
         return deepcopy(self._result)
 
@@ -92,6 +96,8 @@ class Workflow:
         """Host only. Omit proposal only for an independently authorized host operation."""
         with self._lock:
             if self._result.state not in (State.PENDING, State.APPROVAL, State.CLARIFY):
+                if proposal is not None and not same_value(proposal, self._args):
+                    raise WorkflowError("Conflicting proposal for an existing operation")
                 return self.outcome
             if self._expired():
                 return self._transition(State.FAILED, "deadline_elapsed")

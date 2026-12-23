@@ -3,3 +3,4 @@ include examples/dispatch.py
 include examples/verified_execution.py
 include examples/monitored_agent.py
 include docs/MONITORING.md
+include examples/frameworks.py
