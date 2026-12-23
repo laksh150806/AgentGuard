@@ -34,9 +34,13 @@ def check(browser, url, token=None):
         with page.expect_download() as report:
             page.click("#download")
         assert report.value.suggested_filename=="agentguard-audit.json"
-        for section in ("activity","issues","alerts","guide"):
+        for section in ("activity","issues","alerts","workflows","guide"):
             page.click(f"[data-tab={section}]")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width,section)
+        assert page.locator("#paths article").count()==4
+        for stage in ("verified","approval_required","uncertain","failed"):
+            assert page.locator("#paths ."+stage).count()==1
+        assert "examples/frameworks.py" in page.inner_text("#guide")
         assert page.locator("#errors button").count()==2
         assert page.locator("#queue button").count()==1
         assert page.locator("#alert-list article").count()>=5

@@ -4,6 +4,7 @@ import os
 import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"))
+from agentguard.workflow import Workflow
 from agentguard.intent import Authority, HostFacts, IntentContract
 from agentguard.policy import Policy
 from agentguard.sdk import Decision, Dispatcher, ExecutionContext, Tool, scalar_schema
@@ -36,9 +37,10 @@ def demonstrate(exporter):
         request = dispatcher.request(("record",))
         request.execute("list_entries",{})
         if scenario=="verified":
-            request.execute("record",{"count":11})
-            request.execute("record",{"count":3})
-        request.execute("record",{"count":2})
+            # Independent rejected proposals in this session precede a new host request.
+            dispatcher.execute("record",{"count":11})
+            dispatcher.execute("record",{"count":3})
+        Workflow(request,"record",{"count":2}).run()
         if scenario=="verified":
             request.execute("record",{"count":2})
         if scenario=="outage":

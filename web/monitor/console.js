@@ -29,10 +29,29 @@ function tab(id) {
   }
 }
 for (const b of document.querySelectorAll('[data-tab]')) b.onclick=()=>tab(b.dataset.tab);
+function stages(r) {
+  const path=node('ol','','path');
+  path.setAttribute('aria-label','Recorded workflow states');
+  for(const state of r.workflow) path.append(node('li',state.replaceAll('_',' '),state));
+  return path;
+}
+function renderWorkflows() {
+  const root=el('paths');
+  root.replaceChildren();
+  for (const r of events.filter(e=>e.workflow && e.kind!=='claim')) {
+    const card=node('article');
+    card.append(node('small',new Date(r.ts*1000).toLocaleString()+' · '+r.request.slice(0,8)),
+                node('h2',r.tool),stages(r),node('p',r.reason.replaceAll('_',' ')));
+    if (r.receipt) card.append(node('small','Receipt '+r.receipt));
+    root.append(card);
+  }
+  if(!root.childElementCount) root.append(node('p','No workflow observations in the loaded events.'));
+}
 function inspect(r) {
   selected = r.id;
   const view=el('timeline');
   view.replaceChildren(node('h2',r.tool));
+  if(r.workflow) view.append(stages(r));
   for(const [key,value] of Object.entries({
     Proposal:r.valid?'Validated':'Invalid or unknown',Intent:r.intent,Authorization:r.authorization,
     Reason:r.reason,Execution:r.execution,Verification:r.verification,
@@ -57,6 +76,7 @@ function list(id,rows) {
   }
 }
 function render() {
+  renderWorkflows();
   const calls=events.filter(r=>r.kind==='dispatch');
   const sessions=el('sessions'), old=sessions.value;
   const ids=new Set(calls.map(r=>r.session));

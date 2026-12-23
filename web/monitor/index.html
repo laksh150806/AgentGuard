@@ -8,7 +8,7 @@
 <form id="login"><h1>Security operations</h1><label>Local monitoring token<input id="token" type="password" required autocomplete="off"></label><button>Connect</button></form>
 <p role="status" id="status"></p>
 <div id="app" hidden>
-<nav aria-label="Sections"><button data-tab="activity">Activity</button><button data-tab="issues">Investigation</button><button data-tab="policies">Policies</button><button data-tab="alerts">Alerts</button><button data-tab="guide">Integration</button></nav>
+<nav aria-label="Sections"><button data-tab="activity">Activity</button><button data-tab="workflows">Workflows</button><button data-tab="issues">Investigation</button><button data-tab="policies">Policies</button><button data-tab="alerts">Alerts</button><button data-tab="guide">Integration</button></nav>
 <section id="activity">
 <div class="bar"><h1>Agent activity</h1><button id="download">Export audit JSON</button></div>
 <div id="metrics"></div>
@@ -16,6 +16,11 @@
 <div class="filters"><label>Session<select id="sessions"></select></label><label>Outcome<select id="outcome"><option value="">All outcomes</option><option>authorized</option><option>denied</option><option>failed</option><option>uncertain</option><option>verified</option></select></label><label>Tool<input type="search" id="search"></label></div>
 <div class="split"><article><h2>Calls by time</h2><div id="calls"></div><button id="more">Load earlier</button></article>
 <article><h2>Execution timeline</h2><div id="timeline"></div></article></div>
+</section>
+<section id="workflows" hidden>
+<h1>Workflow lifecycle</h1>
+<p>Each path shows host observations in order. A later reconciliation preserves the original receipt. The activity feed counts only dispatched calls.</p>
+<div id="paths"></div>
 </section>
 <section id="issues" hidden><h1>Investigation</h1><div class="split"><article><h2>Failed or uncertain</h2><div id="errors"></div></article><article><h2>Approval requests</h2><p>Review with the host application. Only the host can authorize a new attempt.</p><div id="queue"></div></article></div></section>
 <section id="policies" hidden><h1>Policy management</h1><div class="split"><article><h2>Draft policy</h2>
@@ -29,7 +34,17 @@
 <button id="edit">Edit copy</button> <button id="activate">Activate</button> <button id="rollback">Roll back</button>
 <h2>Active → selected</h2><pre id="comparison"></pre><h2>Change history</h2><div id="changes"></div></article></div></section>
 <section id="alerts" hidden><h1>Security alerts</h1><p>Latest 100 rule and threshold matches from ingested events</p><div id="alert-list"></div></section>
-<section id="guide" hidden><h1>Developer integration</h1><article><h2>Connect a local dispatcher</h2><pre>from agentguard.telemetry import Telemetry, local_exporter
+<section id="guide" hidden><h1>Developer integration</h1><article><h2>Install the Python SDK</h2>
+<p>Python 3.11 or later · Run from a checkout of AgentGuard.</p>
+<pre>python -m pip install .
+python examples/workflow.py</pre>
+<p>Optional adapters use a single host-authorized operation. The examples invoke local framework interfaces with synthetic inputs.</p>
+<pre>python -m pip install '.[langchain,langgraph,agents]'
+python examples/frameworks.py python generic ollama
+python examples/frameworks.py langchain langgraph agents</pre>
+<p>The Ollama example uses a saved protocol shape. The benchmark runs use local inference.</p>
+<a href="https://github.com/laksh150806/AgentGuard/blob/main/docs/SDK.md">Follow the SDK quickstart →</a></article>
+<article><h2>Connect a local dispatcher</h2><pre>from agentguard.telemetry import Telemetry, local_exporter
 import os
 
 sink = local_exporter(os.environ["AGENTGUARD_INGEST"])

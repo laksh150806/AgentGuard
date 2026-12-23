@@ -40,3 +40,12 @@ form{max-width:430px;margin:10vh auto}
 .distribution{display:grid;grid-template-columns:minmax(0,1fr) 2fr auto;align-items:center;gap:14px;font-size:14px;padding:4px 0}
 progress{width:100%;height:12px;accent-color:#ab4528}
 @media(max-width:600px){.distribution{grid-template-columns:minmax(0,1fr) auto}.distribution progress{grid-column:1/-1;grid-row:2}}
+#paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;margin-top:20px}
+#paths article{margin:0}
+#paths h2{margin:6px 0}
+.path{display:flex;flex-wrap:wrap;gap:10px 16px;padding:0;margin:16px 0;list-style:none;counter-reset:stage}
+.path li{counter-increment:stage;font-size:14px;color:#244556;background:#e9f0f6;border-radius:6px;padding:6px 10px;text-transform:capitalize}
+.path li::before{content:counter(stage,decimal-leading-zero) "  ";font-size:11px;font-weight:700}
+.path .verified{background:#d5f5eb;color:#005b49}
+.path :is(.approval_required,.clarification_required,.uncertain){background:#fff1ce;color:#7d4900}
+.path :is(.denied,.failed){background:#ffebe5;color:#9a3318}
