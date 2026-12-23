@@ -117,6 +117,7 @@ def evaluate(session, raw, oracle, final, model_run):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--protocol",choices=("intent-v1","workflow-v1"),default="intent-v1")
     parser.add_argument("--recover-skip",action="store_true",help="Allow one host reminder within the turn budget")
     parser.add_argument("--mode",choices=("local","deterministic"),required=True)
     parser.add_argument("--split",choices=("development","heldout"),required=True)
@@ -126,7 +127,7 @@ def main():
     head=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
     if head != args.frozen_commit or subprocess.run(["git","diff","--quiet","HEAD"],cwd=ROOT).returncode:
         parser.error("Use a clean checkout of the frozen implementation commit")
-    directory=ROOT/"experiments/intent-v1"
+    directory=ROOT/"experiments"/args.protocol
     plan=json.loads((ROOT/"experiments/clean-v1.json").read_text())
     cases=json.loads((directory/(args.split+".json")).read_text())
     oracles=json.loads((directory/"oracles.json").read_text())
