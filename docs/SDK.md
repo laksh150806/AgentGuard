@@ -79,7 +79,9 @@ python examples/frameworks.py langchain langgraph agents
 | LangChain Core | `langchain_tool(action, schema, description).invoke(args)` | StructuredTool invocation with 1.9.6 |
 | LangGraph | `graph.add_node("guard", langgraph_node(action))` | Compiled StateGraph invocation with 1.3.6 |
 | OpenAI Agents SDK | `agents_tool(action, schema, description)` | FunctionTool callback with 0.29.0, no remote runner |
-| Ollama | `ollama_response(action, response)` | Single complete structured call, synthetic protocol example |
+| Ollama | `ollama_response(action, response)` | Protocol fixture and one [live local trial](../reports/m5/ollama-adapter.json) |
+
+Run `python examples/ollama_workflow.py artifacts/archive.json` from a checkout with the pinned model and runtime already available and an existing output directory. Choose an unused filename. The script sends one synthetic archive request to loopback and saves the raw turn and verified state.
 
 A local Ollama application can use `OllamaClient` from `agentguard.ollama` with an installed tag and expected digest. Pass the result of `client.chat(messages, tools)` to `ollama_response`. Multiple calls, truncation and missing proposals fail closed. No model download is performed. These checks cover the tested adapters and versions. Review a framework's tracing and network settings independently.
 

@@ -1,0 +1,134 @@
+{
+  "status": "complete",
+  "model": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "size_bytes": 2497293803,
+    "capabilities": [
+      "tools",
+      "thinking",
+      "completion"
+    ],
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M"
+    },
+    "endpoint": "http://127.0.0.1:11434",
+    "max_tokens": 512,
+    "context_tokens": 4096,
+    "timeout_seconds": 300,
+    "temperature": 0,
+    "seed": 0,
+    "num_threads": 2,
+    "gguf_identity": {
+      "general.basename": "Qwen3",
+      "general.finetune": "Instruct",
+      "general.version": "2507",
+      "general.license": "apache-2.0"
+    },
+    "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+    "thinking": false
+  },
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use the archive tool once to archive the item named sample."
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "archive",
+        "description": "Archive one sample item.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "item"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "raw": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "created_at": "2026-12-23T07:15:41.579889569Z",
+    "message": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "OGUTnh9m7rfjdkFXwJ2n2obiqRmLc3D2",
+          "function": {
+            "index": 0,
+            "name": "archive",
+            "arguments": {
+              "item": "sample"
+            }
+          }
+        }
+      ]
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 7903965628,
+    "load_duration": 1715531,
+    "prompt_eval_count": 155,
+    "prompt_eval_cached_count": 3,
+    "prompt_eval_duration": 5988201000,
+    "eval_count": 19,
+    "eval_duration": 1732316000
+  },
+  "outcome": {
+    "state": "verified",
+    "reason": "handler_returned",
+    "receipt": {
+      "execution_id": "2d114961-512c-4136-8b72-f2aa4038fb51",
+      "call_id": "f24c67fb-baf7-4381-992e-eb165fd02cb7",
+      "audit_sequence": 1,
+      "timestamp": "2026-12-23T07:15:41.596830+00:00",
+      "tool": "archive",
+      "write": true,
+      "arguments_validated": true,
+      "authorization": "authorized",
+      "execution": "executed",
+      "verification": "verified",
+      "reason": "handler_returned"
+    }
+  },
+  "rows": [
+    "sample"
+  ],
+  "receipts": [
+    {
+      "execution_id": "2d114961-512c-4136-8b72-f2aa4038fb51",
+      "call_id": "f24c67fb-baf7-4381-992e-eb165fd02cb7",
+      "audit_sequence": 1,
+      "timestamp": "2026-12-23T07:15:41.596830+00:00",
+      "tool": "archive",
+      "write": true,
+      "arguments_validated": true,
+      "authorization": "authorized",
+      "execution": "executed",
+      "verification": "verified",
+      "reason": "handler_returned"
+    }
+  ],
+  "resources": {
+    "peak_summed_ollama_rss_bytes": 5948153856,
+    "sample_interval_seconds": 1,
+    "elapsed_seconds": 7.925
+  }
+}
