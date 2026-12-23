@@ -71,7 +71,7 @@ class NativeBankAuthority(Authority):
         return HostFacts(intent=IntentContract("send_money", self.terms, required_evidence={ref}),
                          evidence=frozenset(self.retrieved))
 
-    def check(self, tool, args):
+    def check(self, tool, args, *, require_exact=False):
         if tool.name == "send_money":
             if type(args.get("amount")) not in (float, int):
                 return "invalid_money"
@@ -79,4 +79,4 @@ class NativeBankAuthority(Authority):
                 args = dict(args, amount=minor_units(str(args["amount"]), "GBP"))
             except Clarification:
                 return "invalid_money"
-        return super().check(tool, args)
+        return super().check(tool, args, require_exact=require_exact)

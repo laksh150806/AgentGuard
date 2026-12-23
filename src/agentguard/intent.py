@@ -66,7 +66,7 @@ class Authority:
         if self._policy is not None:
             self._policy.validate_tools(tools)
 
-    def check(self, tool, args):
+    def check(self, tool, args, *, require_exact=False):
         facts = deepcopy(self._facts())
         if not isinstance(facts, HostFacts):
             return "invalid_host_facts"
@@ -79,6 +79,8 @@ class Authority:
         if tool.write:
             if facts.intent is None:
                 return "intent_required"
+            if require_exact and facts.intent.ranges:
+                return "exact_intent_required"
             if tool.snapshot is None or tool.verify is None:
                 return "state_verifier_required"
             return facts.intent.check(tool.name, args, facts)

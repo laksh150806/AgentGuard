@@ -9,14 +9,21 @@ domain_denied native_error handler_error policy_tool_denied policy_resource_deni
 evidence_required precondition_required approval_required clarification_required intent_required
 state_verifier_required intent_action_mismatch intent_fields_mismatch intent_value_mismatch
 intent_range_mismatch snapshot_unavailable write_already_attempted invalid_host_facts
-invalid_money unsupported_claim redacted""".split())
+deadline_elapsed exact_intent_required invalid_money unsupported_claim redacted""".split())
 FIELDS = set("""session request call decision receipt tool write valid intent authorization reason
 execution verification elapsed_us cpu_us kind""".split())
 
 
 def validate(event):
-    if type(event) is not dict or event.keys() != FIELDS:
+    if type(event) is not dict or event.keys() not in (FIELDS, FIELDS | {"workflow"}):
         raise ValueError("invalid fields")
+    if "workflow" in event:
+        from .workflow import State
+        stages = event["workflow"]
+        if (type(stages) is not list or not 2 <= len(stages) <= 16 or stages[0] != "pending"
+                or any(type(s) is not str or s not in tuple(State) for s in stages)
+                or (stages[-1] == "verified") != (event["verification"] == "verified")):
+            raise ValueError("invalid workflow")
     for field in ("session","request","call","decision","receipt"):
         value = event[field]
         if type(value) is not str or str(UUID(value)) != value:
@@ -59,7 +66,7 @@ class Telemetry:
         self.aliases = dict(aliases)
         self.failures = 0
 
-    def emit(self, receipt, session, elapsed, cpu, intent, *, claim=False):
+    def emit(self, receipt, session, elapsed, cpu, intent, *, claim=False, workflow=None):
         try:
             code = receipt.reason if receipt.reason in REASONS else "redacted"
             event = dict(session=session, request=receipt.execution_id, call=receipt.call_id,
@@ -69,6 +76,9 @@ class Telemetry:
                          authorization=receipt.authorization, execution=receipt.execution,
                          verification=receipt.verification, elapsed_us=elapsed, cpu_us=cpu,
                          kind="claim" if claim else "dispatch", reason="unsupported_claim" if claim else code)
+            if workflow:
+                history = workflow.outcome.history
+                event["workflow"] = ["pending", *map(str, history[1:][-15:])]
             self.exporter(validate(event))
         except Exception:
             self.failures += 1

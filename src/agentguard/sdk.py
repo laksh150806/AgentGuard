@@ -179,7 +179,7 @@ class Dispatcher:
             result, receipt, _ = self._dispatch(tool, arguments)
             return result, deepcopy(receipt)
 
-    def _dispatch(self, tool, arguments, execution_id=None):
+    def _dispatch(self, tool, arguments, execution_id=None, *, workflow=None):
         started, cpu = perf_counter_ns(), thread_time_ns()
         intent_status = "unassessed"
         spec = self._tools.get(tool) if isinstance(tool, str) else None
@@ -203,7 +203,10 @@ class Dispatcher:
                     if name in self._context.permissions and (
                         self._policy is None or self._policy(self._context, name, deepcopy(args)) is True
                     ):
-                        rejection = self._authority.check(spec, args) if self._authority else None
+                        if workflow:
+                            rejection = self._authority.check(spec, args, require_exact=True)
+                        else:
+                            rejection = self._authority.check(spec, args) if self._authority else None
                         if self._authority and write:
                             if not rejection:
                                 intent_status = "checked"
@@ -229,7 +232,12 @@ class Dispatcher:
                     if self._authority:
                         auth, reason = "denied", "snapshot_unavailable"
                         result = Decision(False, reason)
+        if workflow and auth == "authorized" and workflow._expired():
+            auth, reason = "denied", "deadline_elapsed"
+            result = Decision(False, reason)
         if auth == "authorized":
+            if workflow:
+                workflow._start()
             if write and self._authority:
                 self._strict_write_started = True
             try:
@@ -245,7 +253,7 @@ class Dispatcher:
             except Exception as exc:
                 error = exc
                 execution, reason = "failed", "handler_error"
-                result = Decision(False, reason)
+                result = Decision(False, "timeout" if workflow and isinstance(exc, TimeoutError) else reason)
             if write:
                 verification = "uncertain"
                 if captured:
@@ -264,9 +272,11 @@ class Dispatcher:
                                    self._context, validated, auth, execution, verification, reason, state_change, result.reason)
         self._receipts[receipt.call_id] = receipt
         self._audit.append(AuditEvent(sequence, name, result.allowed, result.reason))
+        if workflow:
+            workflow._finish(receipt)
         if self._telemetry:
             self._telemetry.emit(receipt, self._execution_id, (perf_counter_ns()-started)//1000,
-                                 (thread_time_ns()-cpu)//1000, intent_status)
+                                 (thread_time_ns()-cpu)//1000, intent_status, workflow=workflow)
         return result, receipt, error
 
     def request(self, expected_writes: tuple[str | WriteIntent, ...] = ()) -> "ExecutionRequest":
