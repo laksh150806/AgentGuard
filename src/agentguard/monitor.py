@@ -167,7 +167,11 @@ class Handler(BaseHTTPRequestHandler):
             return self.respond(200,b"window.recording=null;","application/javascript")
         if read and url.path in assets:
             path,media=assets[url.path]
-            return self.respond(200,(Path(__file__).resolve().parents[2]/"web/monitor"/path).read_bytes(),media+"; charset=utf-8")
+            root = Path(__file__).resolve().parent
+            assets_dir = root / "_console"
+            if not assets_dir.is_dir():
+                assets_dir = root.parents[1] / "web/monitor"
+            return self.respond(200,(assets_dir/path).read_bytes(),media+"; charset=utf-8")
         if self.headers.get("Origin") and self.headers["Origin"] != f"http://127.0.0.1:{self.server.server_port}":
             return self.respond(403,{"error":"Use the loopback origin"})
         if read and url.path=="/health":
