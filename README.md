@@ -15,6 +15,14 @@ The public demo works on mobile without sign-in. It shows a **scripted policy
 replay and saved real-model experiments**. Live AI inference runs locally through
 Ollama, not on the Render website. All customer records and refunds are synthetic.
 
+## Install the workflow SDK
+
+From this checkout on Python 3.11 or newer, run `python -m pip install .` and `python examples/workflow.py`. The host registers the exact operation, supplies trusted evidence and approval, and checks a receipt after the action. Optional LangChain Core, LangGraph and OpenAI Agents SDK examples run with synthetic inputs and no model service keys.
+
+[Developer quickstart](docs/SDK.md) · [M5 specification](docs/milestones/M5.md) · [Paired reliability measurements](reports/m5/README.md)
+
+The original model and one bounded reminder each passed 6/12 synthetic ledger cases. An independently authorized host workflow passed 12/12 on the paired model traces. The model still omitted all six valid transfers. The SDK limits duplicate delivery within one in-memory workflow. Durable deduplication remains the host application's responsibility.
+
 ## Monitor an agent locally
 
 Run the loopback monitoring service and connect the synthetic agent to inspect correlated calls, decisions and verification outcomes. The private console supports policy revision review, simulation, activation and rollback, rule-based alerts and audit downloads. [Setup and SDK integration](docs/MONITORING.md) · [Runnable example](examples/monitored_agent.py)

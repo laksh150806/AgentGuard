@@ -6,11 +6,13 @@ The local service stores authenticated tenant-scoped telemetry, configurable thr
 
 Verification passed 126 core and 17 optional tests. The local and recorded dashboards passed Chromium checks at 360, 390 and 1280 pixels. Authenticated loopback delivery took 2.40 ms median per synthetic dispatch and SQLite grew by about 840 bytes per stored read event. [Verification record](reports/m6-monitoring/README.md)
 
-Operational limits include synchronous delivery, local storage, trusted reporting applications, rule-based alerting and explicit host adoption of active policies. Operators must reconcile approvals in the application that owns the action. The M5 reminder has only scripted coverage.
+Operational limits include synchronous delivery, local storage, trusted reporting applications, rule-based alerting and explicit host adoption of active policies. Operators must reconcile approvals in the application that owns the action. The M5 comparison now includes fresh local inference.
 
-## M5 recovery checkpoint
+## M5 recovery and validation
 
-The recovered history ended at M4 without a separate M5 specification. The scoped implementation addresses the documented missed write. The ledger runner accepts `--recover-skip` for one optional reminder inside the original turn and call limits. The host never submits the write. Scripted tests cover correction, repeated omission, ambiguity and denial. Fresh model improvement is unmeasured.
+[Authoritative request and checklist](docs/milestones/M5.md) · [SDK](docs/SDK.md) · [Results](reports/m5/README.md)
+
+Workflow and packaging changes are implemented. Original and reminder ledger runs passed 6/12 each. The paired host passed 12/12 with 6/12 underlying raw correctness. Native validation and release checks are in progress. Keep M7 paused.
 
 ## Milestone 4 · intent verification and configurable policies
 

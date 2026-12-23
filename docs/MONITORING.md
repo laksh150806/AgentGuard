@@ -54,3 +54,7 @@ Configure alert rules with `AGENTGUARD_ALERTS`, for example `{"denials":3,"minim
 ## Verification
 
 Run `python scripts/measure_monitor.py` for a disposable local measurement. The browser check uses Playwright and an installed Chromium browser as development tools. Run `python scripts/check_monitor.py` for the private service and `python scripts/check_monitor.py https://agentguard-laksh.onrender.com/monitor/` for the public demonstration. The optional AgentDojo environment can run `python scripts/verify_history.py` for offline trajectory checking.
+
+## Workflow observations
+
+The Workflows tab displays recorded state paths in the loaded events. Dispatch events may include a bounded list of lifecycle states. A separate workflow observation records cancellation, pre-dispatch failure, prior-write rejection or reconciliation. Its call field is a unique event ID. There is no new authorization or execution and only a reconciliation references the original receipt. The collector excludes these observations from dispatch counts and threshold alerts. Host observations are emitted at dispatch completion or the corresponding host transition. The console cannot interrupt an executing handler. Approval and reconciliation remain trusted application operations.
