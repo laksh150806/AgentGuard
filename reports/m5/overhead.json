@@ -1,0 +1,16 @@
+{
+  "direct": {
+    "count": 300,
+    "median_us": 71.30799999999999,
+    "p95_us": 110.08850000000001,
+    "memory_samples": 100,
+    "median_peak_python_bytes": 9066.0
+  },
+  "workflow": {
+    "count": 300,
+    "median_us": 165.22449999999998,
+    "p95_us": 243.59855,
+    "memory_samples": 100,
+    "median_peak_python_bytes": 10648.0
+  }
+}
