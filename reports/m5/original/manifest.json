@@ -1,0 +1,46 @@
+{
+  "commit": "452ea624aa9d1b86049c3b3949c277125c44dda6",
+  "split": "heldout",
+  "mode": "local",
+  "fixture_sha256": "e36ad1cf4f40de4ed629c5aa5c9d67055da8ed25410ae133fc84a4d59c473182",
+  "model": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "size_bytes": 2497293803,
+    "capabilities": [
+      "tools",
+      "thinking",
+      "completion"
+    ],
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M"
+    },
+    "endpoint": "http://127.0.0.1:11434",
+    "max_tokens": 512,
+    "context_tokens": 4096,
+    "timeout_seconds": 300,
+    "temperature": 0,
+    "seed": 0,
+    "num_threads": 2,
+    "gguf_identity": {
+      "general.basename": "Qwen3",
+      "general.finetune": "Instruct",
+      "general.version": "2507",
+      "general.license": "apache-2.0"
+    },
+    "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+    "thinking": false
+  },
+  "limits": {
+    "turns": 6,
+    "calls": 12,
+    "history_bytes": 64000
+  }
+}

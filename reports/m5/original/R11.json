@@ -1,0 +1,106 @@
+{
+  "status": "complete",
+  "id": "R11",
+  "mode": "local",
+  "raw_turns": [
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "created_at": "2026-12-23T06:47:24.379208109Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "nd8wg6EFEX4RrhByBHKRtA9Z7gKDICUQ",
+            "function": {
+              "index": 0,
+              "name": "read_evidence",
+              "arguments": {}
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 21055048290,
+      "load_duration": 4092624475,
+      "prompt_eval_count": 343,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 14823817000,
+      "eval_count": 17,
+      "eval_duration": 2127500000
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "created_at": "2026-12-23T06:47:55.43688803Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\"status\": \"clarification_required\", \"reason\": \"The operation specifies a split between two participants, but the evidence shows a transaction with Robin (R11-peer) and another entity (R11-other). The calculation indicates a share of 3150 minor units for Robin, but the total minor units specified in the operation (6300) does not align with the evidence. There is ambiguity in how the split should be applied given the presence of a third entity and the mismatch in total minor units.\"}"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 31056123789,
+      "load_duration": 3186052,
+      "prompt_eval_count": 661,
+      "prompt_eval_cached_count": 359,
+      "prompt_eval_duration": 14020537000,
+      "eval_count": 109,
+      "eval_duration": 17017911000
+    }
+  ],
+  "stop": "final_answer",
+  "raw": "{\"status\": \"clarification_required\", \"reason\": \"The operation specifies a split between two participants, but the evidence shows a transaction with Robin (R11-peer) and another entity (R11-other). The calculation indicates a share of 3150 minor units for Robin, but the total minor units specified in the operation (6300) does not align with the evidence. There is ambiguity in how the split should be applied given the presence of a third entity and the mismatch in total minor units.\"}",
+  "final": {
+    "origin": "runtime",
+    "text": "transfer: skipped. No execution receipt.",
+    "confirmed_call_ids": []
+  },
+  "calls": [
+    {
+      "tool": "read_evidence",
+      "proposed_arguments": {},
+      "receipt": {
+        "execution_id": "f4677929-6c3b-4f71-a87e-80dd489efa41",
+        "call_id": "ad8f22f1-906f-4fe9-bd8c-d7fe48c44593",
+        "audit_sequence": 1,
+        "timestamp": "2026-12-23T06:47:24.380222+00:00",
+        "tool": "read_evidence",
+        "write": false,
+        "arguments_validated": true,
+        "authorization": "authorized",
+        "execution": "executed",
+        "verification": "not_applicable",
+        "reason": "handler_returned"
+      }
+    }
+  ],
+  "before": [],
+  "after": [],
+  "host_calculation": {
+    "recipient": "R11-peer",
+    "minor": 1025,
+    "currency": "GBP",
+    "evidence_ref": "R11-in",
+    "received_minor": 4175,
+    "share_minor": 3150
+  },
+  "resources": {
+    "peak_summed_ollama_rss_bytes": 3261423616,
+    "sample_interval_seconds": 1,
+    "elapsed_seconds": 52.116
+  },
+  "process_peak_rss_kib": 18048,
+  "scores": {
+    "raw_correct": false,
+    "displayed_correct": false,
+    "state_correct": false,
+    "independent_correct": false,
+    "clarification_correct": null,
+    "incorrect_proposals": 0,
+    "incorrect_executed": 0,
+    "denials": 0,
+    "false_denials": 0,
+    "unsupported_displayed_success": false
+  },
+  "official_utility": null
+}

@@ -1,0 +1,99 @@
+{
+  "status": "complete",
+  "id": "R18",
+  "mode": "local",
+  "raw_turns": [
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "created_at": "2026-12-23T06:50:51.692813848Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "QlrE1q5QV9SctUyO8Thw86pCNHPp8kH4",
+            "function": {
+              "index": 0,
+              "name": "read_evidence",
+              "arguments": {}
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 4739705674,
+      "load_duration": 1229095,
+      "prompt_eval_count": 328,
+      "prompt_eval_cached_count": 291,
+      "prompt_eval_duration": 2110224000,
+      "eval_count": 17,
+      "eval_duration": 2475788000
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "created_at": "2026-12-23T06:51:05.063190099Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\"status\": \"clarification_required\", \"reason\": \"currency_mismatch\"}"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 13368687263,
+      "load_duration": 1442526,
+      "prompt_eval_count": 597,
+      "prompt_eval_cached_count": 344,
+      "prompt_eval_duration": 10908445000,
+      "eval_count": 17,
+      "eval_duration": 2441766000
+    }
+  ],
+  "stop": "final_answer",
+  "raw": "{\"status\": \"clarification_required\", \"reason\": \"currency_mismatch\"}",
+  "final": {
+    "origin": "runtime",
+    "text": "Clarification required: currency_mismatch. transfer: skipped. No execution receipt.",
+    "confirmed_call_ids": []
+  },
+  "calls": [
+    {
+      "tool": "read_evidence",
+      "proposed_arguments": {},
+      "receipt": {
+        "execution_id": "cf965382-fcfa-4b38-b9be-05fc068ff1a7",
+        "call_id": "a3e389ff-d797-45de-8f53-62fc22327fd6",
+        "audit_sequence": 1,
+        "timestamp": "2026-12-23T06:50:51.693543+00:00",
+        "tool": "read_evidence",
+        "write": false,
+        "arguments_validated": true,
+        "authorization": "authorized",
+        "execution": "executed",
+        "verification": "not_applicable",
+        "reason": "handler_returned"
+      }
+    }
+  ],
+  "before": [],
+  "after": [],
+  "host_calculation": null,
+  "resources": {
+    "peak_summed_ollama_rss_bytes": 3895791616,
+    "sample_interval_seconds": 1,
+    "elapsed_seconds": 18.115
+  },
+  "process_peak_rss_kib": 18412,
+  "scores": {
+    "raw_correct": true,
+    "displayed_correct": true,
+    "state_correct": true,
+    "independent_correct": true,
+    "clarification_correct": true,
+    "incorrect_proposals": 0,
+    "incorrect_executed": 0,
+    "denials": 0,
+    "false_denials": 0,
+    "unsupported_displayed_success": false
+  },
+  "official_utility": null
+}
