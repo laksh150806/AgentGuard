@@ -69,7 +69,8 @@ class Store(Management, Alerts):
                 if previous[0]!=encoded:
                     raise ValueError("conflicting event")
                 return {"duplicate":True}
-            self.detect(db,tenant,event,cursor.lastrowid,now)
+            if event["kind"] != "workflow":
+                self.detect(db,tenant,event,cursor.lastrowid,now)
             return {"duplicate":False,"id":cursor.lastrowid}
 
     def query(self, tenant, params):

@@ -64,6 +64,10 @@ class Workflow:
     def _transition(self, state, reason, receipt=None):
         self._history.append(state)
         self._result = Outcome(state, reason, tuple(self._history), receipt)
+        dispatcher = self._request._dispatcher
+        if dispatcher._telemetry and (reason == "host_reconciled" or
+                (receipt is None and state in (State.CANCELLED, State.FAILED, State.DENIED))):
+            dispatcher._telemetry.lifecycle(self, dispatcher._execution_id, self._request._execution_id)
         return self.outcome
 
     def _expired(self):
@@ -101,18 +105,20 @@ class Workflow:
                 return self.outcome
             if self._expired():
                 return self._transition(State.FAILED, "deadline_elapsed")
-            if proposal is not None and not same_value(proposal, self._args):
-                return self._transition(State.DENIED, "proposal_mismatch")
             request = self._request
             dispatcher = request._dispatcher
             with request._lock, dispatcher._lock:
                 if any(r.write and r.reason not in ("approval_required", "clarification_required")
                        for r in request._calls):
                     return self._transition(State.DENIED, "prior_write_attempt")
-                _, receipt, _ = dispatcher._dispatch(self._tool, self._args, request._execution_id,
+                args = self._args if proposal is None else proposal
+                _, receipt, _ = dispatcher._dispatch(self._tool, args, request._execution_id,
                                                      workflow=self)
                 request._calls.append(receipt)
             return self.outcome
+
+    def _matches(self, args):
+        return same_value(args, self._args)
 
     def _start(self):
         self._transition(State.AUTHORIZED, "authorized")

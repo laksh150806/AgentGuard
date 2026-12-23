@@ -203,7 +203,9 @@ class Dispatcher:
                     if name in self._context.permissions and (
                         self._policy is None or self._policy(self._context, name, deepcopy(args)) is True
                     ):
-                        if workflow:
+                        if workflow and not workflow._matches(args):
+                            rejection = "intent_value_mismatch"
+                        elif workflow:
                             rejection = self._authority.check(spec, args, require_exact=True)
                         else:
                             rejection = self._authority.check(spec, args) if self._authority else None
@@ -266,6 +268,8 @@ class Dispatcher:
                             state_change = StateChange.capture(before, after)
                     except Exception:
                         pass
+        if workflow and isinstance(error, TimeoutError):
+            verification = "uncertain"
         sequence = len(self._audit) + 1
         receipt = ExecutionReceipt(execution_id or self._execution_id, str(uuid4()), sequence,
                                    datetime.now(timezone.utc).isoformat(), name, write,

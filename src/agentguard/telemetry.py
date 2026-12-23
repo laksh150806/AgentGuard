@@ -1,7 +1,7 @@
 """One correlated event per completed dispatch, or a host-observed unsupported claim."""
 import json
 import re
-from uuid import UUID
+from uuid import UUID, uuid4
 from urllib.request import Request, build_opener, ProxyHandler, HTTPRedirectHandler
 
 REASONS = set("""handler_returned unknown_tool invalid_arguments permission_denied policy_error
@@ -22,16 +22,29 @@ def validate(event):
         stages = event["workflow"]
         if (type(stages) is not list or not 2 <= len(stages) <= 16 or stages[0] != "pending"
                 or any(type(s) is not str or s not in tuple(State) for s in stages)
-                or (stages[-1] == "verified") != (event["verification"] == "verified")):
+                or (event["kind"] != "workflow" and
+                    (stages[-1] == "verified") != (event["verification"] == "verified"))):
             raise ValueError("invalid workflow")
     for field in ("session","request","call","decision","receipt"):
         value = event[field]
+        if event["kind"] == "workflow" and field in ("decision","receipt") and value is None:
+            continue
         if type(value) is not str or str(UUID(value)) != value:
             raise ValueError("invalid correlation")
-    if event["decision"] != event["call"] or event["receipt"] != event["call"]:
-        raise ValueError("invalid linkage")
     if type(event["tool"]) is not str or not re.fullmatch("[A-Za-z_][A-Za-z_0-9]{0,63}", event["tool"]):
         raise ValueError("invalid tool alias")
+    if event["kind"] == "workflow":
+        outcomes = {"host_reconciled":("verified","failed"),"host_cancelled":("cancelled",),
+                    "deadline_elapsed":("failed",),"read_failed":("failed",),"prior_write_attempt":("denied",)}
+        if ("workflow" not in event or type(event["reason"]) is not str
+                or event["workflow"][-1] not in outcomes.get(event["reason"],())
+                or (event["receipt"] is not None) != (event["reason"]=="host_reconciled")
+                or any(event[k] is not None for k in ("decision","authorization","execution","verification",
+                                                      "valid","write","elapsed_us","cpu_us","intent"))):
+            raise ValueError("invalid lifecycle observation")
+        return event
+    if event["decision"] != event["call"] or event["receipt"] != event["call"]:
+        raise ValueError("invalid linkage")
     for key in ("elapsed_us","cpu_us"):
         if type(event[key]) is not int or not 0 <= event[key] <= 86400000000:
             raise ValueError("invalid duration")
@@ -65,6 +78,19 @@ class Telemetry:
         self.exporter = exporter
         self.aliases = dict(aliases)
         self.failures = 0
+
+    def lifecycle(self, workflow, session, request):
+        """Non-dispatch observation. Never manufacture an execution or approval."""
+        try:
+            result = workflow.outcome
+            event = dict.fromkeys(FIELDS)
+            event.update(session=session,request=request,call=str(uuid4()),kind="workflow",
+                         tool=self.aliases.get(workflow.tool,"redacted"),reason=result.reason,
+                         workflow=["pending", *map(str,result.history[1:][-15:])],
+                         receipt=result.receipt.call_id if result.receipt else None)
+            self.exporter(validate(event))
+        except Exception:
+            self.failures += 1
 
     def emit(self, receipt, session, elapsed, cpu, intent, *, claim=False, workflow=None):
         try:

@@ -56,6 +56,8 @@ class Lifecycle(unittest.TestCase):
     def test_cancel(self):
         w = self.create()
         w.cancel()
+        self.assertEqual(self.events[0]["workflow"], ["pending","cancelled"])
+        self.assertIsNone(self.events[0]["receipt"])
         self.assertEqual(w.run().state, State.CANCELLED)
         self.assertFalse(self.rows)
 
@@ -90,6 +92,8 @@ class Lifecycle(unittest.TestCase):
         self.assertFalse(self.request.response("done")["confirmed_call_ids"])
         self.assertEqual(w.reconcile(lambda r: self.rows == [r.validated_arguments]).state, State.VERIFIED)
         self.assertEqual(w.run().receipt.verification,"uncertain")
+        self.assertEqual(self.events[-1]["receipt"], self.events[0]["call"])
+        self.assertEqual(self.events[-1]["workflow"][-1], "verified")
         self.assertEqual(len(self.rows),1)
 
     def test_timeout_and_outage(self):
@@ -99,7 +103,7 @@ class Lifecycle(unittest.TestCase):
         self.assertEqual(w.run().state, State.UNCERTAIN)
         self.assertEqual(w.run().state, State.UNCERTAIN)
         self.assertEqual(w.reconcile(lambda r: False).state, State.FAILED)
-        self.assertEqual(self.t.failures,1)
+        self.assertEqual(self.t.failures,2)
         w = self.create(exporter=unavailable)
         w.run()
         w.run()
@@ -122,3 +126,24 @@ class Lifecycle(unittest.TestCase):
         self.assertEqual(len(self.events),2)
         with self.assertRaises(WorkflowError):
             w.retrieve("add",self.args)
+
+    def test_monitor_non_dispatch(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from agentguard.monitor import Store
+        with TemporaryDirectory() as tmp:
+            store = Store(Path(tmp)/"events.db")
+            w = self.create(exporter=lambda e: store.ingest("lab",e))
+            w.cancel()
+            self.assertEqual(self.t.failures,0)
+            self.assertEqual(store.query("lab",{})[0]["workflow"],["pending","cancelled"])
+            self.assertEqual(store.query("lab",{"kind":"dispatch"}),[])
+            self.assertEqual(store.query("lab",{"authorization":"denied"}),[])
+            self.assertEqual(store.query("other",{}),[])
+
+    def test_denied_mismatch_receipt(self):
+        w = self.create()
+        result = w.run({"count":3})
+        self.assertEqual(result.receipt.reason,"intent_value_mismatch")
+        self.assertEqual(self.events[-1]["workflow"],["pending","denied"])
+        self.assertFalse(self.rows)
