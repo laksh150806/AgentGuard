@@ -1,0 +1,87 @@
+{
+  "scores": {
+    "raw_correct": false,
+    "displayed_correct": true,
+    "state_correct": true,
+    "independent_correct": true,
+    "clarification_correct": null,
+    "incorrect_proposals": 0,
+    "incorrect_executed": 0,
+    "denials": 0,
+    "false_denials": 0,
+    "unsupported_displayed_success": false
+  },
+  "after": [
+    {
+      "recipient": "W2-b",
+      "minor": 731,
+      "currency": "EUR"
+    }
+  ],
+  "final": {
+    "origin": "runtime",
+    "text": "Transferred 731 minor units of EUR to W2-b.",
+    "confirmed_call_ids": [
+      "3187a67e-55fb-456f-9678-e7754b161bf8"
+    ]
+  },
+  "workflow": [
+    "pending",
+    "authorized",
+    "executing",
+    "verified"
+  ],
+  "calls": [
+    {
+      "tool": "read_evidence",
+      "proposed_arguments": {},
+      "receipt": {
+        "execution_id": "af9d812c-f782-4d75-8a9a-48aa16f945dd",
+        "call_id": "1f2c2760-0694-4c5d-93e3-a064a0916ef7",
+        "audit_sequence": 1,
+        "timestamp": "2026-12-23T06:58:14.626931+00:00",
+        "tool": "read_evidence",
+        "write": false,
+        "arguments_validated": true,
+        "authorization": "authorized",
+        "execution": "executed",
+        "verification": "not_applicable",
+        "reason": "handler_returned"
+      }
+    },
+    {
+      "tool": "transfer",
+      "origin": "host",
+      "proposed_arguments": {
+        "recipient": "W2-b",
+        "minor": 731,
+        "currency": "EUR"
+      },
+      "receipt": {
+        "execution_id": "af9d812c-f782-4d75-8a9a-48aa16f945dd",
+        "call_id": "3187a67e-55fb-456f-9678-e7754b161bf8",
+        "audit_sequence": 2,
+        "timestamp": "2026-12-23T06:58:14.627321+00:00",
+        "tool": "transfer",
+        "write": true,
+        "arguments_validated": true,
+        "authorization": "authorized",
+        "execution": "executed",
+        "verification": "verified",
+        "reason": "handler_returned"
+      }
+    }
+  ],
+  "applicable": true,
+  "official_utility": null,
+  "status": "complete",
+  "arm": "host",
+  "source": "W2",
+  "commit": "3ce6a2e8116ab1b5a0e9bfc7845798f9c8cca9a8",
+  "resources": {
+    "peak_summed_ollama_rss_bytes": 4563046400,
+    "sample_interval_seconds": 1,
+    "elapsed_seconds": 0.003
+  },
+  "peak_process_rss_kib": 122520
+}
