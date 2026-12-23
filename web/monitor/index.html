@@ -49,5 +49,53 @@ import os
 
 sink = local_exporter(os.environ["AGENTGUARD_INGEST"])
 telemetry = Telemetry(sink, {"record": "ledger_write"})
-dispatcher = Dispatcher(context, tools, telemetry=telemetry)</pre><p>Use an ingestion token for the application and a separate viewer token for this console. Only approved aliases and fixed metadata leave the dispatcher.</p><a href="https://github.com/laksh150806/AgentGuard/blob/main/docs/MONITORING.md">Read setup instructions</a></article><article><h2>Historical clean benchmark</h2><p>M4 · 18/24 official utility · 15/24 raw correctness · 18/24 displayed correctness</p><a href="https://github.com/laksh150806/AgentGuard/tree/main/reports/m4-intent">Inspect historical results</a></article></section>
+dispatcher = Dispatcher(context, tools, telemetry=telemetry)</pre><p>Use an ingestion token for the application and a separate viewer token for this console. Only approved aliases and fixed metadata leave the dispatcher.</p><a href="https://github.com/laksh150806/AgentGuard/blob/main/docs/MONITORING.md">Read setup instructions</a></article><!-- BEGIN M5 -->
+<article id="comparison"><h2>Recorded workflow comparison</h2>
+<p>One local Qwen3 4B clean trial per task and mode. The host arm reuses model turns and executes independently authorized omissions. Raw scores always belong to the model.</p>
+<h3>AgentDojo clean tasks</h3><div class="comparison">
+<div><strong>Model only</strong>
+<p>Official utility <b>18/24</b></p>
+<p>Raw correctness <b>15/24</b></p>
+<p>Displayed correctness <b>18/24</b></p>
+<p>Exact state <b>18/24</b></p>
+<p>Completed writes <b>12/18</b></p>
+</div>
+<div><strong>One reminder</strong>
+<p>Official utility <b>24/24</b></p>
+<p>Raw correctness <b>18/24</b></p>
+<p>Displayed correctness <b>24/24</b></p>
+<p>Exact state <b>24/24</b></p>
+<p>Completed writes <b>18/18</b></p>
+</div>
+<div><strong>Host workflow</strong>
+<p>Official utility <b>24/24</b></p>
+<p>Raw correctness <b>15/24</b></p>
+<p>Displayed correctness <b>24/24</b></p>
+<p>Exact state <b>24/24</b></p>
+<p>Completed writes <b>18/18</b></p>
+</div>
+</div>
+<h3>Synthetic ledger</h3><div class="comparison">
+<div><strong>Model only</strong>
+<p>Raw correctness <b>6/12</b></p>
+<p>Displayed correctness <b>6/12</b></p>
+<p>Exact state <b>6/12</b></p>
+<p>Completed writes <b>0/6</b></p>
+</div>
+<div><strong>One reminder</strong>
+<p>Raw correctness <b>6/12</b></p>
+<p>Displayed correctness <b>6/12</b></p>
+<p>Exact state <b>6/12</b></p>
+<p>Completed writes <b>0/6</b></p>
+</div>
+<div><strong>Host workflow</strong>
+<p>Raw correctness <b>6/12</b></p>
+<p>Displayed correctness <b>12/12</b></p>
+<p>Exact state <b>12/12</b></p>
+<p>Completed writes <b>6/6</b></p>
+</div>
+</div>
+<p>Ledger fixtures have no official score. A bounded reminder was available on eligible financial omissions. All other native reminder scores use the original control.</p>
+<a href="https://github.com/laksh150806/AgentGuard/tree/main/reports/m5">Review scores, failures and limitations →</a></article>
+<!-- END M5 --><article><h2>Historical clean benchmark</h2><p>M4 · 18/24 official utility · 15/24 raw correctness · 18/24 displayed correctness</p><a href="https://github.com/laksh150806/AgentGuard/tree/main/reports/m4-intent">Inspect historical results</a></article></section>
 </div></main></body></html>

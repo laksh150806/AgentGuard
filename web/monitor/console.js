@@ -150,7 +150,7 @@ el('download').onclick=async()=>{
   catch(error){el('status').textContent=error.message;}
 };
 el('mode').textContent=recorded?'Recorded · Synthetic':'Local telemetry · 5s polling';
-tab('activity');
+tab(recorded && ['#guide','#workflows'].includes(location.hash) ? location.hash.slice(1) : 'activity');
 if(recorded) queueMicrotask(refresh);
 else setInterval(()=>{if(token&&!document.hidden) refresh();},5000);
 

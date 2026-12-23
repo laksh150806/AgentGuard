@@ -49,3 +49,8 @@ progress{width:100%;height:12px;accent-color:#ab4528}
 .path .verified{background:#d5f5eb;color:#005b49}
 .path :is(.approval_required,.clarification_required,.uncertain){background:#fff1ce;color:#7d4900}
 .path :is(.denied,.failed){background:#ffebe5;color:#9a3318}
+.comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:12px;margin-bottom:16px}
+.comparison>div{padding:16px;background:#f2f7f7;border:1px solid var(--line);border-radius:10px}
+.comparison>div:last-child{background:#e1f5ed}
+.comparison p{display:flex;justify-content:space-between;gap:8px;margin:8px 0;font-size:14px}
+.comparison b{font-variant-numeric:tabular-nums}
