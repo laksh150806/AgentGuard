@@ -23,6 +23,8 @@ From this checkout on Python 3.11 or newer, run `python -m pip install .` and `p
 
 The original model and one bounded reminder each passed 6/12 synthetic ledger cases. An independently authorized host workflow passed 12/12 on the paired model traces. The model still omitted all six valid transfers. The SDK limits duplicate delivery within one in-memory workflow. Durable deduplication remains the host application's responsibility.
 
+On the 24 native clean tasks, the fresh original scored 18/24 official and 15/24 raw. Both the bounded reminder and paired host reached 24/24 official, displayed and exact state. Raw scores were 18/24 after a reminder and 15/24 for the host arm. Each comparison reused the same model prefixes. [Recorded comparison](https://agentguard-laksh.onrender.com/monitor/#guide) · [Workflow paths](https://agentguard-laksh.onrender.com/monitor/#workflows)
+
 ## Monitor an agent locally
 
 Run the loopback monitoring service and connect the synthetic agent to inspect correlated calls, decisions and verification outcomes. The private console supports policy revision review, simulation, activation and rollback, rule-based alerts and audit downloads. [Setup and SDK integration](docs/MONITORING.md) · [Runnable example](examples/monitored_agent.py)

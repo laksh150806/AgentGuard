@@ -1,5 +1,24 @@
 # AgentGuard project status
 
+## M5 recovery completed after M6
+
+[Authoritative request and checklist](docs/milestones/M5.md) · [SDK](docs/SDK.md) · [Full evidence](reports/m5/README.md)
+
+All eight M5 phases have verification evidence. M7 remains unstarted. The local model cache was reused. No public package was uploaded. Render serves a recorded static dashboard. Private monitoring stays on loopback.
+
+| Clean comparison | Original | Bounded reminder | Paired host |
+| --- | --- | --- | --- |
+| Native official / displayed / exact state (each) | 18/24 | 24/24 | 24/24 |
+| Native raw independent | 15/24 | 18/24 | 15/24 |
+| Repeated ledger independent | 4/8 | 4/8 | 8/8 |
+| New ledger independent | 2/4 | 2/4 | 4/4 |
+
+The host recovered omissions after independent authorization. Model-only reasoning still failed on valid ledger writes. Native reminder results use six fresh continuations and 18 unchanged controls. No unintended changes or unsupported runtime confirmations were observed in these comparisons. There is no evidence here of general security effectiveness.
+
+Verification passed 141 core tests and 21 optional AgentDojo tests. The wheel and source archive installed in separate clean environments outside the checkout. Optional framework callbacks and the pinned local Ollama adapter ran successfully. The public M5 build 03c3a01 passed the original policy dashboard at 360, 390 and 1024 pixels and the recorded monitor at 360, 390 and 1280 pixels. The private monitor passed at 360, 390 and 1280 pixels. Historical artifacts remain unchanged.
+
+Operational limits include in-memory idempotency, application-owned approvals and reconciliation, transport-enforced write timeouts, and a narrow synthetic evaluation. Recovery never authorizes a retry of an uncertain write.
+
 ## M6 · monitoring and policy management
 
 The local service stores authenticated tenant-scoped telemetry, configurable threshold alerts, acknowledgments and policy revisions in SQLite. Its dashboard polls every five seconds. The existing Render static site serves an isolated recorded demonstration. No monitoring credentials or customer telemetry are required for that build. [SDK and service guide](docs/MONITORING.md)
@@ -7,12 +26,6 @@ The local service stores authenticated tenant-scoped telemetry, configurable thr
 Verification passed 126 core and 17 optional tests. The local and recorded dashboards passed Chromium checks at 360, 390 and 1280 pixels. Authenticated loopback delivery took 2.40 ms median per synthetic dispatch and SQLite grew by about 840 bytes per stored read event. [Verification record](reports/m6-monitoring/README.md)
 
 Operational limits include synchronous delivery, local storage, trusted reporting applications, rule-based alerting and explicit host adoption of active policies. Operators must reconcile approvals in the application that owns the action. The M5 comparison now includes fresh local inference.
-
-## M5 recovery and validation
-
-[Authoritative request and checklist](docs/milestones/M5.md) · [SDK](docs/SDK.md) · [Results](reports/m5/README.md)
-
-Workflow and packaging changes are implemented. Original and reminder ledger runs passed 6/12 each. The paired host passed 12/12 with 6/12 underlying raw correctness. Native validation and release checks are in progress. Keep M7 paused.
 
 ## Milestone 4 · intent verification and configurable policies
 
