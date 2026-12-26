@@ -101,3 +101,9 @@ The versioned permission interface and evidence-linked calculation path are impl
 The restored [M5 checklist](milestones/M5.md) covers strict single-operation workflows, recovery, installable SDK distributions, optional framework adapters and paired evaluation. The bounded reminder left ledger completion unchanged. Trusted host assistance recovered six valid ledger operations. On native tasks the reminder and host both recovered all six omissions. The verified M5 work is complete. M7 remains unstarted. [Measurements and limitations](../reports/m5/README.md)
 
 M6 delivers optional telemetry, local SQLite monitoring, role-controlled policy revisions and a recorded public dashboard. Outstanding work for broader deployments includes durable asynchronous delivery, authenticated remote transport, operational key rotation and external monitoring of dropped events. [Measurements](../reports/m6-monitoring/README.md)
+
+## M7 · expanded security evaluation and reliability
+
+[Acceptance checklist](milestones/M7.md) · [Reproducible report](../reports/m7/README.md)
+
+The evaluation covers eight local domain configurations, a separate fresh approval probe and historical M5 replay. SDK 0.6.0 adds optional single-host SQLite operation records. Keep cross-host deduplication, storage contention and historical dependency advisories visible as unresolved risks. No M8 work is included.

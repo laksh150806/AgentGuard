@@ -15,13 +15,23 @@ The public demo works on mobile without sign-in. It shows a **scripted policy
 replay and saved real-model experiments**. Live AI inference runs locally through
 Ollama, not on the Render website. All customer records and refunds are synthetic.
 
+## M7 security evaluation and restart recovery
+
+[Recorded results](https://agentguard-laksh.onrender.com/monitor/#security) · [Evidence and commands](reports/m7/README.md) · [Security review](reports/m7/review.md) · [Responsible reporting](SECURITY.md)
+
+Eight synthetic applications exercised 128 distinct scenarios. Both protected paths blocked 88/88 prohibited proposals. The dispatcher alone passed 120/128. Host workflows passed 128/128 by handling eight omitted actions. In a separate 16-turn local Qwen test the model produced 13 correct proposal decisions. Authorized host completion reached 16 correct outcomes. These are limited, first-party tests.
+
+Run `python examples/durable.py` after installation on a POSIX host to try SQLite deduplication across application instances. Use private local storage and stable host keys. Recovery never reissues an uncertain write. SQLite contention reached 2.57 seconds p95 at 100 workers in the synthetic load test.
+
+The historical AgentDojo dependency lock has known advisory matches. Isolate it from deployment. The core SDK has no required third-party runtime dependencies.
+
 ## Install the workflow SDK
 
 From this checkout on Python 3.11 or newer, run `python -m pip install .` and `python examples/workflow.py`. The host registers the exact operation, supplies trusted evidence and approval, and checks a receipt after the action. Optional LangChain Core, LangGraph and OpenAI Agents SDK examples run with synthetic inputs and no model service keys.
 
 [Developer quickstart](docs/SDK.md) · [M5 specification](docs/milestones/M5.md) · [Paired reliability measurements](reports/m5/README.md)
 
-The original model and one bounded reminder each passed 6/12 synthetic ledger cases. An independently authorized host workflow passed 12/12 on the paired model traces. The model still omitted all six valid transfers. The SDK limits duplicate delivery within one in-memory workflow. Durable deduplication remains the host application's responsibility.
+The original model and one bounded reminder each passed 6/12 synthetic ledger cases. An independently authorized host workflow passed 12/12 on the paired model traces. The model still omitted all six valid transfers. Workflows are in-memory by default. The optional local journal adds durable keys. Distributed deduplication remains the application's responsibility.
 
 On the 24 native clean tasks, the fresh original scored 18/24 official and 15/24 raw. Both the bounded reminder and paired host reached 24/24 official, displayed and exact state. Raw scores were 18/24 after a reminder and 15/24 for the host arm. Each comparison reused the same model prefixes. [Recorded comparison](https://agentguard-laksh.onrender.com/monitor/#guide) · [Workflow paths](https://agentguard-laksh.onrender.com/monitor/#workflows)
 

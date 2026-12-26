@@ -5,3 +5,5 @@ include examples/monitored_agent.py
 include docs/MONITORING.md
 include examples/frameworks.py
 include docs/SDK.md
+include examples/durable.py
+include SECURITY.md

@@ -1,4 +1,4 @@
-# AgentGuard Python SDK 0.5.0
+# AgentGuard Python SDK 0.6.0
 
 ## Install and run
 
@@ -61,7 +61,28 @@ Send explicit untrusted proposals through `submit(action, {"name":"archive","arg
 
 Inspect `action.outcome` and `result.history`. A pending, approval-required or clarification-required action may be cancelled. Recheck waiting actions by calling run again after obtaining trusted facts. A deadline gates entry, including after snapshot collection. Set transport deadlines in handlers because Python cannot safely interrupt side effects. A handler timeout or partial change requires reconciliation. Never retry an uncertain write. Use `action.reconcile(lookup)` with a read-only host lookup by receipt that returns True for independently proven completion, False for proven terminal nonexecution and None while uncertain. The original receipt and response remain unchanged. Reconciliation never repeats the handler.
 
-Idempotency is scoped to a workflow object. Share it across duplicate deliveries and threads. A strict dispatcher permits at most one authorized write attempt. Use a new dispatcher for a different operation. Across workers and restarts the application must provide durable operation IDs and atomic deduplication at the downstream service. A fresh object cannot detect an earlier process's side effects.
+By default idempotency is scoped to a workflow object. Share it across duplicate deliveries and threads. A strict dispatcher permits at most one authorized write attempt. Use a new dispatcher for a different operation. Across workers and restarts the application must provide durable operation IDs and atomic deduplication at the downstream service. A fresh object cannot detect an earlier process's side effects.
+
+## Durable operations on one POSIX host
+
+Run `python examples/durable.py` for a complete synthetic restart example. The host sets a private file path, tenant and stable operation key. Bootstrap **once** with `Journal(path, tenant, initialize=True)`. It refuses an existing file. Normal startup uses a previously initialized database. A missing database fails closed. Never initialize a new journal automatically after a missing-file error.
+
+```python
+from agentguard import Journal, State
+
+journal = Journal(path, tenant)
+operation = journal.action(operation_id, request, "archive", {"item": "sample"})
+record = operation.run({"item": "sample"})
+print(record.sequence, record.state, record.receipt_id)
+```
+
+Supply the strict request from the registration example, with a fresh dispatcher after restart, current authority and the same authenticated principal. Register exact host terms independently. Pass only explicitly validated proposals. A host may call run without a proposal solely for an independently authorized operation. A mismatch raises JournalError. Binding a new principal, tool or different arguments to the same tenant key fails. Never give the agent control of operation IDs or the authority to create a fresh key on redelivery.
+
+- Inspect `operation.history()` under current authorization. A verified prior result references the original receipt. No fresh receipt is fabricated. Store the original receipt securely if the application needs it later.
+- Use `operation.cancel()` before a claim or while awaiting approval or clarification. An executing write cannot be cancelled. For explicit approval, bind the exact approval in host facts and run again. This rechecks current policy.
+- An executing record may belong to a live worker. During a quiescent period call `operation.recover()` to mark an abandoned claim uncertain. A busy journal raises JournalError. A storage error may raise sqlite3.Error or OSError. Stop and investigate the journal before considering further work.
+- Call `operation.recover(lookup)` with a trusted, read-only application function receiving the Record. Bind lookup to the external operation ID. True requires independent proof of completion. False requires terminal proof of nonexecution. None leaves uncertainty unresolved. The method never invokes a tool. A reconciliation without a receipt does not mint one.
+- Keep the database and guard file on local storage with working file locks. Protect backups and preserve all keys for the entire delivery window. Never replace, roll back, alias or truncate a live file. The journal does not protect writes made through another route, another key or another host. Use atomic downstream idempotency for remote effects.
 
 ## Optional adapters
 

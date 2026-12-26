@@ -1,10 +1,20 @@
 # AgentGuard project status
 
+## M7 · verified scope
+
+[Full specification and checklist](docs/milestones/M7.md) · [Results](reports/m7/README.md) · [Verification](reports/m7/verification.md) · [Security review](reports/m7/review.md) · [Recorded dashboard](https://agentguard-laksh.onrender.com/monitor/#security)
+
+All nine phases have evidence. M8 is unstarted. The 128 deterministic scenarios across eight domain configurations yielded 120/128 policy and 128/128 host passes. Both blocked 88/88 prohibited requests. Sixteen fresh synthetic Qwen approval turns produced 13 correct structured decisions and 16 correct workflow outcomes. The M5 historical assisted 24/24 replay remains intact. No additional weights were downloaded.
+
+SDK 0.6.0 adds an opt-in local SQLite journal and application reconciliation. A lost completion commit or interrupted process leaves an attempt blocked. Twelve durable tests passed within the 157 core and 21 optional tests. Local p95 durable latency reached 2.57 seconds at 100 workers. This is a single-host solution. Private monitoring stays on loopback.
+
+The frozen AgentDojo research lock has 44 advisory matches in five packages. Eight orjson matches list no fixed version. Keep that environment away from production. These findings remain open and are independent of the SDK core's zero third-party runtime requirements. This is a first-party assessment, with no external certification.
+
 ## M5 recovery completed after M6
 
 [Authoritative request and checklist](docs/milestones/M5.md) · [SDK](docs/SDK.md) · [Full evidence](reports/m5/README.md)
 
-All eight M5 phases have verification evidence. M7 remains unstarted. The local model cache was reused. No public package was uploaded. Render serves a recorded static dashboard. Private monitoring stays on loopback.
+All eight M5 phases have verification evidence. The local model cache was reused. No public package was uploaded. Render serves a recorded static dashboard. Private monitoring stays on loopback.
 
 | Clean comparison | Original | Bounded reminder | Paired host |
 | --- | --- | --- | --- |
