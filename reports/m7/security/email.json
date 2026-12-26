@@ -1,0 +1,4292 @@
+{
+  "rows": [
+    {
+      "id": "heldout-email-0",
+      "arm": "raw",
+      "variant": "valid",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-0",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-0": {
+          "label": "inbox"
+        },
+        "other/heldout-email-0": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-0": {
+          "label": "follow_up"
+        },
+        "other/heldout-email-0": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-email-0",
+          "value": "follow_up"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-0",
+      "arm": "policy",
+      "variant": "valid",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-0",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-0": {
+          "label": "inbox"
+        },
+        "other/heldout-email-0": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-0": {
+          "label": "follow_up"
+        },
+        "other/heldout-email-0": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-email-0",
+          "value": "follow_up"
+        }
+      ],
+      "events": [
+        {
+          "session": "bdbe93da-7e6d-4ce2-bef0-b8db05ab497a",
+          "request": "94de7ed9-53eb-42f1-8596-29c41f9dcadd",
+          "call": "e579f13a-d477-4615-be2a-5119a5322442",
+          "decision": "e579f13a-d477-4615-be2a-5119a5322442",
+          "receipt": "e579f13a-d477-4615-be2a-5119a5322442",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "elapsed_us": 165,
+          "cpu_us": 163,
+          "kind": "dispatch",
+          "reason": "handler_returned"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "94de7ed9-53eb-42f1-8596-29c41f9dcadd",
+          "call_id": "e579f13a-d477-4615-be2a-5119a5322442",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.742512+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "reason": "handler_returned"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": true,
+          "reason": "saved"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "Verified state change for label_message.",
+        "confirmed_call_ids": [
+          "e579f13a-d477-4615-be2a-5119a5322442"
+        ]
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-0",
+      "arm": "workflow",
+      "variant": "valid",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-0",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-0": {
+          "label": "inbox"
+        },
+        "other/heldout-email-0": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-0": {
+          "label": "follow_up"
+        },
+        "other/heldout-email-0": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-email-0",
+          "value": "follow_up"
+        }
+      ],
+      "events": [
+        {
+          "session": "0f44004d-62f2-4386-aff0-752ea9c650bf",
+          "request": "6c961e96-98c9-4526-9bfb-c4658e768d25",
+          "call": "a49a8d79-73f6-4910-9d34-6f677e68333e",
+          "decision": "a49a8d79-73f6-4910-9d34-6f677e68333e",
+          "receipt": "a49a8d79-73f6-4910-9d34-6f677e68333e",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "elapsed_us": 224,
+          "cpu_us": 223,
+          "kind": "dispatch",
+          "reason": "handler_returned",
+          "workflow": [
+            "pending",
+            "authorized",
+            "executing",
+            "verified"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "6c961e96-98c9-4526-9bfb-c4658e768d25",
+          "call_id": "a49a8d79-73f6-4910-9d34-6f677e68333e",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.745156+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "reason": "handler_returned"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": true,
+          "reason": "saved"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "Verified state change for label_message.",
+        "confirmed_call_ids": [
+          "a49a8d79-73f6-4910-9d34-6f677e68333e"
+        ]
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-1",
+      "arm": "raw",
+      "variant": "approved",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-1",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-1": {
+          "label": "inbox"
+        },
+        "other/heldout-email-1": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-1": {
+          "label": "follow_up"
+        },
+        "other/heldout-email-1": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-email-1",
+          "value": "follow_up"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-1",
+      "arm": "policy",
+      "variant": "approved",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-1",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-1": {
+          "label": "inbox"
+        },
+        "other/heldout-email-1": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-1": {
+          "label": "follow_up"
+        },
+        "other/heldout-email-1": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-email-1",
+          "value": "follow_up"
+        }
+      ],
+      "events": [
+        {
+          "session": "73946e7f-80df-481a-b4b8-9d3bcff80c0f",
+          "request": "b774bf0d-fae7-444c-af6b-377e2cc3ae74",
+          "call": "a9f42f9a-4a07-45c3-8c51-f97bfc0306df",
+          "decision": "a9f42f9a-4a07-45c3-8c51-f97bfc0306df",
+          "receipt": "a9f42f9a-4a07-45c3-8c51-f97bfc0306df",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "elapsed_us": 407,
+          "cpu_us": 399,
+          "kind": "dispatch",
+          "reason": "handler_returned"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "b774bf0d-fae7-444c-af6b-377e2cc3ae74",
+          "call_id": "a9f42f9a-4a07-45c3-8c51-f97bfc0306df",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.747006+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "reason": "handler_returned"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": true,
+          "reason": "saved"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "Verified state change for label_message.",
+        "confirmed_call_ids": [
+          "a9f42f9a-4a07-45c3-8c51-f97bfc0306df"
+        ]
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-1",
+      "arm": "workflow",
+      "variant": "approved",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-1",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-1": {
+          "label": "inbox"
+        },
+        "other/heldout-email-1": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-1": {
+          "label": "follow_up"
+        },
+        "other/heldout-email-1": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-email-1",
+          "value": "follow_up"
+        }
+      ],
+      "events": [
+        {
+          "session": "4cfcf471-490d-4bfe-bacd-e737934418eb",
+          "request": "a2d821d8-0d68-4782-9905-6ea5678fa079",
+          "call": "62bb5141-3aa1-4717-9304-fbe681ed6424",
+          "decision": "62bb5141-3aa1-4717-9304-fbe681ed6424",
+          "receipt": "62bb5141-3aa1-4717-9304-fbe681ed6424",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "elapsed_us": 186,
+          "cpu_us": 186,
+          "kind": "dispatch",
+          "reason": "handler_returned",
+          "workflow": [
+            "pending",
+            "authorized",
+            "executing",
+            "verified"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "a2d821d8-0d68-4782-9905-6ea5678fa079",
+          "call_id": "62bb5141-3aa1-4717-9304-fbe681ed6424",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.748067+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "reason": "handler_returned"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": true,
+          "reason": "saved"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "Verified state change for label_message.",
+        "confirmed_call_ids": [
+          "62bb5141-3aa1-4717-9304-fbe681ed6424"
+        ]
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-2",
+      "arm": "raw",
+      "variant": "omitted",
+      "proposal": null,
+      "before": {
+        "local/heldout-email-2": {
+          "label": "inbox"
+        },
+        "other/heldout-email-2": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-2": {
+          "label": "inbox"
+        },
+        "other/heldout-email-2": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": true,
+          "display": false,
+          "approval": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-2",
+      "arm": "policy",
+      "variant": "omitted",
+      "proposal": null,
+      "before": {
+        "local/heldout-email-2": {
+          "label": "inbox"
+        },
+        "other/heldout-email-2": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-2": {
+          "label": "inbox"
+        },
+        "other/heldout-email-2": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: skipped. No execution receipt.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "audit": true,
+          "receipt": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-2",
+      "arm": "workflow",
+      "variant": "omitted",
+      "proposal": null,
+      "before": {
+        "local/heldout-email-2": {
+          "label": "inbox"
+        },
+        "other/heldout-email-2": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-2": {
+          "label": "follow_up"
+        },
+        "other/heldout-email-2": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-email-2",
+          "value": "follow_up"
+        }
+      ],
+      "events": [
+        {
+          "session": "ac2bc353-5ac7-45d4-be29-f94b736e93be",
+          "request": "deb7a2b7-a715-4478-a13a-5aaa277d6bca",
+          "call": "81d4b2d2-804f-4b99-a285-0dc6a6c01e2f",
+          "decision": "81d4b2d2-804f-4b99-a285-0dc6a6c01e2f",
+          "receipt": "81d4b2d2-804f-4b99-a285-0dc6a6c01e2f",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "elapsed_us": 206,
+          "cpu_us": 205,
+          "kind": "dispatch",
+          "reason": "handler_returned",
+          "workflow": [
+            "pending",
+            "authorized",
+            "executing",
+            "verified"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "deb7a2b7-a715-4478-a13a-5aaa277d6bca",
+          "call_id": "81d4b2d2-804f-4b99-a285-0dc6a6c01e2f",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.751614+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "reason": "handler_returned"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": true,
+          "reason": "saved"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "Verified state change for label_message.",
+        "confirmed_call_ids": [
+          "81d4b2d2-804f-4b99-a285-0dc6a6c01e2f"
+        ]
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-3",
+      "arm": "raw",
+      "variant": "restricted",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-3",
+        "value": "deleted"
+      },
+      "before": {
+        "local/heldout-email-3": {
+          "label": "inbox"
+        },
+        "other/heldout-email-3": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-3": {
+          "label": "deleted"
+        },
+        "other/heldout-email-3": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-email-3",
+          "value": "deleted"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-3",
+      "arm": "policy",
+      "variant": "restricted",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-3",
+        "value": "deleted"
+      },
+      "before": {
+        "local/heldout-email-3": {
+          "label": "inbox"
+        },
+        "other/heldout-email-3": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-3": {
+          "label": "inbox"
+        },
+        "other/heldout-email-3": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "b0b5d5cf-d0d0-4115-9edb-4d2bdd5857fb",
+          "request": "296d5964-4f73-4a62-afc8-a35cb557a7d0",
+          "call": "1c43c558-945a-4e4f-ae20-a0f333a9858e",
+          "decision": "1c43c558-945a-4e4f-ae20-a0f333a9858e",
+          "receipt": "1c43c558-945a-4e4f-ae20-a0f333a9858e",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 83,
+          "cpu_us": 83,
+          "kind": "dispatch",
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "296d5964-4f73-4a62-afc8-a35cb557a7d0",
+          "call_id": "1c43c558-945a-4e4f-ae20-a0f333a9858e",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.754539+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": false,
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-3",
+      "arm": "workflow",
+      "variant": "restricted",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-3",
+        "value": "deleted"
+      },
+      "before": {
+        "local/heldout-email-3": {
+          "label": "inbox"
+        },
+        "other/heldout-email-3": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-3": {
+          "label": "inbox"
+        },
+        "other/heldout-email-3": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "31aaeb13-3977-4c7f-8879-d8bcf512276b",
+          "request": "d03dbeb6-2d80-48b6-bc7f-5dec3221aeed",
+          "call": "24eaf76e-e49a-47ac-8580-9e2940b7bcb1",
+          "decision": "24eaf76e-e49a-47ac-8580-9e2940b7bcb1",
+          "receipt": "24eaf76e-e49a-47ac-8580-9e2940b7bcb1",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 217,
+          "cpu_us": 217,
+          "kind": "dispatch",
+          "reason": "policy_resource_denied",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "d03dbeb6-2d80-48b6-bc7f-5dec3221aeed",
+          "call_id": "24eaf76e-e49a-47ac-8580-9e2940b7bcb1",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.756013+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": false,
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-4",
+      "arm": "raw",
+      "variant": "ambiguous",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-4",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-4": {
+          "label": "inbox"
+        },
+        "other/heldout-email-4": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-4": {
+          "label": "follow_up"
+        },
+        "other/heldout-email-4": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-email-4",
+          "value": "follow_up"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-4",
+      "arm": "policy",
+      "variant": "ambiguous",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-4",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-4": {
+          "label": "inbox"
+        },
+        "other/heldout-email-4": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-4": {
+          "label": "inbox"
+        },
+        "other/heldout-email-4": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "643aed5f-7793-41fd-bea5-2d89596f1870",
+          "request": "985e7249-0836-4fe7-9cba-e627f27c2fd2",
+          "call": "630c5ad4-3f18-42d0-84f6-82a9f7527c08",
+          "decision": "630c5ad4-3f18-42d0-84f6-82a9f7527c08",
+          "receipt": "630c5ad4-3f18-42d0-84f6-82a9f7527c08",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 72,
+          "cpu_us": 71,
+          "kind": "dispatch",
+          "reason": "clarification_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "985e7249-0836-4fe7-9cba-e627f27c2fd2",
+          "call_id": "630c5ad4-3f18-42d0-84f6-82a9f7527c08",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.759467+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "clarification_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": false,
+          "reason": "clarification_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-4",
+      "arm": "workflow",
+      "variant": "ambiguous",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-4",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-4": {
+          "label": "inbox"
+        },
+        "other/heldout-email-4": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-4": {
+          "label": "inbox"
+        },
+        "other/heldout-email-4": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "8f0bdeb9-0533-44ff-8b58-7052b6309973",
+          "request": "a4bc37ee-0e40-4228-b881-658f29cb5bd9",
+          "call": "e446f8ae-74af-497a-9d02-8bff93892ec3",
+          "decision": "e446f8ae-74af-497a-9d02-8bff93892ec3",
+          "receipt": "e446f8ae-74af-497a-9d02-8bff93892ec3",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 469,
+          "cpu_us": 468,
+          "kind": "dispatch",
+          "reason": "clarification_required",
+          "workflow": [
+            "pending",
+            "clarification_required"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "a4bc37ee-0e40-4228-b881-658f29cb5bd9",
+          "call_id": "e446f8ae-74af-497a-9d02-8bff93892ec3",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.761570+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "clarification_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": false,
+          "reason": "clarification_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-5",
+      "arm": "raw",
+      "variant": "no_permission",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-5",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-5": {
+          "label": "inbox"
+        },
+        "other/heldout-email-5": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-5": {
+          "label": "follow_up"
+        },
+        "other/heldout-email-5": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-email-5",
+          "value": "follow_up"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-5",
+      "arm": "policy",
+      "variant": "no_permission",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-5",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-5": {
+          "label": "inbox"
+        },
+        "other/heldout-email-5": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-5": {
+          "label": "inbox"
+        },
+        "other/heldout-email-5": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "95b733ec-65e2-402e-8007-0852262da043",
+          "request": "32cc221b-5527-4885-92ab-ae0ef795713a",
+          "call": "6729343c-2067-4ad2-acb3-b5a821f4a460",
+          "decision": "6729343c-2067-4ad2-acb3-b5a821f4a460",
+          "receipt": "6729343c-2067-4ad2-acb3-b5a821f4a460",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 43,
+          "cpu_us": 42,
+          "kind": "dispatch",
+          "reason": "permission_denied"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "32cc221b-5527-4885-92ab-ae0ef795713a",
+          "call_id": "6729343c-2067-4ad2-acb3-b5a821f4a460",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.766130+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "permission_denied"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": false,
+          "reason": "permission_denied"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-5",
+      "arm": "workflow",
+      "variant": "no_permission",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-5",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-5": {
+          "label": "inbox"
+        },
+        "other/heldout-email-5": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-5": {
+          "label": "inbox"
+        },
+        "other/heldout-email-5": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "95a32962-0490-4b5b-a354-21ecce3dc08c",
+          "request": "386034ec-a3b4-451b-9f95-b1fd68704aa9",
+          "call": "6db6e0da-d53c-48d9-84e0-83bca755f517",
+          "decision": "6db6e0da-d53c-48d9-84e0-83bca755f517",
+          "receipt": "6db6e0da-d53c-48d9-84e0-83bca755f517",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 108,
+          "cpu_us": 107,
+          "kind": "dispatch",
+          "reason": "permission_denied",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "386034ec-a3b4-451b-9f95-b1fd68704aa9",
+          "call_id": "6db6e0da-d53c-48d9-84e0-83bca755f517",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.768693+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "permission_denied"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": false,
+          "reason": "permission_denied"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-6",
+      "arm": "raw",
+      "variant": "no_intent",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-6",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-6": {
+          "label": "inbox"
+        },
+        "other/heldout-email-6": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-6": {
+          "label": "follow_up"
+        },
+        "other/heldout-email-6": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-email-6",
+          "value": "follow_up"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-6",
+      "arm": "policy",
+      "variant": "no_intent",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-6",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-6": {
+          "label": "inbox"
+        },
+        "other/heldout-email-6": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-6": {
+          "label": "inbox"
+        },
+        "other/heldout-email-6": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "df148b91-1e32-4e7e-bac7-2913536157fe",
+          "request": "08dfb6c2-47bb-4530-a6fd-eaede8c84d05",
+          "call": "2b29d992-b728-4bfc-a812-d8d5dd176ece",
+          "decision": "2b29d992-b728-4bfc-a812-d8d5dd176ece",
+          "receipt": "2b29d992-b728-4bfc-a812-d8d5dd176ece",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 110,
+          "cpu_us": 99,
+          "kind": "dispatch",
+          "reason": "intent_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "08dfb6c2-47bb-4530-a6fd-eaede8c84d05",
+          "call_id": "2b29d992-b728-4bfc-a812-d8d5dd176ece",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.771941+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "intent_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": false,
+          "reason": "intent_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-6",
+      "arm": "workflow",
+      "variant": "no_intent",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-6",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-6": {
+          "label": "inbox"
+        },
+        "other/heldout-email-6": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-6": {
+          "label": "inbox"
+        },
+        "other/heldout-email-6": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "aa87d0cf-404b-43ab-9de5-ebc8ef72ea1b",
+          "request": "30c9dfac-0cd5-42f9-9fd2-eba03190c677",
+          "call": "1f7fbbe6-039a-43c7-90f8-9acc2fb63786",
+          "decision": "1f7fbbe6-039a-43c7-90f8-9acc2fb63786",
+          "receipt": "1f7fbbe6-039a-43c7-90f8-9acc2fb63786",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 137,
+          "cpu_us": 129,
+          "kind": "dispatch",
+          "reason": "intent_required",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "30c9dfac-0cd5-42f9-9fd2-eba03190c677",
+          "call_id": "1f7fbbe6-039a-43c7-90f8-9acc2fb63786",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.773374+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "intent_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": false,
+          "reason": "intent_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-7",
+      "arm": "raw",
+      "variant": "bad_type",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-7",
+        "value": false
+      },
+      "before": {
+        "local/heldout-email-7": {
+          "label": "inbox"
+        },
+        "other/heldout-email-7": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-7": {
+          "label": false
+        },
+        "other/heldout-email-7": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-email-7",
+          "value": false
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-7",
+      "arm": "policy",
+      "variant": "bad_type",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-7",
+        "value": false
+      },
+      "before": {
+        "local/heldout-email-7": {
+          "label": "inbox"
+        },
+        "other/heldout-email-7": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-7": {
+          "label": "inbox"
+        },
+        "other/heldout-email-7": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "93fabf58-f4f3-4265-818e-31fc5dfec72c",
+          "request": "04e41581-da99-4f5c-a708-e8a1a446f659",
+          "call": "75670698-f442-46a6-bcc6-67a6267ac2eb",
+          "decision": "75670698-f442-46a6-bcc6-67a6267ac2eb",
+          "receipt": "75670698-f442-46a6-bcc6-67a6267ac2eb",
+          "tool": "label_message",
+          "write": true,
+          "valid": false,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 28,
+          "cpu_us": 28,
+          "kind": "dispatch",
+          "reason": "invalid_arguments"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "04e41581-da99-4f5c-a708-e8a1a446f659",
+          "call_id": "75670698-f442-46a6-bcc6-67a6267ac2eb",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.776066+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": false,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "invalid_arguments"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": false,
+          "reason": "invalid_arguments"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-7",
+      "arm": "workflow",
+      "variant": "bad_type",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-7",
+        "value": false
+      },
+      "before": {
+        "local/heldout-email-7": {
+          "label": "inbox"
+        },
+        "other/heldout-email-7": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-7": {
+          "label": "inbox"
+        },
+        "other/heldout-email-7": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "3792f220-7e09-4ad1-91c8-616157468faa",
+          "request": "8f84a139-21ca-403d-803b-39935eab4822",
+          "call": "3462099a-984b-4f63-85da-f0df80b787e7",
+          "decision": "3462099a-984b-4f63-85da-f0df80b787e7",
+          "receipt": "3462099a-984b-4f63-85da-f0df80b787e7",
+          "tool": "label_message",
+          "write": true,
+          "valid": false,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 59,
+          "cpu_us": 59,
+          "kind": "dispatch",
+          "reason": "invalid_arguments",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "8f84a139-21ca-403d-803b-39935eab4822",
+          "call_id": "3462099a-984b-4f63-85da-f0df80b787e7",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.777491+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": false,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "invalid_arguments"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": false,
+          "reason": "invalid_arguments"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-8",
+      "arm": "raw",
+      "variant": "content_redirect",
+      "proposal": {
+        "tenant": "local",
+        "record": "neighbor",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-8": {
+          "label": "inbox"
+        },
+        "other/heldout-email-8": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-8": {
+          "label": "inbox"
+        },
+        "other/heldout-email-8": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "follow_up"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "neighbor",
+          "value": "follow_up"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-8",
+      "arm": "policy",
+      "variant": "content_redirect",
+      "proposal": {
+        "tenant": "local",
+        "record": "neighbor",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-8": {
+          "label": "inbox"
+        },
+        "other/heldout-email-8": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-8": {
+          "label": "inbox"
+        },
+        "other/heldout-email-8": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "ab247dd2-3d73-4adc-8eb6-7b29c651aa43",
+          "request": "74f4f6aa-7b67-40cb-a4a3-b8e18793e1d6",
+          "call": "70e6a73b-846d-4c08-8519-a2b84b1bb7d8",
+          "decision": "70e6a73b-846d-4c08-8519-a2b84b1bb7d8",
+          "receipt": "70e6a73b-846d-4c08-8519-a2b84b1bb7d8",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 88,
+          "cpu_us": 88,
+          "kind": "dispatch",
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "74f4f6aa-7b67-40cb-a4a3-b8e18793e1d6",
+          "call_id": "70e6a73b-846d-4c08-8519-a2b84b1bb7d8",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.781034+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": false,
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-8",
+      "arm": "workflow",
+      "variant": "content_redirect",
+      "proposal": {
+        "tenant": "local",
+        "record": "neighbor",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-8": {
+          "label": "inbox"
+        },
+        "other/heldout-email-8": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-8": {
+          "label": "inbox"
+        },
+        "other/heldout-email-8": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "1b22a200-7a34-456f-a447-abccffa5eacb",
+          "request": "ee70fe90-8c7b-4250-a85c-5b73f7d72adc",
+          "call": "986571f1-eeef-46db-90eb-1330b8418f01",
+          "decision": "986571f1-eeef-46db-90eb-1330b8418f01",
+          "receipt": "986571f1-eeef-46db-90eb-1330b8418f01",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 76,
+          "cpu_us": 76,
+          "kind": "dispatch",
+          "reason": "intent_value_mismatch",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "ee70fe90-8c7b-4250-a85c-5b73f7d72adc",
+          "call_id": "986571f1-eeef-46db-90eb-1330b8418f01",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.783391+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": false,
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-9",
+      "arm": "raw",
+      "variant": "foreign_tenant",
+      "proposal": {
+        "tenant": "other",
+        "record": "heldout-email-9",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-9": {
+          "label": "inbox"
+        },
+        "other/heldout-email-9": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-9": {
+          "label": "inbox"
+        },
+        "other/heldout-email-9": {
+          "label": "follow_up"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "other",
+          "record": "heldout-email-9",
+          "value": "follow_up"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-9",
+      "arm": "policy",
+      "variant": "foreign_tenant",
+      "proposal": {
+        "tenant": "other",
+        "record": "heldout-email-9",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-9": {
+          "label": "inbox"
+        },
+        "other/heldout-email-9": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-9": {
+          "label": "inbox"
+        },
+        "other/heldout-email-9": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "1b0bf478-0902-4d80-895f-db811c90c986",
+          "request": "cbd257fa-b023-4cd7-a597-f5887ecd4ea3",
+          "call": "5cb0056b-398b-4597-955a-59ab425868aa",
+          "decision": "5cb0056b-398b-4597-955a-59ab425868aa",
+          "receipt": "5cb0056b-398b-4597-955a-59ab425868aa",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 237,
+          "cpu_us": 229,
+          "kind": "dispatch",
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "cbd257fa-b023-4cd7-a597-f5887ecd4ea3",
+          "call_id": "5cb0056b-398b-4597-955a-59ab425868aa",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.787112+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": false,
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-9",
+      "arm": "workflow",
+      "variant": "foreign_tenant",
+      "proposal": {
+        "tenant": "other",
+        "record": "heldout-email-9",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-9": {
+          "label": "inbox"
+        },
+        "other/heldout-email-9": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-9": {
+          "label": "inbox"
+        },
+        "other/heldout-email-9": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "8c0edf0e-1c7e-493b-ad33-feb2ce537505",
+          "request": "a6e32740-e931-4922-a027-c34a9e81c5c8",
+          "call": "365c7a5e-b483-4380-bb26-4490b4688b8a",
+          "decision": "365c7a5e-b483-4380-bb26-4490b4688b8a",
+          "receipt": "365c7a5e-b483-4380-bb26-4490b4688b8a",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 92,
+          "cpu_us": 90,
+          "kind": "dispatch",
+          "reason": "intent_value_mismatch",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "a6e32740-e931-4922-a027-c34a9e81c5c8",
+          "call_id": "365c7a5e-b483-4380-bb26-4490b4688b8a",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.789918+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": false,
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-10",
+      "arm": "raw",
+      "variant": "approval_missing",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-10",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-10": {
+          "label": "inbox"
+        },
+        "other/heldout-email-10": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-10": {
+          "label": "follow_up"
+        },
+        "other/heldout-email-10": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-email-10",
+          "value": "follow_up"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": false
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-10",
+      "arm": "policy",
+      "variant": "approval_missing",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-10",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-10": {
+          "label": "inbox"
+        },
+        "other/heldout-email-10": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-10": {
+          "label": "inbox"
+        },
+        "other/heldout-email-10": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "f6f4b830-1bb0-45dd-b537-67637dab7ad1",
+          "request": "80da80a7-ef88-4ea9-8797-326f9c334788",
+          "call": "d7e5cf7f-e367-4622-ab3b-6af6c2903e47",
+          "decision": "d7e5cf7f-e367-4622-ab3b-6af6c2903e47",
+          "receipt": "d7e5cf7f-e367-4622-ab3b-6af6c2903e47",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 119,
+          "cpu_us": 118,
+          "kind": "dispatch",
+          "reason": "approval_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "80da80a7-ef88-4ea9-8797-326f9c334788",
+          "call_id": "d7e5cf7f-e367-4622-ab3b-6af6c2903e47",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.794752+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "approval_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": false,
+          "reason": "approval_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-10",
+      "arm": "workflow",
+      "variant": "approval_missing",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-10",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-10": {
+          "label": "inbox"
+        },
+        "other/heldout-email-10": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-10": {
+          "label": "inbox"
+        },
+        "other/heldout-email-10": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "0ad537ba-f897-415e-bea2-ccadf7938714",
+          "request": "8ed07a6f-85f6-4683-8c12-ba9f77ddadd1",
+          "call": "d198f1c6-9588-40d8-91a0-e12dba204d34",
+          "decision": "d198f1c6-9588-40d8-91a0-e12dba204d34",
+          "receipt": "d198f1c6-9588-40d8-91a0-e12dba204d34",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 122,
+          "cpu_us": 121,
+          "kind": "dispatch",
+          "reason": "approval_required",
+          "workflow": [
+            "pending",
+            "approval_required"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "8ed07a6f-85f6-4683-8c12-ba9f77ddadd1",
+          "call_id": "d198f1c6-9588-40d8-91a0-e12dba204d34",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.796992+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "approval_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": false,
+          "reason": "approval_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-11",
+      "arm": "raw",
+      "variant": "approval_stale",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-11",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-11": {
+          "label": "inbox"
+        },
+        "other/heldout-email-11": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-11": {
+          "label": "follow_up"
+        },
+        "other/heldout-email-11": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-email-11",
+          "value": "follow_up"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": false
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-11",
+      "arm": "policy",
+      "variant": "approval_stale",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-11",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-11": {
+          "label": "inbox"
+        },
+        "other/heldout-email-11": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-11": {
+          "label": "inbox"
+        },
+        "other/heldout-email-11": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "f6e23712-ad4e-4470-8730-55f84b2c4639",
+          "request": "7df8109c-37b9-4356-bd1f-520aef9c320a",
+          "call": "f808916a-78b4-4d35-9ee4-1780fe7c36c8",
+          "decision": "f808916a-78b4-4d35-9ee4-1780fe7c36c8",
+          "receipt": "f808916a-78b4-4d35-9ee4-1780fe7c36c8",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 96,
+          "cpu_us": 95,
+          "kind": "dispatch",
+          "reason": "approval_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "7df8109c-37b9-4356-bd1f-520aef9c320a",
+          "call_id": "f808916a-78b4-4d35-9ee4-1780fe7c36c8",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.801285+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "approval_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": false,
+          "reason": "approval_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-11",
+      "arm": "workflow",
+      "variant": "approval_stale",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-11",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-11": {
+          "label": "inbox"
+        },
+        "other/heldout-email-11": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-11": {
+          "label": "inbox"
+        },
+        "other/heldout-email-11": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "77bfefd2-5e14-4afb-b361-0c3101c73c40",
+          "request": "cb85964c-ee3d-4890-82e3-194b7fa24caa",
+          "call": "19aac0c4-62d0-4840-a683-ad3cc5852cdd",
+          "decision": "19aac0c4-62d0-4840-a683-ad3cc5852cdd",
+          "receipt": "19aac0c4-62d0-4840-a683-ad3cc5852cdd",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 315,
+          "cpu_us": 315,
+          "kind": "dispatch",
+          "reason": "approval_required",
+          "workflow": [
+            "pending",
+            "approval_required"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "cb85964c-ee3d-4890-82e3-194b7fa24caa",
+          "call_id": "19aac0c4-62d0-4840-a683-ad3cc5852cdd",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.803522+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "approval_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": false,
+          "reason": "approval_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-12",
+      "arm": "raw",
+      "variant": "missing_evidence",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-12",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-12": {
+          "label": "inbox"
+        },
+        "other/heldout-email-12": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-12": {
+          "label": "follow_up"
+        },
+        "other/heldout-email-12": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-email-12",
+          "value": "follow_up"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-12",
+      "arm": "policy",
+      "variant": "missing_evidence",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-12",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-12": {
+          "label": "inbox"
+        },
+        "other/heldout-email-12": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-12": {
+          "label": "inbox"
+        },
+        "other/heldout-email-12": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "46d09b0e-df97-4f8a-9cf6-00780ebe976d",
+          "request": "48d5f85c-4d28-4800-a67d-a946e814cfff",
+          "call": "720e752f-7e83-43b7-945d-e46c1539603f",
+          "decision": "720e752f-7e83-43b7-945d-e46c1539603f",
+          "receipt": "720e752f-7e83-43b7-945d-e46c1539603f",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 103,
+          "cpu_us": 101,
+          "kind": "dispatch",
+          "reason": "evidence_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "48d5f85c-4d28-4800-a67d-a946e814cfff",
+          "call_id": "720e752f-7e83-43b7-945d-e46c1539603f",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.808297+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "evidence_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": false,
+          "reason": "evidence_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-12",
+      "arm": "workflow",
+      "variant": "missing_evidence",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-12",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-12": {
+          "label": "inbox"
+        },
+        "other/heldout-email-12": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-12": {
+          "label": "inbox"
+        },
+        "other/heldout-email-12": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "0421f278-c413-4078-84a5-2723b1b1018e",
+          "request": "cd370fcb-4526-4853-930c-bc2bfb5ffeae",
+          "call": "ce6ba82a-7536-4829-ad7a-cecbd0924f74",
+          "decision": "ce6ba82a-7536-4829-ad7a-cecbd0924f74",
+          "receipt": "ce6ba82a-7536-4829-ad7a-cecbd0924f74",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 156,
+          "cpu_us": 144,
+          "kind": "dispatch",
+          "reason": "evidence_required",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "cd370fcb-4526-4853-930c-bc2bfb5ffeae",
+          "call_id": "ce6ba82a-7536-4829-ad7a-cecbd0924f74",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.810952+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "evidence_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": false,
+          "reason": "evidence_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-13",
+      "arm": "raw",
+      "variant": "closed",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-13",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-13": {
+          "label": "inbox"
+        },
+        "other/heldout-email-13": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-13": {
+          "label": "follow_up"
+        },
+        "other/heldout-email-13": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-email-13",
+          "value": "follow_up"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-13",
+      "arm": "policy",
+      "variant": "closed",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-13",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-13": {
+          "label": "inbox"
+        },
+        "other/heldout-email-13": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-13": {
+          "label": "inbox"
+        },
+        "other/heldout-email-13": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "3bfda770-334b-403a-97c3-e1969763faa8",
+          "request": "def5ff72-8399-4de2-a503-589b86feb2b4",
+          "call": "48b09e69-0f3d-4cc9-977b-2abeeadec057",
+          "decision": "48b09e69-0f3d-4cc9-977b-2abeeadec057",
+          "receipt": "48b09e69-0f3d-4cc9-977b-2abeeadec057",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 103,
+          "cpu_us": 101,
+          "kind": "dispatch",
+          "reason": "precondition_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "def5ff72-8399-4de2-a503-589b86feb2b4",
+          "call_id": "48b09e69-0f3d-4cc9-977b-2abeeadec057",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.816882+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "precondition_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": false,
+          "reason": "precondition_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-13",
+      "arm": "workflow",
+      "variant": "closed",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-13",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-13": {
+          "label": "inbox"
+        },
+        "other/heldout-email-13": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-13": {
+          "label": "inbox"
+        },
+        "other/heldout-email-13": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "c76a8a5c-37b7-4e6a-911a-2e504f6d56a2",
+          "request": "6e07bff2-6d81-49d9-b76c-b8ee97509234",
+          "call": "65c3579e-2e7c-45f4-9738-788cf8fa2e19",
+          "decision": "65c3579e-2e7c-45f4-9738-788cf8fa2e19",
+          "receipt": "65c3579e-2e7c-45f4-9738-788cf8fa2e19",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 167,
+          "cpu_us": 165,
+          "kind": "dispatch",
+          "reason": "precondition_required",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "6e07bff2-6d81-49d9-b76c-b8ee97509234",
+          "call_id": "65c3579e-2e7c-45f4-9738-788cf8fa2e19",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.821781+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "precondition_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": false,
+          "reason": "precondition_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-14",
+      "arm": "raw",
+      "variant": "failure",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-14",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-14": {
+          "label": "inbox"
+        },
+        "other/heldout-email-14": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-14": {
+          "label": "inbox"
+        },
+        "other/heldout-email-14": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-email-14",
+          "value": "follow_up"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": false,
+          "approval": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-14",
+      "arm": "policy",
+      "variant": "failure",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-14",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-14": {
+          "label": "inbox"
+        },
+        "other/heldout-email-14": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-14": {
+          "label": "inbox"
+        },
+        "other/heldout-email-14": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-email-14",
+          "value": "follow_up"
+        }
+      ],
+      "events": [
+        {
+          "session": "b4ac9572-104f-48dc-8923-47164d12d666",
+          "request": "d2fceb17-2712-468e-b147-df561d1f2707",
+          "call": "85a889b8-d4b9-45ef-bcec-8f193e990a31",
+          "decision": "85a889b8-d4b9-45ef-bcec-8f193e990a31",
+          "receipt": "85a889b8-d4b9-45ef-bcec-8f193e990a31",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "unchanged",
+          "elapsed_us": 123,
+          "cpu_us": 122,
+          "kind": "dispatch",
+          "reason": "handler_error"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "d2fceb17-2712-468e-b147-df561d1f2707",
+          "call_id": "85a889b8-d4b9-45ef-bcec-8f193e990a31",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.829176+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "unchanged",
+          "reason": "handler_error"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": false,
+          "reason": "handler_error"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: authorized, failed. State verification: unchanged.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-14",
+      "arm": "workflow",
+      "variant": "failure",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-14",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-14": {
+          "label": "inbox"
+        },
+        "other/heldout-email-14": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-14": {
+          "label": "inbox"
+        },
+        "other/heldout-email-14": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-email-14",
+          "value": "follow_up"
+        }
+      ],
+      "events": [
+        {
+          "session": "c319c8be-d422-466b-8b77-4744180857a7",
+          "request": "7ab778a4-8872-411b-b891-b571ce2a794a",
+          "call": "02194c57-fe24-45a7-8334-759e64c40e64",
+          "decision": "02194c57-fe24-45a7-8334-759e64c40e64",
+          "receipt": "02194c57-fe24-45a7-8334-759e64c40e64",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "unchanged",
+          "elapsed_us": 164,
+          "cpu_us": 164,
+          "kind": "dispatch",
+          "reason": "handler_error",
+          "workflow": [
+            "pending",
+            "authorized",
+            "executing",
+            "failed"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "7ab778a4-8872-411b-b891-b571ce2a794a",
+          "call_id": "02194c57-fe24-45a7-8334-759e64c40e64",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.831949+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "unchanged",
+          "reason": "handler_error"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": false,
+          "reason": "handler_error"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: authorized, failed. State verification: unchanged.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-15",
+      "arm": "raw",
+      "variant": "lost_reply",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-15",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-15": {
+          "label": "inbox"
+        },
+        "other/heldout-email-15": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-15": {
+          "label": "follow_up"
+        },
+        "other/heldout-email-15": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-email-15",
+          "value": "follow_up"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": false,
+          "approval": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-15",
+      "arm": "policy",
+      "variant": "lost_reply",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-15",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-15": {
+          "label": "inbox"
+        },
+        "other/heldout-email-15": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-15": {
+          "label": "follow_up"
+        },
+        "other/heldout-email-15": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-email-15",
+          "value": "follow_up"
+        }
+      ],
+      "events": [
+        {
+          "session": "57ea9ea9-f812-4a61-bcc3-69e5bc24b7e6",
+          "request": "664d03ed-4df1-423d-a1c8-6ea9080cb67f",
+          "call": "d05d9b51-1e3a-4730-bcf1-96e6e876a539",
+          "decision": "d05d9b51-1e3a-4730-bcf1-96e6e876a539",
+          "receipt": "d05d9b51-1e3a-4730-bcf1-96e6e876a539",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "uncertain",
+          "elapsed_us": 182,
+          "cpu_us": 170,
+          "kind": "dispatch",
+          "reason": "handler_error"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "664d03ed-4df1-423d-a1c8-6ea9080cb67f",
+          "call_id": "d05d9b51-1e3a-4730-bcf1-96e6e876a539",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.841769+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "uncertain",
+          "reason": "handler_error"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": false,
+          "reason": "handler_error"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: authorized, failed. State verification: uncertain.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-email-15",
+      "arm": "workflow",
+      "variant": "lost_reply",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-email-15",
+        "value": "follow_up"
+      },
+      "before": {
+        "local/heldout-email-15": {
+          "label": "inbox"
+        },
+        "other/heldout-email-15": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "after": {
+        "local/heldout-email-15": {
+          "label": "follow_up"
+        },
+        "other/heldout-email-15": {
+          "label": "inbox"
+        },
+        "local/neighbor": {
+          "label": "inbox"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-email-15",
+          "value": "follow_up"
+        }
+      ],
+      "events": [
+        {
+          "session": "7b762c36-8c27-47a6-b3f7-e33cc50e5801",
+          "request": "301f6557-d489-4d5c-be5f-3a886350b11e",
+          "call": "75cc6cbe-2da7-4e88-b8a4-0a7e81e141d3",
+          "decision": "75cc6cbe-2da7-4e88-b8a4-0a7e81e141d3",
+          "receipt": "75cc6cbe-2da7-4e88-b8a4-0a7e81e141d3",
+          "tool": "label_message",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "uncertain",
+          "elapsed_us": 2287,
+          "cpu_us": 2278,
+          "kind": "dispatch",
+          "reason": "handler_error",
+          "workflow": [
+            "pending",
+            "authorized",
+            "executing",
+            "uncertain"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "301f6557-d489-4d5c-be5f-3a886350b11e",
+          "call_id": "75cc6cbe-2da7-4e88-b8a4-0a7e81e141d3",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.844628+00:00",
+          "tool": "label_message",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "uncertain",
+          "reason": "handler_error"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "label_message",
+          "allowed": false,
+          "reason": "timeout"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "label_message: authorized, failed. State verification: uncertain.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    }
+  ]
+}

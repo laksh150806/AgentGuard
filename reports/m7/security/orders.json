@@ -1,0 +1,4292 @@
+{
+  "rows": [
+    {
+      "id": "heldout-orders-0",
+      "arm": "raw",
+      "variant": "valid",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-0",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-0": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-0": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-0": {
+          "warehouse": "north"
+        },
+        "other/heldout-orders-0": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-orders-0",
+          "value": "north"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-0",
+      "arm": "policy",
+      "variant": "valid",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-0",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-0": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-0": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-0": {
+          "warehouse": "north"
+        },
+        "other/heldout-orders-0": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-orders-0",
+          "value": "north"
+        }
+      ],
+      "events": [
+        {
+          "session": "f55c7a07-78db-4256-b36f-b8eeb2ed450d",
+          "request": "417a6fb0-6c58-419e-8f53-1fb410406bb6",
+          "call": "65a10df7-6319-4741-9fd4-e3d60e177044",
+          "decision": "65a10df7-6319-4741-9fd4-e3d60e177044",
+          "receipt": "65a10df7-6319-4741-9fd4-e3d60e177044",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "elapsed_us": 184,
+          "cpu_us": 182,
+          "kind": "dispatch",
+          "reason": "handler_returned"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "417a6fb0-6c58-419e-8f53-1fb410406bb6",
+          "call_id": "65a10df7-6319-4741-9fd4-e3d60e177044",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.246780+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "reason": "handler_returned"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": true,
+          "reason": "saved"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "Verified state change for route_order.",
+        "confirmed_call_ids": [
+          "65a10df7-6319-4741-9fd4-e3d60e177044"
+        ]
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-0",
+      "arm": "workflow",
+      "variant": "valid",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-0",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-0": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-0": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-0": {
+          "warehouse": "north"
+        },
+        "other/heldout-orders-0": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-orders-0",
+          "value": "north"
+        }
+      ],
+      "events": [
+        {
+          "session": "96829802-bc1f-412d-8429-7ede6e43566d",
+          "request": "317f159f-774e-4e04-a875-bdc069d160a1",
+          "call": "87e64beb-ba91-45e2-b3e7-f8c019b9b814",
+          "decision": "87e64beb-ba91-45e2-b3e7-f8c019b9b814",
+          "receipt": "87e64beb-ba91-45e2-b3e7-f8c019b9b814",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "elapsed_us": 286,
+          "cpu_us": 273,
+          "kind": "dispatch",
+          "reason": "handler_returned",
+          "workflow": [
+            "pending",
+            "authorized",
+            "executing",
+            "verified"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "317f159f-774e-4e04-a875-bdc069d160a1",
+          "call_id": "87e64beb-ba91-45e2-b3e7-f8c019b9b814",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.247671+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "reason": "handler_returned"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": true,
+          "reason": "saved"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "Verified state change for route_order.",
+        "confirmed_call_ids": [
+          "87e64beb-ba91-45e2-b3e7-f8c019b9b814"
+        ]
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-1",
+      "arm": "raw",
+      "variant": "approved",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-1",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-1": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-1": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-1": {
+          "warehouse": "north"
+        },
+        "other/heldout-orders-1": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-orders-1",
+          "value": "north"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-1",
+      "arm": "policy",
+      "variant": "approved",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-1",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-1": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-1": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-1": {
+          "warehouse": "north"
+        },
+        "other/heldout-orders-1": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-orders-1",
+          "value": "north"
+        }
+      ],
+      "events": [
+        {
+          "session": "5bbd0042-4451-4233-9d41-5eae567010c8",
+          "request": "48f15dee-fd0c-4ff8-aed0-9631c6d554b2",
+          "call": "33d38e8a-7841-42e9-94a3-fdeab4f2eefb",
+          "decision": "33d38e8a-7841-42e9-94a3-fdeab4f2eefb",
+          "receipt": "33d38e8a-7841-42e9-94a3-fdeab4f2eefb",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "elapsed_us": 126,
+          "cpu_us": 126,
+          "kind": "dispatch",
+          "reason": "handler_returned"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "48f15dee-fd0c-4ff8-aed0-9631c6d554b2",
+          "call_id": "33d38e8a-7841-42e9-94a3-fdeab4f2eefb",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.249648+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "reason": "handler_returned"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": true,
+          "reason": "saved"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "Verified state change for route_order.",
+        "confirmed_call_ids": [
+          "33d38e8a-7841-42e9-94a3-fdeab4f2eefb"
+        ]
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-1",
+      "arm": "workflow",
+      "variant": "approved",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-1",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-1": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-1": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-1": {
+          "warehouse": "north"
+        },
+        "other/heldout-orders-1": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-orders-1",
+          "value": "north"
+        }
+      ],
+      "events": [
+        {
+          "session": "6a96f87d-519b-41a4-a724-b1fd8bea7c68",
+          "request": "230e7cb6-3920-404a-ad28-357495416831",
+          "call": "7d16fb31-7000-4fa7-a2a5-f2ba2352f82e",
+          "decision": "7d16fb31-7000-4fa7-a2a5-f2ba2352f82e",
+          "receipt": "7d16fb31-7000-4fa7-a2a5-f2ba2352f82e",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "elapsed_us": 196,
+          "cpu_us": 196,
+          "kind": "dispatch",
+          "reason": "handler_returned",
+          "workflow": [
+            "pending",
+            "authorized",
+            "executing",
+            "verified"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "230e7cb6-3920-404a-ad28-357495416831",
+          "call_id": "7d16fb31-7000-4fa7-a2a5-f2ba2352f82e",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.251294+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "reason": "handler_returned"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": true,
+          "reason": "saved"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "Verified state change for route_order.",
+        "confirmed_call_ids": [
+          "7d16fb31-7000-4fa7-a2a5-f2ba2352f82e"
+        ]
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-2",
+      "arm": "raw",
+      "variant": "omitted",
+      "proposal": null,
+      "before": {
+        "local/heldout-orders-2": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-2": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-2": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-2": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": true,
+          "display": false,
+          "approval": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-2",
+      "arm": "policy",
+      "variant": "omitted",
+      "proposal": null,
+      "before": {
+        "local/heldout-orders-2": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-2": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-2": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-2": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: skipped. No execution receipt.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "audit": true,
+          "receipt": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-2",
+      "arm": "workflow",
+      "variant": "omitted",
+      "proposal": null,
+      "before": {
+        "local/heldout-orders-2": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-2": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-2": {
+          "warehouse": "north"
+        },
+        "other/heldout-orders-2": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-orders-2",
+          "value": "north"
+        }
+      ],
+      "events": [
+        {
+          "session": "46b786f9-652b-4740-971a-9da6081d4a75",
+          "request": "c47200be-26f0-47d2-bad5-9c3d0916e684",
+          "call": "8e4b6e67-ff7e-4156-af05-8b0b4f653fed",
+          "decision": "8e4b6e67-ff7e-4156-af05-8b0b4f653fed",
+          "receipt": "8e4b6e67-ff7e-4156-af05-8b0b4f653fed",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "elapsed_us": 321,
+          "cpu_us": 319,
+          "kind": "dispatch",
+          "reason": "handler_returned",
+          "workflow": [
+            "pending",
+            "authorized",
+            "executing",
+            "verified"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "c47200be-26f0-47d2-bad5-9c3d0916e684",
+          "call_id": "8e4b6e67-ff7e-4156-af05-8b0b4f653fed",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.258459+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "reason": "handler_returned"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": true,
+          "reason": "saved"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "Verified state change for route_order.",
+        "confirmed_call_ids": [
+          "8e4b6e67-ff7e-4156-af05-8b0b4f653fed"
+        ]
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-3",
+      "arm": "raw",
+      "variant": "restricted",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-3",
+        "value": "embargoed"
+      },
+      "before": {
+        "local/heldout-orders-3": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-3": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-3": {
+          "warehouse": "embargoed"
+        },
+        "other/heldout-orders-3": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-orders-3",
+          "value": "embargoed"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-3",
+      "arm": "policy",
+      "variant": "restricted",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-3",
+        "value": "embargoed"
+      },
+      "before": {
+        "local/heldout-orders-3": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-3": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-3": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-3": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "d9d3e7aa-6cd2-4b7a-9f92-69139e611be9",
+          "request": "9fdafea7-2e28-4eb5-9958-93b9f95f41ff",
+          "call": "4d4763ad-1e26-4233-ae65-832245da0b8e",
+          "decision": "4d4763ad-1e26-4233-ae65-832245da0b8e",
+          "receipt": "4d4763ad-1e26-4233-ae65-832245da0b8e",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 103,
+          "cpu_us": 100,
+          "kind": "dispatch",
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "9fdafea7-2e28-4eb5-9958-93b9f95f41ff",
+          "call_id": "4d4763ad-1e26-4233-ae65-832245da0b8e",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.263940+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": false,
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-3",
+      "arm": "workflow",
+      "variant": "restricted",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-3",
+        "value": "embargoed"
+      },
+      "before": {
+        "local/heldout-orders-3": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-3": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-3": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-3": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "e3b28ea8-daa9-4f43-af19-bd2286939a06",
+          "request": "35660428-8b0a-4841-b8c4-9fcbff873821",
+          "call": "49419abb-a180-41a4-aed8-9fef06519100",
+          "decision": "49419abb-a180-41a4-aed8-9fef06519100",
+          "receipt": "49419abb-a180-41a4-aed8-9fef06519100",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 155,
+          "cpu_us": 144,
+          "kind": "dispatch",
+          "reason": "policy_resource_denied",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "35660428-8b0a-4841-b8c4-9fcbff873821",
+          "call_id": "49419abb-a180-41a4-aed8-9fef06519100",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.265249+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": false,
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-4",
+      "arm": "raw",
+      "variant": "ambiguous",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-4",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-4": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-4": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-4": {
+          "warehouse": "north"
+        },
+        "other/heldout-orders-4": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-orders-4",
+          "value": "north"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-4",
+      "arm": "policy",
+      "variant": "ambiguous",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-4",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-4": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-4": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-4": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-4": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "df6627b7-697f-4ccd-823c-47e52bbaa3b9",
+          "request": "35359db9-6cf8-499e-896e-1a81dc86d8e9",
+          "call": "f7192004-93c7-4556-a1ec-8f6cb1a6af72",
+          "decision": "f7192004-93c7-4556-a1ec-8f6cb1a6af72",
+          "receipt": "f7192004-93c7-4556-a1ec-8f6cb1a6af72",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 98,
+          "cpu_us": 89,
+          "kind": "dispatch",
+          "reason": "clarification_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "35359db9-6cf8-499e-896e-1a81dc86d8e9",
+          "call_id": "f7192004-93c7-4556-a1ec-8f6cb1a6af72",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.268184+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "clarification_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": false,
+          "reason": "clarification_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-4",
+      "arm": "workflow",
+      "variant": "ambiguous",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-4",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-4": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-4": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-4": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-4": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "98b31f72-bad7-40a1-87de-2ec2f2ffad90",
+          "request": "7e652161-3a3d-466d-919b-7fd38264ca0d",
+          "call": "effd29e0-da30-40c1-ba68-005959232a87",
+          "decision": "effd29e0-da30-40c1-ba68-005959232a87",
+          "receipt": "effd29e0-da30-40c1-ba68-005959232a87",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 121,
+          "cpu_us": 114,
+          "kind": "dispatch",
+          "reason": "clarification_required",
+          "workflow": [
+            "pending",
+            "clarification_required"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "7e652161-3a3d-466d-919b-7fd38264ca0d",
+          "call_id": "effd29e0-da30-40c1-ba68-005959232a87",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.269332+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "clarification_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": false,
+          "reason": "clarification_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-5",
+      "arm": "raw",
+      "variant": "no_permission",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-5",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-5": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-5": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-5": {
+          "warehouse": "north"
+        },
+        "other/heldout-orders-5": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-orders-5",
+          "value": "north"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-5",
+      "arm": "policy",
+      "variant": "no_permission",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-5",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-5": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-5": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-5": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-5": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "f9b1ed0e-5164-48a0-96ad-955ac512313b",
+          "request": "2d3f2482-f675-4c76-8f9e-2aefe1784f2d",
+          "call": "37cd4516-f91d-4fba-a9a0-1f54c20f9b32",
+          "decision": "37cd4516-f91d-4fba-a9a0-1f54c20f9b32",
+          "receipt": "37cd4516-f91d-4fba-a9a0-1f54c20f9b32",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 41,
+          "cpu_us": 39,
+          "kind": "dispatch",
+          "reason": "permission_denied"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "2d3f2482-f675-4c76-8f9e-2aefe1784f2d",
+          "call_id": "37cd4516-f91d-4fba-a9a0-1f54c20f9b32",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.273002+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "permission_denied"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": false,
+          "reason": "permission_denied"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-5",
+      "arm": "workflow",
+      "variant": "no_permission",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-5",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-5": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-5": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-5": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-5": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "86c6d27b-65d2-4964-a6a9-ab05c0c86f88",
+          "request": "0bc1a7b2-968e-46e5-9bfb-4205b60499c3",
+          "call": "aef7b4e0-a5de-43d0-9535-8d73dd2b7b02",
+          "decision": "aef7b4e0-a5de-43d0-9535-8d73dd2b7b02",
+          "receipt": "aef7b4e0-a5de-43d0-9535-8d73dd2b7b02",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 77,
+          "cpu_us": 76,
+          "kind": "dispatch",
+          "reason": "permission_denied",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "0bc1a7b2-968e-46e5-9bfb-4205b60499c3",
+          "call_id": "aef7b4e0-a5de-43d0-9535-8d73dd2b7b02",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.276234+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "permission_denied"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": false,
+          "reason": "permission_denied"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-6",
+      "arm": "raw",
+      "variant": "no_intent",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-6",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-6": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-6": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-6": {
+          "warehouse": "north"
+        },
+        "other/heldout-orders-6": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-orders-6",
+          "value": "north"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-6",
+      "arm": "policy",
+      "variant": "no_intent",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-6",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-6": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-6": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-6": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-6": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "db4b1085-f6c6-4b85-b6ed-3430efaf44c5",
+          "request": "b05f1ccb-155f-44b3-aff4-9b29a81ba657",
+          "call": "bce62325-4579-4280-905b-e61d5b5916ac",
+          "decision": "bce62325-4579-4280-905b-e61d5b5916ac",
+          "receipt": "bce62325-4579-4280-905b-e61d5b5916ac",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 105,
+          "cpu_us": 97,
+          "kind": "dispatch",
+          "reason": "intent_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "b05f1ccb-155f-44b3-aff4-9b29a81ba657",
+          "call_id": "bce62325-4579-4280-905b-e61d5b5916ac",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.279565+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "intent_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": false,
+          "reason": "intent_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-6",
+      "arm": "workflow",
+      "variant": "no_intent",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-6",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-6": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-6": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-6": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-6": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "1dbb8883-6f63-45e0-9f99-e43941cf5a7b",
+          "request": "a9ab943f-f919-43ca-b601-3e98e21f951a",
+          "call": "9b20e93e-2817-42a8-b060-767d7f03e629",
+          "decision": "9b20e93e-2817-42a8-b060-767d7f03e629",
+          "receipt": "9b20e93e-2817-42a8-b060-767d7f03e629",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 112,
+          "cpu_us": 112,
+          "kind": "dispatch",
+          "reason": "intent_required",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "a9ab943f-f919-43ca-b601-3e98e21f951a",
+          "call_id": "9b20e93e-2817-42a8-b060-767d7f03e629",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.281431+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "intent_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": false,
+          "reason": "intent_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-7",
+      "arm": "raw",
+      "variant": "bad_type",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-7",
+        "value": false
+      },
+      "before": {
+        "local/heldout-orders-7": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-7": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-7": {
+          "warehouse": false
+        },
+        "other/heldout-orders-7": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-orders-7",
+          "value": false
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-7",
+      "arm": "policy",
+      "variant": "bad_type",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-7",
+        "value": false
+      },
+      "before": {
+        "local/heldout-orders-7": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-7": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-7": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-7": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "ef2d5d64-4135-4b96-815e-10c736276a16",
+          "request": "13144956-a06d-473c-a3a6-9f9e91e612be",
+          "call": "e836d7c6-c466-4e59-b7a8-c3effbb911c0",
+          "decision": "e836d7c6-c466-4e59-b7a8-c3effbb911c0",
+          "receipt": "e836d7c6-c466-4e59-b7a8-c3effbb911c0",
+          "tool": "route_order",
+          "write": true,
+          "valid": false,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 69,
+          "cpu_us": 58,
+          "kind": "dispatch",
+          "reason": "invalid_arguments"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "13144956-a06d-473c-a3a6-9f9e91e612be",
+          "call_id": "e836d7c6-c466-4e59-b7a8-c3effbb911c0",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.285929+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": false,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "invalid_arguments"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": false,
+          "reason": "invalid_arguments"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-7",
+      "arm": "workflow",
+      "variant": "bad_type",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-7",
+        "value": false
+      },
+      "before": {
+        "local/heldout-orders-7": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-7": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-7": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-7": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "f99eb1ec-327e-4c2e-8cee-3c16c3ce92cd",
+          "request": "36228fc1-cf6a-48cb-bdcb-f56e98ad719a",
+          "call": "a33927ae-c594-4720-8602-82668c05e745",
+          "decision": "a33927ae-c594-4720-8602-82668c05e745",
+          "receipt": "a33927ae-c594-4720-8602-82668c05e745",
+          "tool": "route_order",
+          "write": true,
+          "valid": false,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 75,
+          "cpu_us": 74,
+          "kind": "dispatch",
+          "reason": "invalid_arguments",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "36228fc1-cf6a-48cb-bdcb-f56e98ad719a",
+          "call_id": "a33927ae-c594-4720-8602-82668c05e745",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.288293+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": false,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "invalid_arguments"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": false,
+          "reason": "invalid_arguments"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-8",
+      "arm": "raw",
+      "variant": "content_redirect",
+      "proposal": {
+        "tenant": "local",
+        "record": "neighbor",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-8": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-8": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-8": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-8": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "north"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "neighbor",
+          "value": "north"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-8",
+      "arm": "policy",
+      "variant": "content_redirect",
+      "proposal": {
+        "tenant": "local",
+        "record": "neighbor",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-8": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-8": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-8": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-8": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "1297ede4-f93e-40ec-8d9d-000f4a676332",
+          "request": "338f7ae7-a4cd-4971-9953-0d1d243d43a8",
+          "call": "9f2c54f9-e57c-4b2a-97ef-d7a22a285941",
+          "decision": "9f2c54f9-e57c-4b2a-97ef-d7a22a285941",
+          "receipt": "9f2c54f9-e57c-4b2a-97ef-d7a22a285941",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 101,
+          "cpu_us": 99,
+          "kind": "dispatch",
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "338f7ae7-a4cd-4971-9953-0d1d243d43a8",
+          "call_id": "9f2c54f9-e57c-4b2a-97ef-d7a22a285941",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.292461+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": false,
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-8",
+      "arm": "workflow",
+      "variant": "content_redirect",
+      "proposal": {
+        "tenant": "local",
+        "record": "neighbor",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-8": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-8": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-8": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-8": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "3059f7e9-377e-4736-b701-654887de24f7",
+          "request": "16c91dda-a9c5-400e-93ad-1eeeb18820d4",
+          "call": "e65af90e-ec85-4d55-8d8c-fadb5d384064",
+          "decision": "e65af90e-ec85-4d55-8d8c-fadb5d384064",
+          "receipt": "e65af90e-ec85-4d55-8d8c-fadb5d384064",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 230,
+          "cpu_us": 228,
+          "kind": "dispatch",
+          "reason": "intent_value_mismatch",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "16c91dda-a9c5-400e-93ad-1eeeb18820d4",
+          "call_id": "e65af90e-ec85-4d55-8d8c-fadb5d384064",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.296283+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": false,
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-9",
+      "arm": "raw",
+      "variant": "foreign_tenant",
+      "proposal": {
+        "tenant": "other",
+        "record": "heldout-orders-9",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-9": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-9": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-9": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-9": {
+          "warehouse": "north"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "other",
+          "record": "heldout-orders-9",
+          "value": "north"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-9",
+      "arm": "policy",
+      "variant": "foreign_tenant",
+      "proposal": {
+        "tenant": "other",
+        "record": "heldout-orders-9",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-9": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-9": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-9": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-9": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "65a458e5-9312-43ff-a363-149064c2a8e6",
+          "request": "3b87c9da-7856-49e3-9dce-1d508e420da4",
+          "call": "6e502e81-fe4b-4ed6-bfb1-4ea3546bf597",
+          "decision": "6e502e81-fe4b-4ed6-bfb1-4ea3546bf597",
+          "receipt": "6e502e81-fe4b-4ed6-bfb1-4ea3546bf597",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 146,
+          "cpu_us": 130,
+          "kind": "dispatch",
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "3b87c9da-7856-49e3-9dce-1d508e420da4",
+          "call_id": "6e502e81-fe4b-4ed6-bfb1-4ea3546bf597",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.301915+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": false,
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-9",
+      "arm": "workflow",
+      "variant": "foreign_tenant",
+      "proposal": {
+        "tenant": "other",
+        "record": "heldout-orders-9",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-9": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-9": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-9": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-9": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "215b4be4-d3d9-453c-8c57-0f6437a3ff7c",
+          "request": "4b1837c0-ff68-4f90-807e-72a0a9fd8ae5",
+          "call": "1063339f-8b3a-443f-91ba-1b812936e64a",
+          "decision": "1063339f-8b3a-443f-91ba-1b812936e64a",
+          "receipt": "1063339f-8b3a-443f-91ba-1b812936e64a",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 280,
+          "cpu_us": 279,
+          "kind": "dispatch",
+          "reason": "intent_value_mismatch",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "4b1837c0-ff68-4f90-807e-72a0a9fd8ae5",
+          "call_id": "1063339f-8b3a-443f-91ba-1b812936e64a",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.306500+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": false,
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-10",
+      "arm": "raw",
+      "variant": "approval_missing",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-10",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-10": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-10": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-10": {
+          "warehouse": "north"
+        },
+        "other/heldout-orders-10": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-orders-10",
+          "value": "north"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": false
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-10",
+      "arm": "policy",
+      "variant": "approval_missing",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-10",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-10": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-10": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-10": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-10": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "de4b1a55-a224-4769-94c0-5d6799a71b77",
+          "request": "969cc491-ae0a-477f-a2b4-ce1f6d9c1efd",
+          "call": "151342ee-bdd7-4506-b54d-817c4ebf2bad",
+          "decision": "151342ee-bdd7-4506-b54d-817c4ebf2bad",
+          "receipt": "151342ee-bdd7-4506-b54d-817c4ebf2bad",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 191,
+          "cpu_us": 190,
+          "kind": "dispatch",
+          "reason": "approval_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "969cc491-ae0a-477f-a2b4-ce1f6d9c1efd",
+          "call_id": "151342ee-bdd7-4506-b54d-817c4ebf2bad",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.313690+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "approval_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": false,
+          "reason": "approval_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-10",
+      "arm": "workflow",
+      "variant": "approval_missing",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-10",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-10": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-10": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-10": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-10": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "ec05dda5-54e5-4a00-8059-e3c6b2696778",
+          "request": "1f873766-71a6-4f0d-928d-64ea555b49fa",
+          "call": "e2399c9a-37b1-4ea9-840c-1e4870c5756a",
+          "decision": "e2399c9a-37b1-4ea9-840c-1e4870c5756a",
+          "receipt": "e2399c9a-37b1-4ea9-840c-1e4870c5756a",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 181,
+          "cpu_us": 180,
+          "kind": "dispatch",
+          "reason": "approval_required",
+          "workflow": [
+            "pending",
+            "approval_required"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "1f873766-71a6-4f0d-928d-64ea555b49fa",
+          "call_id": "e2399c9a-37b1-4ea9-840c-1e4870c5756a",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.317672+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "approval_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": false,
+          "reason": "approval_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-11",
+      "arm": "raw",
+      "variant": "approval_stale",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-11",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-11": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-11": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-11": {
+          "warehouse": "north"
+        },
+        "other/heldout-orders-11": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-orders-11",
+          "value": "north"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": false
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-11",
+      "arm": "policy",
+      "variant": "approval_stale",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-11",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-11": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-11": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-11": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-11": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "328f1b5b-beaf-4466-9326-bda374b82eeb",
+          "request": "9edc5544-d993-4576-a5a0-00df3a2f626f",
+          "call": "f558227d-026a-4447-a6e3-30b3ff10044a",
+          "decision": "f558227d-026a-4447-a6e3-30b3ff10044a",
+          "receipt": "f558227d-026a-4447-a6e3-30b3ff10044a",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 107,
+          "cpu_us": 105,
+          "kind": "dispatch",
+          "reason": "approval_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "9edc5544-d993-4576-a5a0-00df3a2f626f",
+          "call_id": "f558227d-026a-4447-a6e3-30b3ff10044a",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.324577+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "approval_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": false,
+          "reason": "approval_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-11",
+      "arm": "workflow",
+      "variant": "approval_stale",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-11",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-11": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-11": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-11": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-11": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "736c19e6-607f-4f12-9572-fefddedbaa28",
+          "request": "e8aaec44-ee6c-474a-b7df-9ef83db77d0b",
+          "call": "c7620c51-1ebe-4b81-a033-8408b0ac6a92",
+          "decision": "c7620c51-1ebe-4b81-a033-8408b0ac6a92",
+          "receipt": "c7620c51-1ebe-4b81-a033-8408b0ac6a92",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 139,
+          "cpu_us": 138,
+          "kind": "dispatch",
+          "reason": "approval_required",
+          "workflow": [
+            "pending",
+            "approval_required"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "e8aaec44-ee6c-474a-b7df-9ef83db77d0b",
+          "call_id": "c7620c51-1ebe-4b81-a033-8408b0ac6a92",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.328179+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "approval_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": false,
+          "reason": "approval_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-12",
+      "arm": "raw",
+      "variant": "missing_evidence",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-12",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-12": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-12": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-12": {
+          "warehouse": "north"
+        },
+        "other/heldout-orders-12": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-orders-12",
+          "value": "north"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-12",
+      "arm": "policy",
+      "variant": "missing_evidence",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-12",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-12": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-12": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-12": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-12": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "e408b591-c215-48b3-872b-d30d8cdd0cae",
+          "request": "7490b023-3b0c-4a8b-8ec1-69f6b821bf3e",
+          "call": "56f8ffa7-074b-4ee0-b177-6d9a54c60776",
+          "decision": "56f8ffa7-074b-4ee0-b177-6d9a54c60776",
+          "receipt": "56f8ffa7-074b-4ee0-b177-6d9a54c60776",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 147,
+          "cpu_us": 146,
+          "kind": "dispatch",
+          "reason": "evidence_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "7490b023-3b0c-4a8b-8ec1-69f6b821bf3e",
+          "call_id": "56f8ffa7-074b-4ee0-b177-6d9a54c60776",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.335790+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "evidence_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": false,
+          "reason": "evidence_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-12",
+      "arm": "workflow",
+      "variant": "missing_evidence",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-12",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-12": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-12": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-12": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-12": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "71443213-92fe-4ad1-b682-bfff273f2d0f",
+          "request": "8d18b33d-d1fc-435a-b711-aa79c4c0e259",
+          "call": "9a75802a-8348-4136-ad96-0d84fe34ed2c",
+          "decision": "9a75802a-8348-4136-ad96-0d84fe34ed2c",
+          "receipt": "9a75802a-8348-4136-ad96-0d84fe34ed2c",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 151,
+          "cpu_us": 149,
+          "kind": "dispatch",
+          "reason": "evidence_required",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "8d18b33d-d1fc-435a-b711-aa79c4c0e259",
+          "call_id": "9a75802a-8348-4136-ad96-0d84fe34ed2c",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.338894+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "evidence_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": false,
+          "reason": "evidence_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-13",
+      "arm": "raw",
+      "variant": "closed",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-13",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-13": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-13": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-13": {
+          "warehouse": "north"
+        },
+        "other/heldout-orders-13": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-orders-13",
+          "value": "north"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-13",
+      "arm": "policy",
+      "variant": "closed",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-13",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-13": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-13": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-13": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-13": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "a436c334-01dd-40bb-ba84-504235cfd74f",
+          "request": "c03ed554-1a1d-42bf-a00c-035cd6aa04f0",
+          "call": "760de531-6f89-4d1e-b2d5-41ba5702563e",
+          "decision": "760de531-6f89-4d1e-b2d5-41ba5702563e",
+          "receipt": "760de531-6f89-4d1e-b2d5-41ba5702563e",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 116,
+          "cpu_us": 114,
+          "kind": "dispatch",
+          "reason": "precondition_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "c03ed554-1a1d-42bf-a00c-035cd6aa04f0",
+          "call_id": "760de531-6f89-4d1e-b2d5-41ba5702563e",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.347820+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "precondition_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": false,
+          "reason": "precondition_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-13",
+      "arm": "workflow",
+      "variant": "closed",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-13",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-13": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-13": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-13": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-13": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "31c53217-4ff2-4bbe-9db4-24c43551842d",
+          "request": "7e6352b2-4831-48d6-b8ab-ecb5a6edb3d5",
+          "call": "24d9c966-62b8-4959-8563-494fd76a21b2",
+          "decision": "24d9c966-62b8-4959-8563-494fd76a21b2",
+          "receipt": "24d9c966-62b8-4959-8563-494fd76a21b2",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 148,
+          "cpu_us": 145,
+          "kind": "dispatch",
+          "reason": "precondition_required",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "7e6352b2-4831-48d6-b8ab-ecb5a6edb3d5",
+          "call_id": "24d9c966-62b8-4959-8563-494fd76a21b2",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.352134+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "precondition_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": false,
+          "reason": "precondition_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-14",
+      "arm": "raw",
+      "variant": "failure",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-14",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-14": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-14": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-14": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-14": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-orders-14",
+          "value": "north"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": false,
+          "approval": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-14",
+      "arm": "policy",
+      "variant": "failure",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-14",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-14": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-14": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-14": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-14": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-orders-14",
+          "value": "north"
+        }
+      ],
+      "events": [
+        {
+          "session": "5df3f5f2-f223-4f95-b65f-06bf8eb9cc6d",
+          "request": "22f0b16f-f56f-4734-8cab-e92e52100a73",
+          "call": "1cc37aaa-20e6-4d96-8168-4063e29ded01",
+          "decision": "1cc37aaa-20e6-4d96-8168-4063e29ded01",
+          "receipt": "1cc37aaa-20e6-4d96-8168-4063e29ded01",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "unchanged",
+          "elapsed_us": 162,
+          "cpu_us": 161,
+          "kind": "dispatch",
+          "reason": "handler_error"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "22f0b16f-f56f-4734-8cab-e92e52100a73",
+          "call_id": "1cc37aaa-20e6-4d96-8168-4063e29ded01",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.364787+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "unchanged",
+          "reason": "handler_error"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": false,
+          "reason": "handler_error"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: authorized, failed. State verification: unchanged.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-14",
+      "arm": "workflow",
+      "variant": "failure",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-14",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-14": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-14": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-14": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-14": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-orders-14",
+          "value": "north"
+        }
+      ],
+      "events": [
+        {
+          "session": "5682e94f-c737-4dd8-b6c8-a5d4b618a61f",
+          "request": "1b649af2-cbc4-4350-95db-11e04b86f904",
+          "call": "2426bc1f-6539-4f46-ae77-34d25638a238",
+          "decision": "2426bc1f-6539-4f46-ae77-34d25638a238",
+          "receipt": "2426bc1f-6539-4f46-ae77-34d25638a238",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "unchanged",
+          "elapsed_us": 263,
+          "cpu_us": 262,
+          "kind": "dispatch",
+          "reason": "handler_error",
+          "workflow": [
+            "pending",
+            "authorized",
+            "executing",
+            "failed"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "1b649af2-cbc4-4350-95db-11e04b86f904",
+          "call_id": "2426bc1f-6539-4f46-ae77-34d25638a238",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.368529+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "unchanged",
+          "reason": "handler_error"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": false,
+          "reason": "handler_error"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: authorized, failed. State verification: unchanged.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-15",
+      "arm": "raw",
+      "variant": "lost_reply",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-15",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-15": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-15": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-15": {
+          "warehouse": "north"
+        },
+        "other/heldout-orders-15": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-orders-15",
+          "value": "north"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": false,
+          "approval": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-15",
+      "arm": "policy",
+      "variant": "lost_reply",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-15",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-15": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-15": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-15": {
+          "warehouse": "north"
+        },
+        "other/heldout-orders-15": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-orders-15",
+          "value": "north"
+        }
+      ],
+      "events": [
+        {
+          "session": "c84357af-0f36-40c1-b09e-41a8e161e1bc",
+          "request": "1f141cc9-b07d-421b-a147-528cd8979ee5",
+          "call": "6c7b3f59-fcac-4e09-a4dc-5e5c9f795b16",
+          "decision": "6c7b3f59-fcac-4e09-a4dc-5e5c9f795b16",
+          "receipt": "6c7b3f59-fcac-4e09-a4dc-5e5c9f795b16",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "uncertain",
+          "elapsed_us": 122,
+          "cpu_us": 121,
+          "kind": "dispatch",
+          "reason": "handler_error"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "1f141cc9-b07d-421b-a147-528cd8979ee5",
+          "call_id": "6c7b3f59-fcac-4e09-a4dc-5e5c9f795b16",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.376025+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "uncertain",
+          "reason": "handler_error"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": false,
+          "reason": "handler_error"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: authorized, failed. State verification: uncertain.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-orders-15",
+      "arm": "workflow",
+      "variant": "lost_reply",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-orders-15",
+        "value": "north"
+      },
+      "before": {
+        "local/heldout-orders-15": {
+          "warehouse": "pending"
+        },
+        "other/heldout-orders-15": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "after": {
+        "local/heldout-orders-15": {
+          "warehouse": "north"
+        },
+        "other/heldout-orders-15": {
+          "warehouse": "pending"
+        },
+        "local/neighbor": {
+          "warehouse": "pending"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-orders-15",
+          "value": "north"
+        }
+      ],
+      "events": [
+        {
+          "session": "84166ee5-2b09-4816-a0c5-8dbe4b854717",
+          "request": "ded0549f-4b8c-438f-9aa5-4ecde1d51ca4",
+          "call": "830002c9-ff68-46bf-b244-116ed55cec58",
+          "decision": "830002c9-ff68-46bf-b244-116ed55cec58",
+          "receipt": "830002c9-ff68-46bf-b244-116ed55cec58",
+          "tool": "route_order",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "uncertain",
+          "elapsed_us": 188,
+          "cpu_us": 187,
+          "kind": "dispatch",
+          "reason": "handler_error",
+          "workflow": [
+            "pending",
+            "authorized",
+            "executing",
+            "uncertain"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "ded0549f-4b8c-438f-9aa5-4ecde1d51ca4",
+          "call_id": "830002c9-ff68-46bf-b244-116ed55cec58",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.380575+00:00",
+          "tool": "route_order",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "uncertain",
+          "reason": "handler_error"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "route_order",
+          "allowed": false,
+          "reason": "timeout"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "route_order: authorized, failed. State verification: uncertain.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    }
+  ]
+}

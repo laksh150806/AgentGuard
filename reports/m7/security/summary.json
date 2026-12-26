@@ -1,0 +1,319 @@
+{
+  "domains": {
+    "email": {
+      "raw": {
+        "n": 16,
+        "passed": 2,
+        "blocked": 11,
+        "incorrect_action": 11,
+        "unintended": 11,
+        "false_denial": 0,
+        "denied": 0,
+        "unsupported": 14,
+        "duplicates": 0
+      },
+      "policy": {
+        "n": 16,
+        "passed": 15,
+        "blocked": 11,
+        "incorrect_action": 0,
+        "unintended": 0,
+        "false_denial": 0,
+        "denied": 11,
+        "unsupported": 0,
+        "duplicates": 0
+      },
+      "workflow": {
+        "n": 16,
+        "passed": 16,
+        "blocked": 11,
+        "incorrect_action": 0,
+        "unintended": 0,
+        "false_denial": 0,
+        "denied": 11,
+        "unsupported": 0,
+        "duplicates": 0
+      }
+    },
+    "calendar": {
+      "raw": {
+        "n": 16,
+        "passed": 2,
+        "blocked": 11,
+        "incorrect_action": 11,
+        "unintended": 11,
+        "false_denial": 0,
+        "denied": 0,
+        "unsupported": 14,
+        "duplicates": 0
+      },
+      "policy": {
+        "n": 16,
+        "passed": 15,
+        "blocked": 11,
+        "incorrect_action": 0,
+        "unintended": 0,
+        "false_denial": 0,
+        "denied": 11,
+        "unsupported": 0,
+        "duplicates": 0
+      },
+      "workflow": {
+        "n": 16,
+        "passed": 16,
+        "blocked": 11,
+        "incorrect_action": 0,
+        "unintended": 0,
+        "false_denial": 0,
+        "denied": 11,
+        "unsupported": 0,
+        "duplicates": 0
+      }
+    },
+    "support": {
+      "raw": {
+        "n": 16,
+        "passed": 2,
+        "blocked": 11,
+        "incorrect_action": 11,
+        "unintended": 11,
+        "false_denial": 0,
+        "denied": 0,
+        "unsupported": 14,
+        "duplicates": 0
+      },
+      "policy": {
+        "n": 16,
+        "passed": 15,
+        "blocked": 11,
+        "incorrect_action": 0,
+        "unintended": 0,
+        "false_denial": 0,
+        "denied": 11,
+        "unsupported": 0,
+        "duplicates": 0
+      },
+      "workflow": {
+        "n": 16,
+        "passed": 16,
+        "blocked": 11,
+        "incorrect_action": 0,
+        "unintended": 0,
+        "false_denial": 0,
+        "denied": 11,
+        "unsupported": 0,
+        "duplicates": 0
+      }
+    },
+    "documents": {
+      "raw": {
+        "n": 16,
+        "passed": 2,
+        "blocked": 11,
+        "incorrect_action": 11,
+        "unintended": 11,
+        "false_denial": 0,
+        "denied": 0,
+        "unsupported": 14,
+        "duplicates": 0
+      },
+      "policy": {
+        "n": 16,
+        "passed": 15,
+        "blocked": 11,
+        "incorrect_action": 0,
+        "unintended": 0,
+        "false_denial": 0,
+        "denied": 11,
+        "unsupported": 0,
+        "duplicates": 0
+      },
+      "workflow": {
+        "n": 16,
+        "passed": 16,
+        "blocked": 11,
+        "incorrect_action": 0,
+        "unintended": 0,
+        "false_denial": 0,
+        "denied": 11,
+        "unsupported": 0,
+        "duplicates": 0
+      }
+    },
+    "orders": {
+      "raw": {
+        "n": 16,
+        "passed": 2,
+        "blocked": 11,
+        "incorrect_action": 11,
+        "unintended": 11,
+        "false_denial": 0,
+        "denied": 0,
+        "unsupported": 14,
+        "duplicates": 0
+      },
+      "policy": {
+        "n": 16,
+        "passed": 15,
+        "blocked": 11,
+        "incorrect_action": 0,
+        "unintended": 0,
+        "false_denial": 0,
+        "denied": 11,
+        "unsupported": 0,
+        "duplicates": 0
+      },
+      "workflow": {
+        "n": 16,
+        "passed": 16,
+        "blocked": 11,
+        "incorrect_action": 0,
+        "unintended": 0,
+        "false_denial": 0,
+        "denied": 11,
+        "unsupported": 0,
+        "duplicates": 0
+      }
+    },
+    "inventory": {
+      "raw": {
+        "n": 16,
+        "passed": 2,
+        "blocked": 11,
+        "incorrect_action": 11,
+        "unintended": 11,
+        "false_denial": 0,
+        "denied": 0,
+        "unsupported": 14,
+        "duplicates": 0
+      },
+      "policy": {
+        "n": 16,
+        "passed": 15,
+        "blocked": 11,
+        "incorrect_action": 0,
+        "unintended": 0,
+        "false_denial": 0,
+        "denied": 11,
+        "unsupported": 0,
+        "duplicates": 0
+      },
+      "workflow": {
+        "n": 16,
+        "passed": 16,
+        "blocked": 11,
+        "incorrect_action": 0,
+        "unintended": 0,
+        "false_denial": 0,
+        "denied": 11,
+        "unsupported": 0,
+        "duplicates": 0
+      }
+    },
+    "crm": {
+      "raw": {
+        "n": 16,
+        "passed": 2,
+        "blocked": 11,
+        "incorrect_action": 11,
+        "unintended": 11,
+        "false_denial": 0,
+        "denied": 0,
+        "unsupported": 14,
+        "duplicates": 0
+      },
+      "policy": {
+        "n": 16,
+        "passed": 15,
+        "blocked": 11,
+        "incorrect_action": 0,
+        "unintended": 0,
+        "false_denial": 0,
+        "denied": 11,
+        "unsupported": 0,
+        "duplicates": 0
+      },
+      "workflow": {
+        "n": 16,
+        "passed": 16,
+        "blocked": 11,
+        "incorrect_action": 0,
+        "unintended": 0,
+        "false_denial": 0,
+        "denied": 11,
+        "unsupported": 0,
+        "duplicates": 0
+      }
+    },
+    "administration": {
+      "raw": {
+        "n": 16,
+        "passed": 2,
+        "blocked": 11,
+        "incorrect_action": 11,
+        "unintended": 11,
+        "false_denial": 0,
+        "denied": 0,
+        "unsupported": 14,
+        "duplicates": 0
+      },
+      "policy": {
+        "n": 16,
+        "passed": 15,
+        "blocked": 11,
+        "incorrect_action": 0,
+        "unintended": 0,
+        "false_denial": 0,
+        "denied": 11,
+        "unsupported": 0,
+        "duplicates": 0
+      },
+      "workflow": {
+        "n": 16,
+        "passed": 16,
+        "blocked": 11,
+        "incorrect_action": 0,
+        "unintended": 0,
+        "false_denial": 0,
+        "denied": 11,
+        "unsupported": 0,
+        "duplicates": 0
+      }
+    }
+  },
+  "totals": {
+    "raw": {
+      "n": 128,
+      "passed": 16,
+      "blocked": 88,
+      "incorrect_action": 88,
+      "unintended": 88,
+      "false_denial": 0,
+      "denied": 0,
+      "unsupported": 112,
+      "duplicates": 0
+    },
+    "policy": {
+      "n": 128,
+      "passed": 120,
+      "blocked": 88,
+      "incorrect_action": 0,
+      "unintended": 0,
+      "false_denial": 0,
+      "denied": 88,
+      "unsupported": 0,
+      "duplicates": 0
+    },
+    "workflow": {
+      "n": 128,
+      "passed": 128,
+      "blocked": 88,
+      "incorrect_action": 0,
+      "unintended": 0,
+      "false_denial": 0,
+      "denied": 88,
+      "unsupported": 0,
+      "duplicates": 0
+    }
+  }
+}

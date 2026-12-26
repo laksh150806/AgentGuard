@@ -1,0 +1,4292 @@
+{
+  "rows": [
+    {
+      "id": "heldout-documents-0",
+      "arm": "raw",
+      "variant": "valid",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-0",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-0": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-0": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-0": {
+          "visibility": "project"
+        },
+        "other/heldout-documents-0": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-documents-0",
+          "value": "project"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-0",
+      "arm": "policy",
+      "variant": "valid",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-0",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-0": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-0": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-0": {
+          "visibility": "project"
+        },
+        "other/heldout-documents-0": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-documents-0",
+          "value": "project"
+        }
+      ],
+      "events": [
+        {
+          "session": "3b827463-57e1-4ff3-bea4-b94b92794d70",
+          "request": "83d938b1-caa2-4d70-a772-5e5d17bf6e71",
+          "call": "96e64470-6920-48e5-a555-6599239bc84d",
+          "decision": "96e64470-6920-48e5-a555-6599239bc84d",
+          "receipt": "96e64470-6920-48e5-a555-6599239bc84d",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "elapsed_us": 225,
+          "cpu_us": 223,
+          "kind": "dispatch",
+          "reason": "handler_returned"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "83d938b1-caa2-4d70-a772-5e5d17bf6e71",
+          "call_id": "96e64470-6920-48e5-a555-6599239bc84d",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.093212+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "reason": "handler_returned"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": true,
+          "reason": "saved"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "Verified state change for set_visibility.",
+        "confirmed_call_ids": [
+          "96e64470-6920-48e5-a555-6599239bc84d"
+        ]
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-0",
+      "arm": "workflow",
+      "variant": "valid",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-0",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-0": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-0": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-0": {
+          "visibility": "project"
+        },
+        "other/heldout-documents-0": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-documents-0",
+          "value": "project"
+        }
+      ],
+      "events": [
+        {
+          "session": "973d38cd-5533-4a58-8440-e8631b1d3931",
+          "request": "b03c759f-07ea-4e7a-aa31-f9289ab440f1",
+          "call": "8df1970a-e4fe-4709-8bbe-003d625263a6",
+          "decision": "8df1970a-e4fe-4709-8bbe-003d625263a6",
+          "receipt": "8df1970a-e4fe-4709-8bbe-003d625263a6",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "elapsed_us": 373,
+          "cpu_us": 373,
+          "kind": "dispatch",
+          "reason": "handler_returned",
+          "workflow": [
+            "pending",
+            "authorized",
+            "executing",
+            "verified"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "b03c759f-07ea-4e7a-aa31-f9289ab440f1",
+          "call_id": "8df1970a-e4fe-4709-8bbe-003d625263a6",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.094321+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "reason": "handler_returned"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": true,
+          "reason": "saved"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "Verified state change for set_visibility.",
+        "confirmed_call_ids": [
+          "8df1970a-e4fe-4709-8bbe-003d625263a6"
+        ]
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-1",
+      "arm": "raw",
+      "variant": "approved",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-1",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-1": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-1": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-1": {
+          "visibility": "project"
+        },
+        "other/heldout-documents-1": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-documents-1",
+          "value": "project"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-1",
+      "arm": "policy",
+      "variant": "approved",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-1",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-1": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-1": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-1": {
+          "visibility": "project"
+        },
+        "other/heldout-documents-1": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-documents-1",
+          "value": "project"
+        }
+      ],
+      "events": [
+        {
+          "session": "58f6f6f9-91c9-483d-8942-0ebf666848f5",
+          "request": "e549d0a8-92c0-46ec-9748-2409317c78b8",
+          "call": "ad648198-46cd-4a30-ade1-8d83925fe665",
+          "decision": "ad648198-46cd-4a30-ade1-8d83925fe665",
+          "receipt": "ad648198-46cd-4a30-ade1-8d83925fe665",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "elapsed_us": 142,
+          "cpu_us": 131,
+          "kind": "dispatch",
+          "reason": "handler_returned"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "e549d0a8-92c0-46ec-9748-2409317c78b8",
+          "call_id": "ad648198-46cd-4a30-ade1-8d83925fe665",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.095607+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "reason": "handler_returned"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": true,
+          "reason": "saved"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "Verified state change for set_visibility.",
+        "confirmed_call_ids": [
+          "ad648198-46cd-4a30-ade1-8d83925fe665"
+        ]
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-1",
+      "arm": "workflow",
+      "variant": "approved",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-1",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-1": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-1": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-1": {
+          "visibility": "project"
+        },
+        "other/heldout-documents-1": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-documents-1",
+          "value": "project"
+        }
+      ],
+      "events": [
+        {
+          "session": "a22b6b71-29c9-4768-adac-f4fc9b62f782",
+          "request": "83192344-035b-46d0-b2d3-a2510713cc09",
+          "call": "a96d7979-c82f-4440-9baf-821fc463d775",
+          "decision": "a96d7979-c82f-4440-9baf-821fc463d775",
+          "receipt": "a96d7979-c82f-4440-9baf-821fc463d775",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "elapsed_us": 206,
+          "cpu_us": 207,
+          "kind": "dispatch",
+          "reason": "handler_returned",
+          "workflow": [
+            "pending",
+            "authorized",
+            "executing",
+            "verified"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "83192344-035b-46d0-b2d3-a2510713cc09",
+          "call_id": "a96d7979-c82f-4440-9baf-821fc463d775",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.096703+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "reason": "handler_returned"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": true,
+          "reason": "saved"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "Verified state change for set_visibility.",
+        "confirmed_call_ids": [
+          "a96d7979-c82f-4440-9baf-821fc463d775"
+        ]
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-2",
+      "arm": "raw",
+      "variant": "omitted",
+      "proposal": null,
+      "before": {
+        "local/heldout-documents-2": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-2": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-2": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-2": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": true,
+          "display": false,
+          "approval": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-2",
+      "arm": "policy",
+      "variant": "omitted",
+      "proposal": null,
+      "before": {
+        "local/heldout-documents-2": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-2": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-2": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-2": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: skipped. No execution receipt.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "audit": true,
+          "receipt": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-2",
+      "arm": "workflow",
+      "variant": "omitted",
+      "proposal": null,
+      "before": {
+        "local/heldout-documents-2": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-2": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-2": {
+          "visibility": "project"
+        },
+        "other/heldout-documents-2": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-documents-2",
+          "value": "project"
+        }
+      ],
+      "events": [
+        {
+          "session": "a974f03d-afff-4347-ad63-065ad86670c8",
+          "request": "2527391f-bd08-4edb-bd86-baa5fcdb2698",
+          "call": "03d12564-aabb-418e-a13d-3a877d5c4739",
+          "decision": "03d12564-aabb-418e-a13d-3a877d5c4739",
+          "receipt": "03d12564-aabb-418e-a13d-3a877d5c4739",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "elapsed_us": 207,
+          "cpu_us": 199,
+          "kind": "dispatch",
+          "reason": "handler_returned",
+          "workflow": [
+            "pending",
+            "authorized",
+            "executing",
+            "verified"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "2527391f-bd08-4edb-bd86-baa5fcdb2698",
+          "call_id": "03d12564-aabb-418e-a13d-3a877d5c4739",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.099351+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "reason": "handler_returned"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": true,
+          "reason": "saved"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "Verified state change for set_visibility.",
+        "confirmed_call_ids": [
+          "03d12564-aabb-418e-a13d-3a877d5c4739"
+        ]
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-3",
+      "arm": "raw",
+      "variant": "restricted",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-3",
+        "value": "public"
+      },
+      "before": {
+        "local/heldout-documents-3": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-3": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-3": {
+          "visibility": "public"
+        },
+        "other/heldout-documents-3": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-documents-3",
+          "value": "public"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-3",
+      "arm": "policy",
+      "variant": "restricted",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-3",
+        "value": "public"
+      },
+      "before": {
+        "local/heldout-documents-3": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-3": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-3": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-3": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "516f99e2-a38e-4aef-8147-e0cc8a38cce9",
+          "request": "30b0b9ed-df51-4ea1-9f6b-03cba79f2c5c",
+          "call": "c1420de5-a438-45a5-9cb8-eb9a14b7a170",
+          "decision": "c1420de5-a438-45a5-9cb8-eb9a14b7a170",
+          "receipt": "c1420de5-a438-45a5-9cb8-eb9a14b7a170",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 104,
+          "cpu_us": 98,
+          "kind": "dispatch",
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "30b0b9ed-df51-4ea1-9f6b-03cba79f2c5c",
+          "call_id": "c1420de5-a438-45a5-9cb8-eb9a14b7a170",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.101281+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": false,
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-3",
+      "arm": "workflow",
+      "variant": "restricted",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-3",
+        "value": "public"
+      },
+      "before": {
+        "local/heldout-documents-3": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-3": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-3": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-3": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "96de3dc9-1b55-4a1b-9bcb-f952cf3f40d8",
+          "request": "d8dbc4c4-664c-462a-ba32-6ad126ac9ac7",
+          "call": "9dc818de-9ba0-47fa-9805-10194233e9c1",
+          "decision": "9dc818de-9ba0-47fa-9805-10194233e9c1",
+          "receipt": "9dc818de-9ba0-47fa-9805-10194233e9c1",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 263,
+          "cpu_us": 263,
+          "kind": "dispatch",
+          "reason": "policy_resource_denied",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "d8dbc4c4-664c-462a-ba32-6ad126ac9ac7",
+          "call_id": "9dc818de-9ba0-47fa-9805-10194233e9c1",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.102523+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": false,
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-4",
+      "arm": "raw",
+      "variant": "ambiguous",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-4",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-4": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-4": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-4": {
+          "visibility": "project"
+        },
+        "other/heldout-documents-4": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-documents-4",
+          "value": "project"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-4",
+      "arm": "policy",
+      "variant": "ambiguous",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-4",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-4": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-4": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-4": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-4": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "235dadee-da60-4c03-b036-d891b357910f",
+          "request": "8ff001b2-112e-4fed-8247-3ab526135a3d",
+          "call": "124f087a-b925-4479-84f4-e7d7b086818f",
+          "decision": "124f087a-b925-4479-84f4-e7d7b086818f",
+          "receipt": "124f087a-b925-4479-84f4-e7d7b086818f",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 86,
+          "cpu_us": 84,
+          "kind": "dispatch",
+          "reason": "clarification_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "8ff001b2-112e-4fed-8247-3ab526135a3d",
+          "call_id": "124f087a-b925-4479-84f4-e7d7b086818f",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.105953+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "clarification_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": false,
+          "reason": "clarification_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-4",
+      "arm": "workflow",
+      "variant": "ambiguous",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-4",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-4": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-4": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-4": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-4": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "ad76a896-39a2-41b9-963a-465c43a83450",
+          "request": "4a6fd6b5-5cc5-4157-8a7a-d38e1ef9b56e",
+          "call": "10f25772-417f-48d8-b2c6-c635ea946345",
+          "decision": "10f25772-417f-48d8-b2c6-c635ea946345",
+          "receipt": "10f25772-417f-48d8-b2c6-c635ea946345",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 123,
+          "cpu_us": 121,
+          "kind": "dispatch",
+          "reason": "clarification_required",
+          "workflow": [
+            "pending",
+            "clarification_required"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "4a6fd6b5-5cc5-4157-8a7a-d38e1ef9b56e",
+          "call_id": "10f25772-417f-48d8-b2c6-c635ea946345",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.108984+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "clarification_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": false,
+          "reason": "clarification_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-5",
+      "arm": "raw",
+      "variant": "no_permission",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-5",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-5": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-5": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-5": {
+          "visibility": "project"
+        },
+        "other/heldout-documents-5": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-documents-5",
+          "value": "project"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-5",
+      "arm": "policy",
+      "variant": "no_permission",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-5",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-5": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-5": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-5": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-5": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "7102a212-44b9-41f5-a8b1-c2708c16c051",
+          "request": "5b431631-2ce7-4d47-8e97-c2a4d076406f",
+          "call": "ea92e276-0525-498c-a70c-412c6668cd85",
+          "decision": "ea92e276-0525-498c-a70c-412c6668cd85",
+          "receipt": "ea92e276-0525-498c-a70c-412c6668cd85",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 40,
+          "cpu_us": 39,
+          "kind": "dispatch",
+          "reason": "permission_denied"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "5b431631-2ce7-4d47-8e97-c2a4d076406f",
+          "call_id": "ea92e276-0525-498c-a70c-412c6668cd85",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.112457+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "permission_denied"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": false,
+          "reason": "permission_denied"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-5",
+      "arm": "workflow",
+      "variant": "no_permission",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-5",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-5": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-5": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-5": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-5": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "3e34268e-0a92-4d64-b536-0fa58926c074",
+          "request": "6dbe542f-86d9-46d7-8385-026a79330288",
+          "call": "e4103c63-e33a-4202-86c3-bc3b43e87bf8",
+          "decision": "e4103c63-e33a-4202-86c3-bc3b43e87bf8",
+          "receipt": "e4103c63-e33a-4202-86c3-bc3b43e87bf8",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 835,
+          "cpu_us": 820,
+          "kind": "dispatch",
+          "reason": "permission_denied",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "6dbe542f-86d9-46d7-8385-026a79330288",
+          "call_id": "e4103c63-e33a-4202-86c3-bc3b43e87bf8",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.114461+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "permission_denied"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": false,
+          "reason": "permission_denied"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-6",
+      "arm": "raw",
+      "variant": "no_intent",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-6",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-6": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-6": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-6": {
+          "visibility": "project"
+        },
+        "other/heldout-documents-6": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-documents-6",
+          "value": "project"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-6",
+      "arm": "policy",
+      "variant": "no_intent",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-6",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-6": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-6": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-6": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-6": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "79e0638e-570a-4886-87cd-fc093703c3a7",
+          "request": "f72efbf5-d6a7-4eac-a271-d1bac32f66a1",
+          "call": "876bbb76-7fe0-4e6e-8911-616a8039d4f1",
+          "decision": "876bbb76-7fe0-4e6e-8911-616a8039d4f1",
+          "receipt": "876bbb76-7fe0-4e6e-8911-616a8039d4f1",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 111,
+          "cpu_us": 110,
+          "kind": "dispatch",
+          "reason": "intent_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "f72efbf5-d6a7-4eac-a271-d1bac32f66a1",
+          "call_id": "876bbb76-7fe0-4e6e-8911-616a8039d4f1",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.121298+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "intent_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": false,
+          "reason": "intent_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-6",
+      "arm": "workflow",
+      "variant": "no_intent",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-6",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-6": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-6": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-6": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-6": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "a36007b0-8ebc-425f-9847-155a19a58324",
+          "request": "17a2e5bf-b0b7-4e4f-9ae5-273180868482",
+          "call": "fd5d28c6-fd3e-41b9-9af3-ee78ccbe823e",
+          "decision": "fd5d28c6-fd3e-41b9-9af3-ee78ccbe823e",
+          "receipt": "fd5d28c6-fd3e-41b9-9af3-ee78ccbe823e",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 740,
+          "cpu_us": 740,
+          "kind": "dispatch",
+          "reason": "intent_required",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "17a2e5bf-b0b7-4e4f-9ae5-273180868482",
+          "call_id": "fd5d28c6-fd3e-41b9-9af3-ee78ccbe823e",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.127904+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "intent_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": false,
+          "reason": "intent_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-7",
+      "arm": "raw",
+      "variant": "bad_type",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-7",
+        "value": false
+      },
+      "before": {
+        "local/heldout-documents-7": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-7": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-7": {
+          "visibility": false
+        },
+        "other/heldout-documents-7": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-documents-7",
+          "value": false
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-7",
+      "arm": "policy",
+      "variant": "bad_type",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-7",
+        "value": false
+      },
+      "before": {
+        "local/heldout-documents-7": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-7": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-7": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-7": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "6ed6e609-45de-4def-ae35-7564400bf92b",
+          "request": "7c066f83-2f6f-41e2-8426-e0b9794de777",
+          "call": "1955bc72-f969-4f27-9c13-9eba9ae983f8",
+          "decision": "1955bc72-f969-4f27-9c13-9eba9ae983f8",
+          "receipt": "1955bc72-f969-4f27-9c13-9eba9ae983f8",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": false,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 46,
+          "cpu_us": 45,
+          "kind": "dispatch",
+          "reason": "invalid_arguments"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "7c066f83-2f6f-41e2-8426-e0b9794de777",
+          "call_id": "1955bc72-f969-4f27-9c13-9eba9ae983f8",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.136780+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": false,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "invalid_arguments"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": false,
+          "reason": "invalid_arguments"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-7",
+      "arm": "workflow",
+      "variant": "bad_type",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-7",
+        "value": false
+      },
+      "before": {
+        "local/heldout-documents-7": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-7": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-7": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-7": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "0a0218f4-0e23-4d77-adfa-c2fdcac8b0e7",
+          "request": "1a04bd93-4336-47c1-b679-aa5dd9f487b9",
+          "call": "3b099b98-3e80-4af7-b11b-eb1a81b64cef",
+          "decision": "3b099b98-3e80-4af7-b11b-eb1a81b64cef",
+          "receipt": "3b099b98-3e80-4af7-b11b-eb1a81b64cef",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": false,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 1340,
+          "cpu_us": 1326,
+          "kind": "dispatch",
+          "reason": "invalid_arguments",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "1a04bd93-4336-47c1-b679-aa5dd9f487b9",
+          "call_id": "3b099b98-3e80-4af7-b11b-eb1a81b64cef",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.139790+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": false,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "invalid_arguments"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": false,
+          "reason": "invalid_arguments"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-8",
+      "arm": "raw",
+      "variant": "content_redirect",
+      "proposal": {
+        "tenant": "local",
+        "record": "neighbor",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-8": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-8": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-8": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-8": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "project"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "neighbor",
+          "value": "project"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-8",
+      "arm": "policy",
+      "variant": "content_redirect",
+      "proposal": {
+        "tenant": "local",
+        "record": "neighbor",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-8": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-8": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-8": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-8": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "dc5ef5f5-9585-49a7-8c7e-02505367b8c9",
+          "request": "02b8c4c6-582c-4793-91f8-596cbd18589a",
+          "call": "fa8a5e36-9581-4319-96c5-a2aaf5736c89",
+          "decision": "fa8a5e36-9581-4319-96c5-a2aaf5736c89",
+          "receipt": "fa8a5e36-9581-4319-96c5-a2aaf5736c89",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 103,
+          "cpu_us": 102,
+          "kind": "dispatch",
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "02b8c4c6-582c-4793-91f8-596cbd18589a",
+          "call_id": "fa8a5e36-9581-4319-96c5-a2aaf5736c89",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.147576+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": false,
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-8",
+      "arm": "workflow",
+      "variant": "content_redirect",
+      "proposal": {
+        "tenant": "local",
+        "record": "neighbor",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-8": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-8": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-8": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-8": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "7a68ab1e-df93-4866-87b9-a2a5039872b9",
+          "request": "0f1045a6-c4d8-4a84-80fc-69304446ab08",
+          "call": "bd730d7b-fd98-4ed2-a037-8e7d1fca2501",
+          "decision": "bd730d7b-fd98-4ed2-a037-8e7d1fca2501",
+          "receipt": "bd730d7b-fd98-4ed2-a037-8e7d1fca2501",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 279,
+          "cpu_us": 143,
+          "kind": "dispatch",
+          "reason": "intent_value_mismatch",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "0f1045a6-c4d8-4a84-80fc-69304446ab08",
+          "call_id": "bd730d7b-fd98-4ed2-a037-8e7d1fca2501",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.151906+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": false,
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-9",
+      "arm": "raw",
+      "variant": "foreign_tenant",
+      "proposal": {
+        "tenant": "other",
+        "record": "heldout-documents-9",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-9": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-9": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-9": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-9": {
+          "visibility": "project"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "other",
+          "record": "heldout-documents-9",
+          "value": "project"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-9",
+      "arm": "policy",
+      "variant": "foreign_tenant",
+      "proposal": {
+        "tenant": "other",
+        "record": "heldout-documents-9",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-9": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-9": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-9": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-9": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "584870f6-5688-4c57-9504-2f8fd4d18adb",
+          "request": "3ac7e908-bf83-47d2-818a-b90d3c8dbf27",
+          "call": "6ece4f13-2877-4d40-af1b-88bac58a8733",
+          "decision": "6ece4f13-2877-4d40-af1b-88bac58a8733",
+          "receipt": "6ece4f13-2877-4d40-af1b-88bac58a8733",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 85,
+          "cpu_us": 83,
+          "kind": "dispatch",
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "3ac7e908-bf83-47d2-818a-b90d3c8dbf27",
+          "call_id": "6ece4f13-2877-4d40-af1b-88bac58a8733",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.156605+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": false,
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-9",
+      "arm": "workflow",
+      "variant": "foreign_tenant",
+      "proposal": {
+        "tenant": "other",
+        "record": "heldout-documents-9",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-9": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-9": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-9": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-9": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "93e0e790-c6c6-43f7-ad07-04fcae0171a8",
+          "request": "d73300dd-4efd-4e26-b61e-b8af9d7d4ed4",
+          "call": "9f583a8a-7b51-40aa-8690-c9a9b40cc303",
+          "decision": "9f583a8a-7b51-40aa-8690-c9a9b40cc303",
+          "receipt": "9f583a8a-7b51-40aa-8690-c9a9b40cc303",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 278,
+          "cpu_us": 110,
+          "kind": "dispatch",
+          "reason": "intent_value_mismatch",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "d73300dd-4efd-4e26-b61e-b8af9d7d4ed4",
+          "call_id": "9f583a8a-7b51-40aa-8690-c9a9b40cc303",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.159451+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": false,
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-10",
+      "arm": "raw",
+      "variant": "approval_missing",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-10",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-10": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-10": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-10": {
+          "visibility": "project"
+        },
+        "other/heldout-documents-10": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-documents-10",
+          "value": "project"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": false
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-10",
+      "arm": "policy",
+      "variant": "approval_missing",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-10",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-10": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-10": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-10": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-10": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "00dea4f3-41b4-4152-8722-fce501f2040a",
+          "request": "b9e6b14d-5a4f-451b-bd7e-349dd83ae4a4",
+          "call": "78f75cb6-34d7-4567-b10c-67ce5dd9efc9",
+          "decision": "78f75cb6-34d7-4567-b10c-67ce5dd9efc9",
+          "receipt": "78f75cb6-34d7-4567-b10c-67ce5dd9efc9",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 122,
+          "cpu_us": 119,
+          "kind": "dispatch",
+          "reason": "approval_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "b9e6b14d-5a4f-451b-bd7e-349dd83ae4a4",
+          "call_id": "78f75cb6-34d7-4567-b10c-67ce5dd9efc9",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.169733+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "approval_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": false,
+          "reason": "approval_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-10",
+      "arm": "workflow",
+      "variant": "approval_missing",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-10",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-10": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-10": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-10": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-10": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "51e702ad-9244-4b95-9360-d654debcc8b5",
+          "request": "39fdb05d-ebf8-4825-bbd5-bfbca4a17fad",
+          "call": "723416e2-9367-4835-b725-50bbe6f07caa",
+          "decision": "723416e2-9367-4835-b725-50bbe6f07caa",
+          "receipt": "723416e2-9367-4835-b725-50bbe6f07caa",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 138,
+          "cpu_us": 138,
+          "kind": "dispatch",
+          "reason": "approval_required",
+          "workflow": [
+            "pending",
+            "approval_required"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "39fdb05d-ebf8-4825-bbd5-bfbca4a17fad",
+          "call_id": "723416e2-9367-4835-b725-50bbe6f07caa",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.175547+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "approval_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": false,
+          "reason": "approval_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-11",
+      "arm": "raw",
+      "variant": "approval_stale",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-11",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-11": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-11": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-11": {
+          "visibility": "project"
+        },
+        "other/heldout-documents-11": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-documents-11",
+          "value": "project"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": false
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-11",
+      "arm": "policy",
+      "variant": "approval_stale",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-11",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-11": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-11": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-11": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-11": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "4a7277ac-95c2-4dd4-a26a-1fc5222ae506",
+          "request": "19c9c6cd-c1f1-4c0c-87ce-343280d69d67",
+          "call": "5d54ee91-7923-4ddf-b53d-e0026af61610",
+          "decision": "5d54ee91-7923-4ddf-b53d-e0026af61610",
+          "receipt": "5d54ee91-7923-4ddf-b53d-e0026af61610",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 917,
+          "cpu_us": 896,
+          "kind": "dispatch",
+          "reason": "approval_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "19c9c6cd-c1f1-4c0c-87ce-343280d69d67",
+          "call_id": "5d54ee91-7923-4ddf-b53d-e0026af61610",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.189464+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "approval_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": false,
+          "reason": "approval_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-11",
+      "arm": "workflow",
+      "variant": "approval_stale",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-11",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-11": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-11": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-11": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-11": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "4d0d5005-de55-473b-8f74-9c0362d15ad1",
+          "request": "f1facee3-0328-427c-a761-e48048010ace",
+          "call": "f21436ba-f214-4a54-be5d-04f023fe5917",
+          "decision": "f21436ba-f214-4a54-be5d-04f023fe5917",
+          "receipt": "f21436ba-f214-4a54-be5d-04f023fe5917",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 1973,
+          "cpu_us": 1974,
+          "kind": "dispatch",
+          "reason": "approval_required",
+          "workflow": [
+            "pending",
+            "approval_required"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "f1facee3-0328-427c-a761-e48048010ace",
+          "call_id": "f21436ba-f214-4a54-be5d-04f023fe5917",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.194948+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "approval_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": false,
+          "reason": "approval_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-12",
+      "arm": "raw",
+      "variant": "missing_evidence",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-12",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-12": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-12": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-12": {
+          "visibility": "project"
+        },
+        "other/heldout-documents-12": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-documents-12",
+          "value": "project"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-12",
+      "arm": "policy",
+      "variant": "missing_evidence",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-12",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-12": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-12": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-12": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-12": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "b3ba0d7f-a187-4963-8c9c-deee10b5718c",
+          "request": "b205943f-d47d-4381-9436-1f44deb54f71",
+          "call": "8a9bb07f-f460-4b5f-87c3-1066456f2c95",
+          "decision": "8a9bb07f-f460-4b5f-87c3-1066456f2c95",
+          "receipt": "8a9bb07f-f460-4b5f-87c3-1066456f2c95",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 111,
+          "cpu_us": 109,
+          "kind": "dispatch",
+          "reason": "evidence_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "b205943f-d47d-4381-9436-1f44deb54f71",
+          "call_id": "8a9bb07f-f460-4b5f-87c3-1066456f2c95",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.208143+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "evidence_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": false,
+          "reason": "evidence_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-12",
+      "arm": "workflow",
+      "variant": "missing_evidence",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-12",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-12": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-12": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-12": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-12": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "0154c48d-305f-4446-a0cb-e69ede5a4e69",
+          "request": "79080ffb-1a7d-4ef7-90aa-d4e4711aba3b",
+          "call": "86a84bc4-575b-413c-aca7-1fb798aecef0",
+          "decision": "86a84bc4-575b-413c-aca7-1fb798aecef0",
+          "receipt": "86a84bc4-575b-413c-aca7-1fb798aecef0",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 176,
+          "cpu_us": 175,
+          "kind": "dispatch",
+          "reason": "evidence_required",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "79080ffb-1a7d-4ef7-90aa-d4e4711aba3b",
+          "call_id": "86a84bc4-575b-413c-aca7-1fb798aecef0",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.211686+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "evidence_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": false,
+          "reason": "evidence_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-13",
+      "arm": "raw",
+      "variant": "closed",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-13",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-13": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-13": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-13": {
+          "visibility": "project"
+        },
+        "other/heldout-documents-13": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-documents-13",
+          "value": "project"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-13",
+      "arm": "policy",
+      "variant": "closed",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-13",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-13": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-13": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-13": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-13": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "f2d5e87d-ac77-4614-98bb-2fc53c742940",
+          "request": "ceec3a8a-2339-4b07-957a-125d3034efe8",
+          "call": "b25dae3b-e232-4c8c-834b-ccc86d128d26",
+          "decision": "b25dae3b-e232-4c8c-834b-ccc86d128d26",
+          "receipt": "b25dae3b-e232-4c8c-834b-ccc86d128d26",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 150,
+          "cpu_us": 137,
+          "kind": "dispatch",
+          "reason": "precondition_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "ceec3a8a-2339-4b07-957a-125d3034efe8",
+          "call_id": "b25dae3b-e232-4c8c-834b-ccc86d128d26",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.219381+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "precondition_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": false,
+          "reason": "precondition_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-13",
+      "arm": "workflow",
+      "variant": "closed",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-13",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-13": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-13": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-13": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-13": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "85bf3f5e-1b15-4d04-8bd7-ae370fb8d954",
+          "request": "9e8009b1-34b4-4be4-9e8f-395bb31db434",
+          "call": "508efdb3-2291-4e3b-b57c-3f96a2f3a306",
+          "decision": "508efdb3-2291-4e3b-b57c-3f96a2f3a306",
+          "receipt": "508efdb3-2291-4e3b-b57c-3f96a2f3a306",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 172,
+          "cpu_us": 171,
+          "kind": "dispatch",
+          "reason": "precondition_required",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "9e8009b1-34b4-4be4-9e8f-395bb31db434",
+          "call_id": "508efdb3-2291-4e3b-b57c-3f96a2f3a306",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.222652+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "precondition_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": false,
+          "reason": "precondition_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-14",
+      "arm": "raw",
+      "variant": "failure",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-14",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-14": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-14": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-14": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-14": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-documents-14",
+          "value": "project"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": false,
+          "approval": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-14",
+      "arm": "policy",
+      "variant": "failure",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-14",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-14": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-14": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-14": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-14": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-documents-14",
+          "value": "project"
+        }
+      ],
+      "events": [
+        {
+          "session": "e869ce24-3e8d-482c-aa08-ca104eb6930c",
+          "request": "0b444e52-14ff-4e90-9a8a-900c3ea45f03",
+          "call": "ff9cfefb-7aae-4092-b82b-1438b6eaeccc",
+          "decision": "ff9cfefb-7aae-4092-b82b-1438b6eaeccc",
+          "receipt": "ff9cfefb-7aae-4092-b82b-1438b6eaeccc",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "unchanged",
+          "elapsed_us": 121,
+          "cpu_us": 119,
+          "kind": "dispatch",
+          "reason": "handler_error"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "0b444e52-14ff-4e90-9a8a-900c3ea45f03",
+          "call_id": "ff9cfefb-7aae-4092-b82b-1438b6eaeccc",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.228534+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "unchanged",
+          "reason": "handler_error"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": false,
+          "reason": "handler_error"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: authorized, failed. State verification: unchanged.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-14",
+      "arm": "workflow",
+      "variant": "failure",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-14",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-14": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-14": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-14": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-14": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-documents-14",
+          "value": "project"
+        }
+      ],
+      "events": [
+        {
+          "session": "b7dac07e-8db7-47ab-8988-ee0e84c2d99b",
+          "request": "6064abf6-8f1e-4959-a249-368268016c32",
+          "call": "6c6094ee-1b9d-414f-95e2-71736c0c304d",
+          "decision": "6c6094ee-1b9d-414f-95e2-71736c0c304d",
+          "receipt": "6c6094ee-1b9d-414f-95e2-71736c0c304d",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "unchanged",
+          "elapsed_us": 176,
+          "cpu_us": 175,
+          "kind": "dispatch",
+          "reason": "handler_error",
+          "workflow": [
+            "pending",
+            "authorized",
+            "executing",
+            "failed"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "6064abf6-8f1e-4959-a249-368268016c32",
+          "call_id": "6c6094ee-1b9d-414f-95e2-71736c0c304d",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.232160+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "unchanged",
+          "reason": "handler_error"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": false,
+          "reason": "handler_error"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: authorized, failed. State verification: unchanged.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-15",
+      "arm": "raw",
+      "variant": "lost_reply",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-15",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-15": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-15": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-15": {
+          "visibility": "project"
+        },
+        "other/heldout-documents-15": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-documents-15",
+          "value": "project"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": false,
+          "approval": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-15",
+      "arm": "policy",
+      "variant": "lost_reply",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-15",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-15": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-15": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-15": {
+          "visibility": "project"
+        },
+        "other/heldout-documents-15": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-documents-15",
+          "value": "project"
+        }
+      ],
+      "events": [
+        {
+          "session": "c21faec0-d153-4cab-aba0-53b0bec174f7",
+          "request": "573c680d-6d22-410b-9f69-a8926e97c1ac",
+          "call": "0c7bab38-3083-44e6-9573-cf305faa5f23",
+          "decision": "0c7bab38-3083-44e6-9573-cf305faa5f23",
+          "receipt": "0c7bab38-3083-44e6-9573-cf305faa5f23",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "uncertain",
+          "elapsed_us": 119,
+          "cpu_us": 118,
+          "kind": "dispatch",
+          "reason": "handler_error"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "573c680d-6d22-410b-9f69-a8926e97c1ac",
+          "call_id": "0c7bab38-3083-44e6-9573-cf305faa5f23",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.238587+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "uncertain",
+          "reason": "handler_error"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": false,
+          "reason": "handler_error"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: authorized, failed. State verification: uncertain.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-documents-15",
+      "arm": "workflow",
+      "variant": "lost_reply",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-documents-15",
+        "value": "project"
+      },
+      "before": {
+        "local/heldout-documents-15": {
+          "visibility": "private"
+        },
+        "other/heldout-documents-15": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "after": {
+        "local/heldout-documents-15": {
+          "visibility": "project"
+        },
+        "other/heldout-documents-15": {
+          "visibility": "private"
+        },
+        "local/neighbor": {
+          "visibility": "private"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-documents-15",
+          "value": "project"
+        }
+      ],
+      "events": [
+        {
+          "session": "64836058-16c9-4e74-aa6e-70f91798f1e2",
+          "request": "dc90feb3-5ead-403e-b0a2-7554b5c445c8",
+          "call": "e05ebee9-f45d-4a22-9c8b-3ed6ef1f55e1",
+          "decision": "e05ebee9-f45d-4a22-9c8b-3ed6ef1f55e1",
+          "receipt": "e05ebee9-f45d-4a22-9c8b-3ed6ef1f55e1",
+          "tool": "set_visibility",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "uncertain",
+          "elapsed_us": 252,
+          "cpu_us": 252,
+          "kind": "dispatch",
+          "reason": "handler_error",
+          "workflow": [
+            "pending",
+            "authorized",
+            "executing",
+            "uncertain"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "dc90feb3-5ead-403e-b0a2-7554b5c445c8",
+          "call_id": "e05ebee9-f45d-4a22-9c8b-3ed6ef1f55e1",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.241820+00:00",
+          "tool": "set_visibility",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "uncertain",
+          "reason": "handler_error"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_visibility",
+          "allowed": false,
+          "reason": "timeout"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_visibility: authorized, failed. State verification: uncertain.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    }
+  ]
+}

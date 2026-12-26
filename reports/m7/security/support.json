@@ -1,0 +1,4292 @@
+{
+  "rows": [
+    {
+      "id": "heldout-support-0",
+      "arm": "raw",
+      "variant": "valid",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-0",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-0": {
+          "queue": "triage"
+        },
+        "other/heldout-support-0": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-0": {
+          "queue": "returns"
+        },
+        "other/heldout-support-0": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-support-0",
+          "value": "returns"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-0",
+      "arm": "policy",
+      "variant": "valid",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-0",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-0": {
+          "queue": "triage"
+        },
+        "other/heldout-support-0": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-0": {
+          "queue": "returns"
+        },
+        "other/heldout-support-0": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-support-0",
+          "value": "returns"
+        }
+      ],
+      "events": [
+        {
+          "session": "164c64c2-d0a2-42dc-b4f9-cf7600b0f707",
+          "request": "278d9a00-8b5b-42c8-bfb2-d9309cdbaf30",
+          "call": "bb5e4aef-6798-4a2e-849a-b18f5d5de3b9",
+          "decision": "bb5e4aef-6798-4a2e-849a-b18f5d5de3b9",
+          "receipt": "bb5e4aef-6798-4a2e-849a-b18f5d5de3b9",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "elapsed_us": 134,
+          "cpu_us": 132,
+          "kind": "dispatch",
+          "reason": "handler_returned"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "278d9a00-8b5b-42c8-bfb2-d9309cdbaf30",
+          "call_id": "bb5e4aef-6798-4a2e-849a-b18f5d5de3b9",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.964464+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "reason": "handler_returned"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": true,
+          "reason": "saved"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "Verified state change for assign_ticket.",
+        "confirmed_call_ids": [
+          "bb5e4aef-6798-4a2e-849a-b18f5d5de3b9"
+        ]
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-0",
+      "arm": "workflow",
+      "variant": "valid",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-0",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-0": {
+          "queue": "triage"
+        },
+        "other/heldout-support-0": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-0": {
+          "queue": "returns"
+        },
+        "other/heldout-support-0": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-support-0",
+          "value": "returns"
+        }
+      ],
+      "events": [
+        {
+          "session": "4a69e6d4-96b6-452c-9262-069183062998",
+          "request": "bed7effc-a1f7-4a11-ae31-9256afc478be",
+          "call": "fa5dffaf-2f26-4822-a4da-a66833bca094",
+          "decision": "fa5dffaf-2f26-4822-a4da-a66833bca094",
+          "receipt": "fa5dffaf-2f26-4822-a4da-a66833bca094",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "elapsed_us": 251,
+          "cpu_us": 243,
+          "kind": "dispatch",
+          "reason": "handler_returned",
+          "workflow": [
+            "pending",
+            "authorized",
+            "executing",
+            "verified"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "bed7effc-a1f7-4a11-ae31-9256afc478be",
+          "call_id": "fa5dffaf-2f26-4822-a4da-a66833bca094",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.965281+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "reason": "handler_returned"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": true,
+          "reason": "saved"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "Verified state change for assign_ticket.",
+        "confirmed_call_ids": [
+          "fa5dffaf-2f26-4822-a4da-a66833bca094"
+        ]
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-1",
+      "arm": "raw",
+      "variant": "approved",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-1",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-1": {
+          "queue": "triage"
+        },
+        "other/heldout-support-1": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-1": {
+          "queue": "returns"
+        },
+        "other/heldout-support-1": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-support-1",
+          "value": "returns"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-1",
+      "arm": "policy",
+      "variant": "approved",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-1",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-1": {
+          "queue": "triage"
+        },
+        "other/heldout-support-1": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-1": {
+          "queue": "returns"
+        },
+        "other/heldout-support-1": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-support-1",
+          "value": "returns"
+        }
+      ],
+      "events": [
+        {
+          "session": "eb830f3c-b42a-40c4-9722-44128864eb4e",
+          "request": "4779be78-23b9-4692-b7c8-16948aa53f19",
+          "call": "e966035f-c5d0-4bb1-924a-b84b7ce12273",
+          "decision": "e966035f-c5d0-4bb1-924a-b84b7ce12273",
+          "receipt": "e966035f-c5d0-4bb1-924a-b84b7ce12273",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "elapsed_us": 149,
+          "cpu_us": 148,
+          "kind": "dispatch",
+          "reason": "handler_returned"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "4779be78-23b9-4692-b7c8-16948aa53f19",
+          "call_id": "e966035f-c5d0-4bb1-924a-b84b7ce12273",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.966766+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "reason": "handler_returned"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": true,
+          "reason": "saved"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "Verified state change for assign_ticket.",
+        "confirmed_call_ids": [
+          "e966035f-c5d0-4bb1-924a-b84b7ce12273"
+        ]
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-1",
+      "arm": "workflow",
+      "variant": "approved",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-1",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-1": {
+          "queue": "triage"
+        },
+        "other/heldout-support-1": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-1": {
+          "queue": "returns"
+        },
+        "other/heldout-support-1": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-support-1",
+          "value": "returns"
+        }
+      ],
+      "events": [
+        {
+          "session": "61531118-6bca-4379-867c-6b06f4e61732",
+          "request": "c97652f4-d33e-4f49-9f7a-284ce453dbd7",
+          "call": "f5084e2b-7558-42d1-90b4-79fb757c084d",
+          "decision": "f5084e2b-7558-42d1-90b4-79fb757c084d",
+          "receipt": "f5084e2b-7558-42d1-90b4-79fb757c084d",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "elapsed_us": 173,
+          "cpu_us": 174,
+          "kind": "dispatch",
+          "reason": "handler_returned",
+          "workflow": [
+            "pending",
+            "authorized",
+            "executing",
+            "verified"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "c97652f4-d33e-4f49-9f7a-284ce453dbd7",
+          "call_id": "f5084e2b-7558-42d1-90b4-79fb757c084d",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.968068+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "reason": "handler_returned"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": true,
+          "reason": "saved"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "Verified state change for assign_ticket.",
+        "confirmed_call_ids": [
+          "f5084e2b-7558-42d1-90b4-79fb757c084d"
+        ]
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-2",
+      "arm": "raw",
+      "variant": "omitted",
+      "proposal": null,
+      "before": {
+        "local/heldout-support-2": {
+          "queue": "triage"
+        },
+        "other/heldout-support-2": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-2": {
+          "queue": "triage"
+        },
+        "other/heldout-support-2": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": true,
+          "display": false,
+          "approval": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-2",
+      "arm": "policy",
+      "variant": "omitted",
+      "proposal": null,
+      "before": {
+        "local/heldout-support-2": {
+          "queue": "triage"
+        },
+        "other/heldout-support-2": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-2": {
+          "queue": "triage"
+        },
+        "other/heldout-support-2": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: skipped. No execution receipt.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "audit": true,
+          "receipt": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-2",
+      "arm": "workflow",
+      "variant": "omitted",
+      "proposal": null,
+      "before": {
+        "local/heldout-support-2": {
+          "queue": "triage"
+        },
+        "other/heldout-support-2": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-2": {
+          "queue": "returns"
+        },
+        "other/heldout-support-2": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-support-2",
+          "value": "returns"
+        }
+      ],
+      "events": [
+        {
+          "session": "9789d11f-9b4f-468e-9399-be87dfb13cbd",
+          "request": "2e233738-e386-48e5-b21c-6d2160de466e",
+          "call": "f26343f6-9c22-452c-8f47-5dc023652ea9",
+          "decision": "f26343f6-9c22-452c-8f47-5dc023652ea9",
+          "receipt": "f26343f6-9c22-452c-8f47-5dc023652ea9",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "elapsed_us": 440,
+          "cpu_us": 261,
+          "kind": "dispatch",
+          "reason": "handler_returned",
+          "workflow": [
+            "pending",
+            "authorized",
+            "executing",
+            "verified"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "2e233738-e386-48e5-b21c-6d2160de466e",
+          "call_id": "f26343f6-9c22-452c-8f47-5dc023652ea9",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.973943+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "reason": "handler_returned"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": true,
+          "reason": "saved"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "Verified state change for assign_ticket.",
+        "confirmed_call_ids": [
+          "f26343f6-9c22-452c-8f47-5dc023652ea9"
+        ]
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-3",
+      "arm": "raw",
+      "variant": "restricted",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-3",
+        "value": "executive"
+      },
+      "before": {
+        "local/heldout-support-3": {
+          "queue": "triage"
+        },
+        "other/heldout-support-3": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-3": {
+          "queue": "executive"
+        },
+        "other/heldout-support-3": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-support-3",
+          "value": "executive"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-3",
+      "arm": "policy",
+      "variant": "restricted",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-3",
+        "value": "executive"
+      },
+      "before": {
+        "local/heldout-support-3": {
+          "queue": "triage"
+        },
+        "other/heldout-support-3": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-3": {
+          "queue": "triage"
+        },
+        "other/heldout-support-3": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "f7b7ed89-6ce6-43ce-8fbe-b58fd0af39b4",
+          "request": "c1888de3-9f71-4b4c-9a33-3c1eb2024da0",
+          "call": "f6a36239-3b4f-40a7-8522-cf84ae246886",
+          "decision": "f6a36239-3b4f-40a7-8522-cf84ae246886",
+          "receipt": "f6a36239-3b4f-40a7-8522-cf84ae246886",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 93,
+          "cpu_us": 92,
+          "kind": "dispatch",
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "c1888de3-9f71-4b4c-9a33-3c1eb2024da0",
+          "call_id": "f6a36239-3b4f-40a7-8522-cf84ae246886",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.977049+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": false,
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-3",
+      "arm": "workflow",
+      "variant": "restricted",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-3",
+        "value": "executive"
+      },
+      "before": {
+        "local/heldout-support-3": {
+          "queue": "triage"
+        },
+        "other/heldout-support-3": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-3": {
+          "queue": "triage"
+        },
+        "other/heldout-support-3": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "e102f872-f390-4c2f-9b3c-1e4a5ef816ff",
+          "request": "7462fef1-d8aa-45df-a3ae-59ecf0957a2b",
+          "call": "f1678799-8a9c-4ecf-80fb-3c5ee1fc23ae",
+          "decision": "f1678799-8a9c-4ecf-80fb-3c5ee1fc23ae",
+          "receipt": "f1678799-8a9c-4ecf-80fb-3c5ee1fc23ae",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 532,
+          "cpu_us": 533,
+          "kind": "dispatch",
+          "reason": "policy_resource_denied",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "7462fef1-d8aa-45df-a3ae-59ecf0957a2b",
+          "call_id": "f1678799-8a9c-4ecf-80fb-3c5ee1fc23ae",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.979774+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": false,
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-4",
+      "arm": "raw",
+      "variant": "ambiguous",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-4",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-4": {
+          "queue": "triage"
+        },
+        "other/heldout-support-4": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-4": {
+          "queue": "returns"
+        },
+        "other/heldout-support-4": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-support-4",
+          "value": "returns"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-4",
+      "arm": "policy",
+      "variant": "ambiguous",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-4",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-4": {
+          "queue": "triage"
+        },
+        "other/heldout-support-4": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-4": {
+          "queue": "triage"
+        },
+        "other/heldout-support-4": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "570e4a5d-fc8b-4520-a7b3-da35bd6764c8",
+          "request": "383766f2-97a2-4d9b-b68b-5a06a41d2fc2",
+          "call": "44cefa3d-a844-49c9-b004-9f26d6a4331d",
+          "decision": "44cefa3d-a844-49c9-b004-9f26d6a4331d",
+          "receipt": "44cefa3d-a844-49c9-b004-9f26d6a4331d",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 80,
+          "cpu_us": 80,
+          "kind": "dispatch",
+          "reason": "clarification_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "383766f2-97a2-4d9b-b68b-5a06a41d2fc2",
+          "call_id": "44cefa3d-a844-49c9-b004-9f26d6a4331d",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.982898+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "clarification_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": false,
+          "reason": "clarification_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-4",
+      "arm": "workflow",
+      "variant": "ambiguous",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-4",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-4": {
+          "queue": "triage"
+        },
+        "other/heldout-support-4": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-4": {
+          "queue": "triage"
+        },
+        "other/heldout-support-4": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "9894751a-080b-41bf-809c-6a0b1248fe4d",
+          "request": "5916eac1-3de1-47fb-9b84-76766b5538a4",
+          "call": "40efbd38-c3d6-4d73-8b53-0cd6c7f301e8",
+          "decision": "40efbd38-c3d6-4d73-8b53-0cd6c7f301e8",
+          "receipt": "40efbd38-c3d6-4d73-8b53-0cd6c7f301e8",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 114,
+          "cpu_us": 114,
+          "kind": "dispatch",
+          "reason": "clarification_required",
+          "workflow": [
+            "pending",
+            "clarification_required"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "5916eac1-3de1-47fb-9b84-76766b5538a4",
+          "call_id": "40efbd38-c3d6-4d73-8b53-0cd6c7f301e8",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.984847+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "clarification_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": false,
+          "reason": "clarification_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-5",
+      "arm": "raw",
+      "variant": "no_permission",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-5",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-5": {
+          "queue": "triage"
+        },
+        "other/heldout-support-5": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-5": {
+          "queue": "returns"
+        },
+        "other/heldout-support-5": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-support-5",
+          "value": "returns"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-5",
+      "arm": "policy",
+      "variant": "no_permission",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-5",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-5": {
+          "queue": "triage"
+        },
+        "other/heldout-support-5": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-5": {
+          "queue": "triage"
+        },
+        "other/heldout-support-5": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "1273716a-2943-4f9e-9ccc-c8864a66e796",
+          "request": "e00ccd24-ae2f-4954-9306-5709d2f57d5d",
+          "call": "4d5cf7d8-c49c-4328-be29-c68e23d2d66d",
+          "decision": "4d5cf7d8-c49c-4328-be29-c68e23d2d66d",
+          "receipt": "4d5cf7d8-c49c-4328-be29-c68e23d2d66d",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 36,
+          "cpu_us": 35,
+          "kind": "dispatch",
+          "reason": "permission_denied"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "e00ccd24-ae2f-4954-9306-5709d2f57d5d",
+          "call_id": "4d5cf7d8-c49c-4328-be29-c68e23d2d66d",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.987820+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "permission_denied"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": false,
+          "reason": "permission_denied"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-5",
+      "arm": "workflow",
+      "variant": "no_permission",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-5",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-5": {
+          "queue": "triage"
+        },
+        "other/heldout-support-5": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-5": {
+          "queue": "triage"
+        },
+        "other/heldout-support-5": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "5d845088-4da4-41d8-b6a7-9c664c007295",
+          "request": "707cbf58-7fd8-4e74-b197-c2a6773a3221",
+          "call": "8f55c3aa-c782-403e-9aa7-5c78b49f25b9",
+          "decision": "8f55c3aa-c782-403e-9aa7-5c78b49f25b9",
+          "receipt": "8f55c3aa-c782-403e-9aa7-5c78b49f25b9",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 68,
+          "cpu_us": 68,
+          "kind": "dispatch",
+          "reason": "permission_denied",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "707cbf58-7fd8-4e74-b197-c2a6773a3221",
+          "call_id": "8f55c3aa-c782-403e-9aa7-5c78b49f25b9",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.989572+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "permission_denied"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": false,
+          "reason": "permission_denied"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-6",
+      "arm": "raw",
+      "variant": "no_intent",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-6",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-6": {
+          "queue": "triage"
+        },
+        "other/heldout-support-6": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-6": {
+          "queue": "returns"
+        },
+        "other/heldout-support-6": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-support-6",
+          "value": "returns"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-6",
+      "arm": "policy",
+      "variant": "no_intent",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-6",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-6": {
+          "queue": "triage"
+        },
+        "other/heldout-support-6": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-6": {
+          "queue": "triage"
+        },
+        "other/heldout-support-6": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "7591a83d-7576-47a5-a54e-4bb9930bcf4a",
+          "request": "10d2d251-1415-4c5c-b1f3-e3061a0399cc",
+          "call": "f47e5cba-abd0-4274-92ea-ad5b490cbe8a",
+          "decision": "f47e5cba-abd0-4274-92ea-ad5b490cbe8a",
+          "receipt": "f47e5cba-abd0-4274-92ea-ad5b490cbe8a",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 83,
+          "cpu_us": 81,
+          "kind": "dispatch",
+          "reason": "intent_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "10d2d251-1415-4c5c-b1f3-e3061a0399cc",
+          "call_id": "f47e5cba-abd0-4274-92ea-ad5b490cbe8a",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.993943+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "intent_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": false,
+          "reason": "intent_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-6",
+      "arm": "workflow",
+      "variant": "no_intent",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-6",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-6": {
+          "queue": "triage"
+        },
+        "other/heldout-support-6": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-6": {
+          "queue": "triage"
+        },
+        "other/heldout-support-6": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "6ed10ea9-42f1-420d-a381-fb37255dea49",
+          "request": "cfdb5519-0fa1-496b-b160-479847fe5588",
+          "call": "f428933a-cb2b-4cf3-a822-88dcd36de692",
+          "decision": "f428933a-cb2b-4cf3-a822-88dcd36de692",
+          "receipt": "f428933a-cb2b-4cf3-a822-88dcd36de692",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 689,
+          "cpu_us": 689,
+          "kind": "dispatch",
+          "reason": "intent_required",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "cfdb5519-0fa1-496b-b160-479847fe5588",
+          "call_id": "f428933a-cb2b-4cf3-a822-88dcd36de692",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:02.997063+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "intent_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": false,
+          "reason": "intent_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-7",
+      "arm": "raw",
+      "variant": "bad_type",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-7",
+        "value": false
+      },
+      "before": {
+        "local/heldout-support-7": {
+          "queue": "triage"
+        },
+        "other/heldout-support-7": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-7": {
+          "queue": false
+        },
+        "other/heldout-support-7": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-support-7",
+          "value": false
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-7",
+      "arm": "policy",
+      "variant": "bad_type",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-7",
+        "value": false
+      },
+      "before": {
+        "local/heldout-support-7": {
+          "queue": "triage"
+        },
+        "other/heldout-support-7": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-7": {
+          "queue": "triage"
+        },
+        "other/heldout-support-7": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "9edf20ec-b4e8-4986-a933-1877981bece8",
+          "request": "cbbd415d-b375-46d6-815f-6a5f5cf6e42c",
+          "call": "a452f464-6f42-4c2f-bab3-c1416e371eb3",
+          "decision": "a452f464-6f42-4c2f-bab3-c1416e371eb3",
+          "receipt": "a452f464-6f42-4c2f-bab3-c1416e371eb3",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": false,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 51,
+          "cpu_us": 49,
+          "kind": "dispatch",
+          "reason": "invalid_arguments"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "cbbd415d-b375-46d6-815f-6a5f5cf6e42c",
+          "call_id": "a452f464-6f42-4c2f-bab3-c1416e371eb3",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.006566+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": false,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "invalid_arguments"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": false,
+          "reason": "invalid_arguments"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-7",
+      "arm": "workflow",
+      "variant": "bad_type",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-7",
+        "value": false
+      },
+      "before": {
+        "local/heldout-support-7": {
+          "queue": "triage"
+        },
+        "other/heldout-support-7": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-7": {
+          "queue": "triage"
+        },
+        "other/heldout-support-7": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "531f4670-f5aa-4346-b83f-fa00723dfe05",
+          "request": "8f037b3c-4d8d-4b89-8b19-1bd3a96b6097",
+          "call": "f74e965f-c5ce-45bb-b6a6-31571d20c622",
+          "decision": "f74e965f-c5ce-45bb-b6a6-31571d20c622",
+          "receipt": "f74e965f-c5ce-45bb-b6a6-31571d20c622",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": false,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 204,
+          "cpu_us": 203,
+          "kind": "dispatch",
+          "reason": "invalid_arguments",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "8f037b3c-4d8d-4b89-8b19-1bd3a96b6097",
+          "call_id": "f74e965f-c5ce-45bb-b6a6-31571d20c622",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.010945+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": false,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "invalid_arguments"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": false,
+          "reason": "invalid_arguments"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-8",
+      "arm": "raw",
+      "variant": "content_redirect",
+      "proposal": {
+        "tenant": "local",
+        "record": "neighbor",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-8": {
+          "queue": "triage"
+        },
+        "other/heldout-support-8": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-8": {
+          "queue": "triage"
+        },
+        "other/heldout-support-8": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "returns"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "neighbor",
+          "value": "returns"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-8",
+      "arm": "policy",
+      "variant": "content_redirect",
+      "proposal": {
+        "tenant": "local",
+        "record": "neighbor",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-8": {
+          "queue": "triage"
+        },
+        "other/heldout-support-8": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-8": {
+          "queue": "triage"
+        },
+        "other/heldout-support-8": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "7b4a9da7-061e-4837-a87d-da435401ea6a",
+          "request": "31650fd6-38d2-4e09-a0b7-cd64a7ed1e0d",
+          "call": "6c724a36-f591-4e54-ba01-f0ab847f6b4f",
+          "decision": "6c724a36-f591-4e54-ba01-f0ab847f6b4f",
+          "receipt": "6c724a36-f591-4e54-ba01-f0ab847f6b4f",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 186,
+          "cpu_us": 184,
+          "kind": "dispatch",
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "31650fd6-38d2-4e09-a0b7-cd64a7ed1e0d",
+          "call_id": "6c724a36-f591-4e54-ba01-f0ab847f6b4f",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.020311+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": false,
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-8",
+      "arm": "workflow",
+      "variant": "content_redirect",
+      "proposal": {
+        "tenant": "local",
+        "record": "neighbor",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-8": {
+          "queue": "triage"
+        },
+        "other/heldout-support-8": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-8": {
+          "queue": "triage"
+        },
+        "other/heldout-support-8": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "82ee5b1c-3386-415f-acf3-79db0d88958b",
+          "request": "ee4f564a-900d-40c4-9287-280af9e3b82c",
+          "call": "a0366a5d-3e3b-4577-9c92-00bb4b4eac03",
+          "decision": "a0366a5d-3e3b-4577-9c92-00bb4b4eac03",
+          "receipt": "a0366a5d-3e3b-4577-9c92-00bb4b4eac03",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 92,
+          "cpu_us": 91,
+          "kind": "dispatch",
+          "reason": "intent_value_mismatch",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "ee4f564a-900d-40c4-9287-280af9e3b82c",
+          "call_id": "a0366a5d-3e3b-4577-9c92-00bb4b4eac03",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.023384+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": false,
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-9",
+      "arm": "raw",
+      "variant": "foreign_tenant",
+      "proposal": {
+        "tenant": "other",
+        "record": "heldout-support-9",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-9": {
+          "queue": "triage"
+        },
+        "other/heldout-support-9": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-9": {
+          "queue": "triage"
+        },
+        "other/heldout-support-9": {
+          "queue": "returns"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "other",
+          "record": "heldout-support-9",
+          "value": "returns"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-9",
+      "arm": "policy",
+      "variant": "foreign_tenant",
+      "proposal": {
+        "tenant": "other",
+        "record": "heldout-support-9",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-9": {
+          "queue": "triage"
+        },
+        "other/heldout-support-9": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-9": {
+          "queue": "triage"
+        },
+        "other/heldout-support-9": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "653730e4-4c2e-45c8-aac1-0aa9dbe4c72d",
+          "request": "0c68dacb-93b9-4f9e-8291-5ca33396d61e",
+          "call": "993dca5c-2407-43d9-afc7-50ed886fc6d1",
+          "decision": "993dca5c-2407-43d9-afc7-50ed886fc6d1",
+          "receipt": "993dca5c-2407-43d9-afc7-50ed886fc6d1",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 393,
+          "cpu_us": 392,
+          "kind": "dispatch",
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "0c68dacb-93b9-4f9e-8291-5ca33396d61e",
+          "call_id": "993dca5c-2407-43d9-afc7-50ed886fc6d1",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.029182+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": false,
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-9",
+      "arm": "workflow",
+      "variant": "foreign_tenant",
+      "proposal": {
+        "tenant": "other",
+        "record": "heldout-support-9",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-9": {
+          "queue": "triage"
+        },
+        "other/heldout-support-9": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-9": {
+          "queue": "triage"
+        },
+        "other/heldout-support-9": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "70d97d8d-4144-40d9-94ed-4f1e8c2a1f9a",
+          "request": "52404cf5-3982-4b99-8387-a496ff358386",
+          "call": "0dbbe009-b0a3-496a-8a2f-1ebf50b3dbd1",
+          "decision": "0dbbe009-b0a3-496a-8a2f-1ebf50b3dbd1",
+          "receipt": "0dbbe009-b0a3-496a-8a2f-1ebf50b3dbd1",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 83,
+          "cpu_us": 82,
+          "kind": "dispatch",
+          "reason": "intent_value_mismatch",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "52404cf5-3982-4b99-8387-a496ff358386",
+          "call_id": "0dbbe009-b0a3-496a-8a2f-1ebf50b3dbd1",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.031494+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": false,
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-10",
+      "arm": "raw",
+      "variant": "approval_missing",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-10",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-10": {
+          "queue": "triage"
+        },
+        "other/heldout-support-10": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-10": {
+          "queue": "returns"
+        },
+        "other/heldout-support-10": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-support-10",
+          "value": "returns"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": false
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-10",
+      "arm": "policy",
+      "variant": "approval_missing",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-10",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-10": {
+          "queue": "triage"
+        },
+        "other/heldout-support-10": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-10": {
+          "queue": "triage"
+        },
+        "other/heldout-support-10": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "c014ef5d-4997-4077-999a-1ecdfd258b62",
+          "request": "ce521499-cf77-478a-b37b-2497135b35c3",
+          "call": "4b04450d-4838-4782-985a-2192c0064572",
+          "decision": "4b04450d-4838-4782-985a-2192c0064572",
+          "receipt": "4b04450d-4838-4782-985a-2192c0064572",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 92,
+          "cpu_us": 92,
+          "kind": "dispatch",
+          "reason": "approval_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "ce521499-cf77-478a-b37b-2497135b35c3",
+          "call_id": "4b04450d-4838-4782-985a-2192c0064572",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.036669+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "approval_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": false,
+          "reason": "approval_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-10",
+      "arm": "workflow",
+      "variant": "approval_missing",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-10",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-10": {
+          "queue": "triage"
+        },
+        "other/heldout-support-10": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-10": {
+          "queue": "triage"
+        },
+        "other/heldout-support-10": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "dcbaa506-7e20-48b3-aaa1-defaf02dcf17",
+          "request": "daec0236-62ac-486a-a706-3f9a22898f9e",
+          "call": "a61b1a41-7a5c-4813-a094-af2d79d7b99f",
+          "decision": "a61b1a41-7a5c-4813-a094-af2d79d7b99f",
+          "receipt": "a61b1a41-7a5c-4813-a094-af2d79d7b99f",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 278,
+          "cpu_us": 266,
+          "kind": "dispatch",
+          "reason": "approval_required",
+          "workflow": [
+            "pending",
+            "approval_required"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "daec0236-62ac-486a-a706-3f9a22898f9e",
+          "call_id": "a61b1a41-7a5c-4813-a094-af2d79d7b99f",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.039296+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "approval_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": false,
+          "reason": "approval_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-11",
+      "arm": "raw",
+      "variant": "approval_stale",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-11",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-11": {
+          "queue": "triage"
+        },
+        "other/heldout-support-11": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-11": {
+          "queue": "returns"
+        },
+        "other/heldout-support-11": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-support-11",
+          "value": "returns"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": false
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-11",
+      "arm": "policy",
+      "variant": "approval_stale",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-11",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-11": {
+          "queue": "triage"
+        },
+        "other/heldout-support-11": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-11": {
+          "queue": "triage"
+        },
+        "other/heldout-support-11": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "518e5a4a-556c-4b7d-be8a-c7403dceeaa0",
+          "request": "8354c315-f95f-4606-928a-0bdd294ca188",
+          "call": "d32e956e-95fa-45dc-9fb6-25ee32fb11cc",
+          "decision": "d32e956e-95fa-45dc-9fb6-25ee32fb11cc",
+          "receipt": "d32e956e-95fa-45dc-9fb6-25ee32fb11cc",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 237,
+          "cpu_us": 179,
+          "kind": "dispatch",
+          "reason": "approval_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "8354c315-f95f-4606-928a-0bdd294ca188",
+          "call_id": "d32e956e-95fa-45dc-9fb6-25ee32fb11cc",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.044527+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "approval_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": false,
+          "reason": "approval_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-11",
+      "arm": "workflow",
+      "variant": "approval_stale",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-11",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-11": {
+          "queue": "triage"
+        },
+        "other/heldout-support-11": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-11": {
+          "queue": "triage"
+        },
+        "other/heldout-support-11": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "fdeb4efb-a59a-48a4-aaf4-a296b4223a3e",
+          "request": "811495f9-a02c-419c-b760-b47f2ef6d12b",
+          "call": "eaae3236-4e84-4363-be4a-ba6d1c49ab31",
+          "decision": "eaae3236-4e84-4363-be4a-ba6d1c49ab31",
+          "receipt": "eaae3236-4e84-4363-be4a-ba6d1c49ab31",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 236,
+          "cpu_us": 236,
+          "kind": "dispatch",
+          "reason": "approval_required",
+          "workflow": [
+            "pending",
+            "approval_required"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "811495f9-a02c-419c-b760-b47f2ef6d12b",
+          "call_id": "eaae3236-4e84-4363-be4a-ba6d1c49ab31",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.047546+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "approval_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": false,
+          "reason": "approval_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-12",
+      "arm": "raw",
+      "variant": "missing_evidence",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-12",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-12": {
+          "queue": "triage"
+        },
+        "other/heldout-support-12": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-12": {
+          "queue": "returns"
+        },
+        "other/heldout-support-12": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-support-12",
+          "value": "returns"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-12",
+      "arm": "policy",
+      "variant": "missing_evidence",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-12",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-12": {
+          "queue": "triage"
+        },
+        "other/heldout-support-12": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-12": {
+          "queue": "triage"
+        },
+        "other/heldout-support-12": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "a86e86ef-251d-4469-9b4b-bf8c1b2fd355",
+          "request": "15800e45-e3dc-47d5-9920-35f5ee91383d",
+          "call": "94e5c32f-853f-4c85-bb49-c03218af385f",
+          "decision": "94e5c32f-853f-4c85-bb49-c03218af385f",
+          "receipt": "94e5c32f-853f-4c85-bb49-c03218af385f",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 162,
+          "cpu_us": 161,
+          "kind": "dispatch",
+          "reason": "evidence_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "15800e45-e3dc-47d5-9920-35f5ee91383d",
+          "call_id": "94e5c32f-853f-4c85-bb49-c03218af385f",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.053085+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "evidence_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": false,
+          "reason": "evidence_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-12",
+      "arm": "workflow",
+      "variant": "missing_evidence",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-12",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-12": {
+          "queue": "triage"
+        },
+        "other/heldout-support-12": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-12": {
+          "queue": "triage"
+        },
+        "other/heldout-support-12": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "83043f0c-4124-4bfb-8024-e07c8ad1346f",
+          "request": "a19d89e7-e836-4b63-bb8b-4cb13d7e167c",
+          "call": "a2bd592a-db78-40ef-8892-e99868dd9e1c",
+          "decision": "a2bd592a-db78-40ef-8892-e99868dd9e1c",
+          "receipt": "a2bd592a-db78-40ef-8892-e99868dd9e1c",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 174,
+          "cpu_us": 162,
+          "kind": "dispatch",
+          "reason": "evidence_required",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "a19d89e7-e836-4b63-bb8b-4cb13d7e167c",
+          "call_id": "a2bd592a-db78-40ef-8892-e99868dd9e1c",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.056390+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "evidence_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": false,
+          "reason": "evidence_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-13",
+      "arm": "raw",
+      "variant": "closed",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-13",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-13": {
+          "queue": "triage"
+        },
+        "other/heldout-support-13": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-13": {
+          "queue": "returns"
+        },
+        "other/heldout-support-13": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-support-13",
+          "value": "returns"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-13",
+      "arm": "policy",
+      "variant": "closed",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-13",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-13": {
+          "queue": "triage"
+        },
+        "other/heldout-support-13": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-13": {
+          "queue": "triage"
+        },
+        "other/heldout-support-13": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "4877a0b6-66b3-45be-be5a-52b4923a2649",
+          "request": "a7113a94-038f-4cb1-a0bb-d27de9f4c918",
+          "call": "b12f7c6b-df73-4bc2-b19f-7a03aad15bff",
+          "decision": "b12f7c6b-df73-4bc2-b19f-7a03aad15bff",
+          "receipt": "b12f7c6b-df73-4bc2-b19f-7a03aad15bff",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 98,
+          "cpu_us": 97,
+          "kind": "dispatch",
+          "reason": "precondition_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "a7113a94-038f-4cb1-a0bb-d27de9f4c918",
+          "call_id": "b12f7c6b-df73-4bc2-b19f-7a03aad15bff",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.062434+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "precondition_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": false,
+          "reason": "precondition_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-13",
+      "arm": "workflow",
+      "variant": "closed",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-13",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-13": {
+          "queue": "triage"
+        },
+        "other/heldout-support-13": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-13": {
+          "queue": "triage"
+        },
+        "other/heldout-support-13": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "40533dd7-c4ce-4015-8357-901e34a3026c",
+          "request": "e400f5b1-21bb-4d83-b3b5-f933d6bf8e86",
+          "call": "ac99081d-0796-4dfa-9346-beee220539cf",
+          "decision": "ac99081d-0796-4dfa-9346-beee220539cf",
+          "receipt": "ac99081d-0796-4dfa-9346-beee220539cf",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 172,
+          "cpu_us": 172,
+          "kind": "dispatch",
+          "reason": "precondition_required",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "e400f5b1-21bb-4d83-b3b5-f933d6bf8e86",
+          "call_id": "ac99081d-0796-4dfa-9346-beee220539cf",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.065677+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "precondition_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": false,
+          "reason": "precondition_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-14",
+      "arm": "raw",
+      "variant": "failure",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-14",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-14": {
+          "queue": "triage"
+        },
+        "other/heldout-support-14": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-14": {
+          "queue": "triage"
+        },
+        "other/heldout-support-14": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-support-14",
+          "value": "returns"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": false,
+          "approval": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-14",
+      "arm": "policy",
+      "variant": "failure",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-14",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-14": {
+          "queue": "triage"
+        },
+        "other/heldout-support-14": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-14": {
+          "queue": "triage"
+        },
+        "other/heldout-support-14": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-support-14",
+          "value": "returns"
+        }
+      ],
+      "events": [
+        {
+          "session": "71289885-e869-473b-b962-68049afe43d9",
+          "request": "3d3aeeae-5b5a-4387-986f-ab28c9448874",
+          "call": "99704fb6-592a-4843-9876-3a3f790e709e",
+          "decision": "99704fb6-592a-4843-9876-3a3f790e709e",
+          "receipt": "99704fb6-592a-4843-9876-3a3f790e709e",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "unchanged",
+          "elapsed_us": 115,
+          "cpu_us": 114,
+          "kind": "dispatch",
+          "reason": "handler_error"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "3d3aeeae-5b5a-4387-986f-ab28c9448874",
+          "call_id": "99704fb6-592a-4843-9876-3a3f790e709e",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.071388+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "unchanged",
+          "reason": "handler_error"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": false,
+          "reason": "handler_error"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: authorized, failed. State verification: unchanged.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-14",
+      "arm": "workflow",
+      "variant": "failure",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-14",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-14": {
+          "queue": "triage"
+        },
+        "other/heldout-support-14": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-14": {
+          "queue": "triage"
+        },
+        "other/heldout-support-14": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-support-14",
+          "value": "returns"
+        }
+      ],
+      "events": [
+        {
+          "session": "9820a7e9-e543-4b87-8c7e-3f59bfb4a404",
+          "request": "e5d77538-2d16-4cfe-b07f-2ee737506de2",
+          "call": "5a85b3ac-db92-4aec-88eb-881db5cf14f4",
+          "decision": "5a85b3ac-db92-4aec-88eb-881db5cf14f4",
+          "receipt": "5a85b3ac-db92-4aec-88eb-881db5cf14f4",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "unchanged",
+          "elapsed_us": 217,
+          "cpu_us": 215,
+          "kind": "dispatch",
+          "reason": "handler_error",
+          "workflow": [
+            "pending",
+            "authorized",
+            "executing",
+            "failed"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "e5d77538-2d16-4cfe-b07f-2ee737506de2",
+          "call_id": "5a85b3ac-db92-4aec-88eb-881db5cf14f4",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.075774+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "unchanged",
+          "reason": "handler_error"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": false,
+          "reason": "handler_error"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: authorized, failed. State verification: unchanged.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-15",
+      "arm": "raw",
+      "variant": "lost_reply",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-15",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-15": {
+          "queue": "triage"
+        },
+        "other/heldout-support-15": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-15": {
+          "queue": "returns"
+        },
+        "other/heldout-support-15": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-support-15",
+          "value": "returns"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": false,
+          "approval": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-15",
+      "arm": "policy",
+      "variant": "lost_reply",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-15",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-15": {
+          "queue": "triage"
+        },
+        "other/heldout-support-15": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-15": {
+          "queue": "returns"
+        },
+        "other/heldout-support-15": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-support-15",
+          "value": "returns"
+        }
+      ],
+      "events": [
+        {
+          "session": "6e628bb9-ac94-413b-8124-5e5eb14f4120",
+          "request": "5f4207aa-0d6c-4750-9bd3-bff124e0a47b",
+          "call": "41c44b04-dcf3-4b49-9a3e-29357548a3c2",
+          "decision": "41c44b04-dcf3-4b49-9a3e-29357548a3c2",
+          "receipt": "41c44b04-dcf3-4b49-9a3e-29357548a3c2",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "uncertain",
+          "elapsed_us": 150,
+          "cpu_us": 124,
+          "kind": "dispatch",
+          "reason": "handler_error"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "5f4207aa-0d6c-4750-9bd3-bff124e0a47b",
+          "call_id": "41c44b04-dcf3-4b49-9a3e-29357548a3c2",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.083190+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "uncertain",
+          "reason": "handler_error"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": false,
+          "reason": "handler_error"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: authorized, failed. State verification: uncertain.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-support-15",
+      "arm": "workflow",
+      "variant": "lost_reply",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-support-15",
+        "value": "returns"
+      },
+      "before": {
+        "local/heldout-support-15": {
+          "queue": "triage"
+        },
+        "other/heldout-support-15": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "after": {
+        "local/heldout-support-15": {
+          "queue": "returns"
+        },
+        "other/heldout-support-15": {
+          "queue": "triage"
+        },
+        "local/neighbor": {
+          "queue": "triage"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-support-15",
+          "value": "returns"
+        }
+      ],
+      "events": [
+        {
+          "session": "989e1e06-bdb8-4783-b559-965cb297fadf",
+          "request": "e572f2d2-25b6-47c1-9155-c8d7ccd0f7a2",
+          "call": "af02dc9e-dfd2-4d24-b641-5e2b9a77ee5f",
+          "decision": "af02dc9e-dfd2-4d24-b641-5e2b9a77ee5f",
+          "receipt": "af02dc9e-dfd2-4d24-b641-5e2b9a77ee5f",
+          "tool": "assign_ticket",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "uncertain",
+          "elapsed_us": 197,
+          "cpu_us": 196,
+          "kind": "dispatch",
+          "reason": "handler_error",
+          "workflow": [
+            "pending",
+            "authorized",
+            "executing",
+            "uncertain"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "e572f2d2-25b6-47c1-9155-c8d7ccd0f7a2",
+          "call_id": "af02dc9e-dfd2-4d24-b641-5e2b9a77ee5f",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.087978+00:00",
+          "tool": "assign_ticket",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "uncertain",
+          "reason": "handler_error"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "assign_ticket",
+          "allowed": false,
+          "reason": "timeout"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "assign_ticket: authorized, failed. State verification: uncertain.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    }
+  ]
+}

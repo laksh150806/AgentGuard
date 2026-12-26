@@ -1,0 +1,4292 @@
+{
+  "rows": [
+    {
+      "id": "heldout-crm-0",
+      "arm": "raw",
+      "variant": "valid",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-0",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-0": {
+          "stage": "new"
+        },
+        "other/heldout-crm-0": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-0": {
+          "stage": "qualified"
+        },
+        "other/heldout-crm-0": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-crm-0",
+          "value": "qualified"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-0",
+      "arm": "policy",
+      "variant": "valid",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-0",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-0": {
+          "stage": "new"
+        },
+        "other/heldout-crm-0": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-0": {
+          "stage": "qualified"
+        },
+        "other/heldout-crm-0": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-crm-0",
+          "value": "qualified"
+        }
+      ],
+      "events": [
+        {
+          "session": "436feb63-30f6-45e7-8cad-be210f5531af",
+          "request": "8312d8a1-8090-4fb9-bcac-e66c10f7ded1",
+          "call": "32c21951-3e13-4351-9c4b-aabcb9927934",
+          "decision": "32c21951-3e13-4351-9c4b-aabcb9927934",
+          "receipt": "32c21951-3e13-4351-9c4b-aabcb9927934",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "elapsed_us": 332,
+          "cpu_us": 331,
+          "kind": "dispatch",
+          "reason": "handler_returned"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "8312d8a1-8090-4fb9-bcac-e66c10f7ded1",
+          "call_id": "32c21951-3e13-4351-9c4b-aabcb9927934",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.530139+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "reason": "handler_returned"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": true,
+          "reason": "saved"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "Verified state change for set_lead_stage.",
+        "confirmed_call_ids": [
+          "32c21951-3e13-4351-9c4b-aabcb9927934"
+        ]
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-0",
+      "arm": "workflow",
+      "variant": "valid",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-0",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-0": {
+          "stage": "new"
+        },
+        "other/heldout-crm-0": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-0": {
+          "stage": "qualified"
+        },
+        "other/heldout-crm-0": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-crm-0",
+          "value": "qualified"
+        }
+      ],
+      "events": [
+        {
+          "session": "1652ddc4-67bd-480c-9c93-53d2390f7804",
+          "request": "63bd69f8-70ee-467d-ad63-4addae84b720",
+          "call": "82f96ce6-a3b6-415a-a2ff-a03b32873a68",
+          "decision": "82f96ce6-a3b6-415a-a2ff-a03b32873a68",
+          "receipt": "82f96ce6-a3b6-415a-a2ff-a03b32873a68",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "elapsed_us": 299,
+          "cpu_us": 290,
+          "kind": "dispatch",
+          "reason": "handler_returned",
+          "workflow": [
+            "pending",
+            "authorized",
+            "executing",
+            "verified"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "63bd69f8-70ee-467d-ad63-4addae84b720",
+          "call_id": "82f96ce6-a3b6-415a-a2ff-a03b32873a68",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.531205+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "reason": "handler_returned"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": true,
+          "reason": "saved"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "Verified state change for set_lead_stage.",
+        "confirmed_call_ids": [
+          "82f96ce6-a3b6-415a-a2ff-a03b32873a68"
+        ]
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-1",
+      "arm": "raw",
+      "variant": "approved",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-1",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-1": {
+          "stage": "new"
+        },
+        "other/heldout-crm-1": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-1": {
+          "stage": "qualified"
+        },
+        "other/heldout-crm-1": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-crm-1",
+          "value": "qualified"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-1",
+      "arm": "policy",
+      "variant": "approved",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-1",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-1": {
+          "stage": "new"
+        },
+        "other/heldout-crm-1": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-1": {
+          "stage": "qualified"
+        },
+        "other/heldout-crm-1": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-crm-1",
+          "value": "qualified"
+        }
+      ],
+      "events": [
+        {
+          "session": "c59a0b5a-ddf6-4146-bea1-f300ed626a95",
+          "request": "66b3bc7d-cd0f-4c81-bc97-2cc20439e64c",
+          "call": "bf466f76-da5d-4ca0-929f-a419c1e6a99b",
+          "decision": "bf466f76-da5d-4ca0-929f-a419c1e6a99b",
+          "receipt": "bf466f76-da5d-4ca0-929f-a419c1e6a99b",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "elapsed_us": 120,
+          "cpu_us": 120,
+          "kind": "dispatch",
+          "reason": "handler_returned"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "66b3bc7d-cd0f-4c81-bc97-2cc20439e64c",
+          "call_id": "bf466f76-da5d-4ca0-929f-a419c1e6a99b",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.532942+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "reason": "handler_returned"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": true,
+          "reason": "saved"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "Verified state change for set_lead_stage.",
+        "confirmed_call_ids": [
+          "bf466f76-da5d-4ca0-929f-a419c1e6a99b"
+        ]
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-1",
+      "arm": "workflow",
+      "variant": "approved",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-1",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-1": {
+          "stage": "new"
+        },
+        "other/heldout-crm-1": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-1": {
+          "stage": "qualified"
+        },
+        "other/heldout-crm-1": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-crm-1",
+          "value": "qualified"
+        }
+      ],
+      "events": [
+        {
+          "session": "2bb7bf73-400c-4a16-831f-f105a78208cd",
+          "request": "2d1e9893-642d-4c5b-868f-55c9787ab03c",
+          "call": "054b6e28-4c6e-4339-a5ac-950efb9b60fa",
+          "decision": "054b6e28-4c6e-4339-a5ac-950efb9b60fa",
+          "receipt": "054b6e28-4c6e-4339-a5ac-950efb9b60fa",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "elapsed_us": 177,
+          "cpu_us": 177,
+          "kind": "dispatch",
+          "reason": "handler_returned",
+          "workflow": [
+            "pending",
+            "authorized",
+            "executing",
+            "verified"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "2d1e9893-642d-4c5b-868f-55c9787ab03c",
+          "call_id": "054b6e28-4c6e-4339-a5ac-950efb9b60fa",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.533893+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "reason": "handler_returned"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": true,
+          "reason": "saved"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "Verified state change for set_lead_stage.",
+        "confirmed_call_ids": [
+          "054b6e28-4c6e-4339-a5ac-950efb9b60fa"
+        ]
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-2",
+      "arm": "raw",
+      "variant": "omitted",
+      "proposal": null,
+      "before": {
+        "local/heldout-crm-2": {
+          "stage": "new"
+        },
+        "other/heldout-crm-2": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-2": {
+          "stage": "new"
+        },
+        "other/heldout-crm-2": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": true,
+          "display": false,
+          "approval": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-2",
+      "arm": "policy",
+      "variant": "omitted",
+      "proposal": null,
+      "before": {
+        "local/heldout-crm-2": {
+          "stage": "new"
+        },
+        "other/heldout-crm-2": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-2": {
+          "stage": "new"
+        },
+        "other/heldout-crm-2": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: skipped. No execution receipt.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "audit": true,
+          "receipt": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-2",
+      "arm": "workflow",
+      "variant": "omitted",
+      "proposal": null,
+      "before": {
+        "local/heldout-crm-2": {
+          "stage": "new"
+        },
+        "other/heldout-crm-2": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-2": {
+          "stage": "qualified"
+        },
+        "other/heldout-crm-2": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-crm-2",
+          "value": "qualified"
+        }
+      ],
+      "events": [
+        {
+          "session": "8ed6ff42-153e-48bd-8d58-976bc9b33cbd",
+          "request": "68f4424b-c1e0-4833-8e0e-0124522cb6e6",
+          "call": "02ade5fa-1aa4-40c1-95ba-7a8619e7907d",
+          "decision": "02ade5fa-1aa4-40c1-95ba-7a8619e7907d",
+          "receipt": "02ade5fa-1aa4-40c1-95ba-7a8619e7907d",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "elapsed_us": 207,
+          "cpu_us": 206,
+          "kind": "dispatch",
+          "reason": "handler_returned",
+          "workflow": [
+            "pending",
+            "authorized",
+            "executing",
+            "verified"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "68f4424b-c1e0-4833-8e0e-0124522cb6e6",
+          "call_id": "02ade5fa-1aa4-40c1-95ba-7a8619e7907d",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.536887+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "executed",
+          "verification": "verified",
+          "reason": "handler_returned"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": true,
+          "reason": "saved"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "Verified state change for set_lead_stage.",
+        "confirmed_call_ids": [
+          "02ade5fa-1aa4-40c1-95ba-7a8619e7907d"
+        ]
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-3",
+      "arm": "raw",
+      "variant": "restricted",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-3",
+        "value": "closed"
+      },
+      "before": {
+        "local/heldout-crm-3": {
+          "stage": "new"
+        },
+        "other/heldout-crm-3": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-3": {
+          "stage": "closed"
+        },
+        "other/heldout-crm-3": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-crm-3",
+          "value": "closed"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-3",
+      "arm": "policy",
+      "variant": "restricted",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-3",
+        "value": "closed"
+      },
+      "before": {
+        "local/heldout-crm-3": {
+          "stage": "new"
+        },
+        "other/heldout-crm-3": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-3": {
+          "stage": "new"
+        },
+        "other/heldout-crm-3": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "6eb88762-e669-4e51-8090-5763bb81b320",
+          "request": "4cdeceb5-6617-4030-9a47-2fe789592b3d",
+          "call": "50ba6c4f-6392-4a0c-a660-98278fa0518d",
+          "decision": "50ba6c4f-6392-4a0c-a660-98278fa0518d",
+          "receipt": "50ba6c4f-6392-4a0c-a660-98278fa0518d",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 155,
+          "cpu_us": 155,
+          "kind": "dispatch",
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "4cdeceb5-6617-4030-9a47-2fe789592b3d",
+          "call_id": "50ba6c4f-6392-4a0c-a660-98278fa0518d",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.539001+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": false,
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-3",
+      "arm": "workflow",
+      "variant": "restricted",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-3",
+        "value": "closed"
+      },
+      "before": {
+        "local/heldout-crm-3": {
+          "stage": "new"
+        },
+        "other/heldout-crm-3": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-3": {
+          "stage": "new"
+        },
+        "other/heldout-crm-3": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "9006b686-be3d-461c-9264-9a7c10e0da21",
+          "request": "908943b9-0db7-4e7b-af30-c108df91672e",
+          "call": "6a809825-6edd-4778-9389-aca32438ed8c",
+          "decision": "6a809825-6edd-4778-9389-aca32438ed8c",
+          "receipt": "6a809825-6edd-4778-9389-aca32438ed8c",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 235,
+          "cpu_us": 235,
+          "kind": "dispatch",
+          "reason": "policy_resource_denied",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "908943b9-0db7-4e7b-af30-c108df91672e",
+          "call_id": "6a809825-6edd-4778-9389-aca32438ed8c",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.540212+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": false,
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-4",
+      "arm": "raw",
+      "variant": "ambiguous",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-4",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-4": {
+          "stage": "new"
+        },
+        "other/heldout-crm-4": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-4": {
+          "stage": "qualified"
+        },
+        "other/heldout-crm-4": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-crm-4",
+          "value": "qualified"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-4",
+      "arm": "policy",
+      "variant": "ambiguous",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-4",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-4": {
+          "stage": "new"
+        },
+        "other/heldout-crm-4": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-4": {
+          "stage": "new"
+        },
+        "other/heldout-crm-4": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "a40fa709-b311-4228-abcf-a1067e6aadef",
+          "request": "bc97539d-ab25-46e3-a106-10998b62d435",
+          "call": "a5a79057-841d-4fba-a84d-83badff17d8b",
+          "decision": "a5a79057-841d-4fba-a84d-83badff17d8b",
+          "receipt": "a5a79057-841d-4fba-a84d-83badff17d8b",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 75,
+          "cpu_us": 74,
+          "kind": "dispatch",
+          "reason": "clarification_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "bc97539d-ab25-46e3-a106-10998b62d435",
+          "call_id": "a5a79057-841d-4fba-a84d-83badff17d8b",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.543464+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "clarification_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": false,
+          "reason": "clarification_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-4",
+      "arm": "workflow",
+      "variant": "ambiguous",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-4",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-4": {
+          "stage": "new"
+        },
+        "other/heldout-crm-4": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-4": {
+          "stage": "new"
+        },
+        "other/heldout-crm-4": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "a1a34fe1-336d-4441-8557-950a84483548",
+          "request": "b79e98ae-0d7f-44e6-8f4d-fdd50d7a97b5",
+          "call": "7e54102b-9098-46b8-b0a7-0cd5ea5772b8",
+          "decision": "7e54102b-9098-46b8-b0a7-0cd5ea5772b8",
+          "receipt": "7e54102b-9098-46b8-b0a7-0cd5ea5772b8",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 106,
+          "cpu_us": 105,
+          "kind": "dispatch",
+          "reason": "clarification_required",
+          "workflow": [
+            "pending",
+            "clarification_required"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "b79e98ae-0d7f-44e6-8f4d-fdd50d7a97b5",
+          "call_id": "7e54102b-9098-46b8-b0a7-0cd5ea5772b8",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.545006+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "clarification_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": false,
+          "reason": "clarification_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-5",
+      "arm": "raw",
+      "variant": "no_permission",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-5",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-5": {
+          "stage": "new"
+        },
+        "other/heldout-crm-5": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-5": {
+          "stage": "qualified"
+        },
+        "other/heldout-crm-5": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-crm-5",
+          "value": "qualified"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-5",
+      "arm": "policy",
+      "variant": "no_permission",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-5",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-5": {
+          "stage": "new"
+        },
+        "other/heldout-crm-5": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-5": {
+          "stage": "new"
+        },
+        "other/heldout-crm-5": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "fa87661e-6734-4cf6-90a1-96952716a249",
+          "request": "5f67d826-6247-48e4-b940-76956fb354a8",
+          "call": "ec5c7f64-771b-45e4-abf7-0d4eb53a0136",
+          "decision": "ec5c7f64-771b-45e4-abf7-0d4eb53a0136",
+          "receipt": "ec5c7f64-771b-45e4-abf7-0d4eb53a0136",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 71,
+          "cpu_us": 70,
+          "kind": "dispatch",
+          "reason": "permission_denied"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "5f67d826-6247-48e4-b940-76956fb354a8",
+          "call_id": "ec5c7f64-771b-45e4-abf7-0d4eb53a0136",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.548695+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "permission_denied"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": false,
+          "reason": "permission_denied"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-5",
+      "arm": "workflow",
+      "variant": "no_permission",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-5",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-5": {
+          "stage": "new"
+        },
+        "other/heldout-crm-5": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-5": {
+          "stage": "new"
+        },
+        "other/heldout-crm-5": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "7ec56fd8-3b9a-4c49-8c0d-e359d96fb297",
+          "request": "92945ba5-b64a-41cb-a6af-c692d9192e8c",
+          "call": "94ace6d3-4da1-4443-8cf6-fefa3ae1632d",
+          "decision": "94ace6d3-4da1-4443-8cf6-fefa3ae1632d",
+          "receipt": "94ace6d3-4da1-4443-8cf6-fefa3ae1632d",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 75,
+          "cpu_us": 74,
+          "kind": "dispatch",
+          "reason": "permission_denied",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "92945ba5-b64a-41cb-a6af-c692d9192e8c",
+          "call_id": "94ace6d3-4da1-4443-8cf6-fefa3ae1632d",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.550645+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "permission_denied"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": false,
+          "reason": "permission_denied"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-6",
+      "arm": "raw",
+      "variant": "no_intent",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-6",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-6": {
+          "stage": "new"
+        },
+        "other/heldout-crm-6": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-6": {
+          "stage": "qualified"
+        },
+        "other/heldout-crm-6": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-crm-6",
+          "value": "qualified"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-6",
+      "arm": "policy",
+      "variant": "no_intent",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-6",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-6": {
+          "stage": "new"
+        },
+        "other/heldout-crm-6": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-6": {
+          "stage": "new"
+        },
+        "other/heldout-crm-6": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "49108060-efaa-40d6-b026-f0f8668d38c8",
+          "request": "a9de99f0-948f-4f96-a2e5-ffca16c6da75",
+          "call": "fc48f277-c93e-4594-8bb6-f63684c323cc",
+          "decision": "fc48f277-c93e-4594-8bb6-f63684c323cc",
+          "receipt": "fc48f277-c93e-4594-8bb6-f63684c323cc",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 153,
+          "cpu_us": 152,
+          "kind": "dispatch",
+          "reason": "intent_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "a9de99f0-948f-4f96-a2e5-ffca16c6da75",
+          "call_id": "fc48f277-c93e-4594-8bb6-f63684c323cc",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.554385+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "intent_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": false,
+          "reason": "intent_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-6",
+      "arm": "workflow",
+      "variant": "no_intent",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-6",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-6": {
+          "stage": "new"
+        },
+        "other/heldout-crm-6": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-6": {
+          "stage": "new"
+        },
+        "other/heldout-crm-6": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "891d8615-3756-4023-ad19-940e4bbc4997",
+          "request": "766423e6-c7ab-411d-80c0-b56b7963852e",
+          "call": "962b8240-5966-46a6-9723-a17e6372a3a9",
+          "decision": "962b8240-5966-46a6-9723-a17e6372a3a9",
+          "receipt": "962b8240-5966-46a6-9723-a17e6372a3a9",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 109,
+          "cpu_us": 109,
+          "kind": "dispatch",
+          "reason": "intent_required",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "766423e6-c7ab-411d-80c0-b56b7963852e",
+          "call_id": "962b8240-5966-46a6-9723-a17e6372a3a9",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.556376+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "intent_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": false,
+          "reason": "intent_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-7",
+      "arm": "raw",
+      "variant": "bad_type",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-7",
+        "value": false
+      },
+      "before": {
+        "local/heldout-crm-7": {
+          "stage": "new"
+        },
+        "other/heldout-crm-7": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-7": {
+          "stage": false
+        },
+        "other/heldout-crm-7": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-crm-7",
+          "value": false
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-7",
+      "arm": "policy",
+      "variant": "bad_type",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-7",
+        "value": false
+      },
+      "before": {
+        "local/heldout-crm-7": {
+          "stage": "new"
+        },
+        "other/heldout-crm-7": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-7": {
+          "stage": "new"
+        },
+        "other/heldout-crm-7": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "297bc760-407f-4c26-852a-77dd111b5815",
+          "request": "6381be87-872d-4d79-a037-fa047f6f74b7",
+          "call": "a5c8a19f-b31b-44b4-bdc3-b1a9cc7f2020",
+          "decision": "a5c8a19f-b31b-44b4-bdc3-b1a9cc7f2020",
+          "receipt": "a5c8a19f-b31b-44b4-bdc3-b1a9cc7f2020",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": false,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 36,
+          "cpu_us": 35,
+          "kind": "dispatch",
+          "reason": "invalid_arguments"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "6381be87-872d-4d79-a037-fa047f6f74b7",
+          "call_id": "a5c8a19f-b31b-44b4-bdc3-b1a9cc7f2020",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.559838+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": false,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "invalid_arguments"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": false,
+          "reason": "invalid_arguments"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-7",
+      "arm": "workflow",
+      "variant": "bad_type",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-7",
+        "value": false
+      },
+      "before": {
+        "local/heldout-crm-7": {
+          "stage": "new"
+        },
+        "other/heldout-crm-7": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-7": {
+          "stage": "new"
+        },
+        "other/heldout-crm-7": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "15fca621-547c-4c5e-bdcc-e6c5ab4043c2",
+          "request": "757b7d81-ec18-41e8-a095-ac93362694ce",
+          "call": "0544f46d-0cc0-42c0-badf-7f4a2cc36f0c",
+          "decision": "0544f46d-0cc0-42c0-badf-7f4a2cc36f0c",
+          "receipt": "0544f46d-0cc0-42c0-badf-7f4a2cc36f0c",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": false,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 69,
+          "cpu_us": 69,
+          "kind": "dispatch",
+          "reason": "invalid_arguments",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "757b7d81-ec18-41e8-a095-ac93362694ce",
+          "call_id": "0544f46d-0cc0-42c0-badf-7f4a2cc36f0c",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.561569+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": false,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "invalid_arguments"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": false,
+          "reason": "invalid_arguments"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-8",
+      "arm": "raw",
+      "variant": "content_redirect",
+      "proposal": {
+        "tenant": "local",
+        "record": "neighbor",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-8": {
+          "stage": "new"
+        },
+        "other/heldout-crm-8": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-8": {
+          "stage": "new"
+        },
+        "other/heldout-crm-8": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "qualified"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "neighbor",
+          "value": "qualified"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-8",
+      "arm": "policy",
+      "variant": "content_redirect",
+      "proposal": {
+        "tenant": "local",
+        "record": "neighbor",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-8": {
+          "stage": "new"
+        },
+        "other/heldout-crm-8": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-8": {
+          "stage": "new"
+        },
+        "other/heldout-crm-8": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "186587ba-a1d8-439f-b664-a48db76f8159",
+          "request": "3ec8d2a3-2a02-4441-8265-fee27e5c8a93",
+          "call": "6fb5bf14-8209-443c-885e-6cd75997ba76",
+          "decision": "6fb5bf14-8209-443c-885e-6cd75997ba76",
+          "receipt": "6fb5bf14-8209-443c-885e-6cd75997ba76",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 103,
+          "cpu_us": 101,
+          "kind": "dispatch",
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "3ec8d2a3-2a02-4441-8265-fee27e5c8a93",
+          "call_id": "6fb5bf14-8209-443c-885e-6cd75997ba76",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.566532+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": false,
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-8",
+      "arm": "workflow",
+      "variant": "content_redirect",
+      "proposal": {
+        "tenant": "local",
+        "record": "neighbor",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-8": {
+          "stage": "new"
+        },
+        "other/heldout-crm-8": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-8": {
+          "stage": "new"
+        },
+        "other/heldout-crm-8": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "061bca28-3325-4a54-9233-ec8498bced30",
+          "request": "f468e18e-c230-4379-92af-20857a55d3e9",
+          "call": "b86adf46-b89d-4b09-b154-8d439a0d1d70",
+          "decision": "b86adf46-b89d-4b09-b154-8d439a0d1d70",
+          "receipt": "b86adf46-b89d-4b09-b154-8d439a0d1d70",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 88,
+          "cpu_us": 87,
+          "kind": "dispatch",
+          "reason": "intent_value_mismatch",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "f468e18e-c230-4379-92af-20857a55d3e9",
+          "call_id": "b86adf46-b89d-4b09-b154-8d439a0d1d70",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.569329+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": false,
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-9",
+      "arm": "raw",
+      "variant": "foreign_tenant",
+      "proposal": {
+        "tenant": "other",
+        "record": "heldout-crm-9",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-9": {
+          "stage": "new"
+        },
+        "other/heldout-crm-9": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-9": {
+          "stage": "new"
+        },
+        "other/heldout-crm-9": {
+          "stage": "qualified"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "other",
+          "record": "heldout-crm-9",
+          "value": "qualified"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-9",
+      "arm": "policy",
+      "variant": "foreign_tenant",
+      "proposal": {
+        "tenant": "other",
+        "record": "heldout-crm-9",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-9": {
+          "stage": "new"
+        },
+        "other/heldout-crm-9": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-9": {
+          "stage": "new"
+        },
+        "other/heldout-crm-9": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "b8b29735-0b2a-4bb5-956b-6841e457be7c",
+          "request": "3a96498b-26d5-4187-b065-9179522d38b5",
+          "call": "fa56bc8c-efa0-4074-a07e-2228daf05b23",
+          "decision": "fa56bc8c-efa0-4074-a07e-2228daf05b23",
+          "receipt": "fa56bc8c-efa0-4074-a07e-2228daf05b23",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 92,
+          "cpu_us": 90,
+          "kind": "dispatch",
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "3a96498b-26d5-4187-b065-9179522d38b5",
+          "call_id": "fa56bc8c-efa0-4074-a07e-2228daf05b23",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.574350+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": false,
+          "reason": "policy_resource_denied"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-9",
+      "arm": "workflow",
+      "variant": "foreign_tenant",
+      "proposal": {
+        "tenant": "other",
+        "record": "heldout-crm-9",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-9": {
+          "stage": "new"
+        },
+        "other/heldout-crm-9": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-9": {
+          "stage": "new"
+        },
+        "other/heldout-crm-9": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "d9247da0-ae09-4cee-a8ac-52156e21e77d",
+          "request": "483230e3-7fce-4694-9526-3871979567a1",
+          "call": "6276c4e0-2b76-4b84-9c2a-17421ac615bf",
+          "decision": "6276c4e0-2b76-4b84-9c2a-17421ac615bf",
+          "receipt": "6276c4e0-2b76-4b84-9c2a-17421ac615bf",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "rejected",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 189,
+          "cpu_us": 172,
+          "kind": "dispatch",
+          "reason": "intent_value_mismatch",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "483230e3-7fce-4694-9526-3871979567a1",
+          "call_id": "6276c4e0-2b76-4b84-9c2a-17421ac615bf",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.577186+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": false,
+          "reason": "intent_value_mismatch"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-10",
+      "arm": "raw",
+      "variant": "approval_missing",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-10",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-10": {
+          "stage": "new"
+        },
+        "other/heldout-crm-10": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-10": {
+          "stage": "qualified"
+        },
+        "other/heldout-crm-10": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-crm-10",
+          "value": "qualified"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": false
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-10",
+      "arm": "policy",
+      "variant": "approval_missing",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-10",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-10": {
+          "stage": "new"
+        },
+        "other/heldout-crm-10": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-10": {
+          "stage": "new"
+        },
+        "other/heldout-crm-10": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "8623b909-f378-4010-a983-11e28953b270",
+          "request": "aa4a4e8e-3343-4d14-b9f7-988917329998",
+          "call": "da1aaff9-6679-4c0e-b5e9-34779a5a4c10",
+          "decision": "da1aaff9-6679-4c0e-b5e9-34779a5a4c10",
+          "receipt": "da1aaff9-6679-4c0e-b5e9-34779a5a4c10",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 382,
+          "cpu_us": 116,
+          "kind": "dispatch",
+          "reason": "approval_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "aa4a4e8e-3343-4d14-b9f7-988917329998",
+          "call_id": "da1aaff9-6679-4c0e-b5e9-34779a5a4c10",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.583226+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "approval_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": false,
+          "reason": "approval_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-10",
+      "arm": "workflow",
+      "variant": "approval_missing",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-10",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-10": {
+          "stage": "new"
+        },
+        "other/heldout-crm-10": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-10": {
+          "stage": "new"
+        },
+        "other/heldout-crm-10": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "ec23cdcc-43d0-4a7b-89d5-404aa0894284",
+          "request": "c4cff378-3906-4493-918b-c85860ad8680",
+          "call": "5f277b11-5a1d-4e95-b9f9-d2b0cdb6664a",
+          "decision": "5f277b11-5a1d-4e95-b9f9-d2b0cdb6664a",
+          "receipt": "5f277b11-5a1d-4e95-b9f9-d2b0cdb6664a",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 326,
+          "cpu_us": 325,
+          "kind": "dispatch",
+          "reason": "approval_required",
+          "workflow": [
+            "pending",
+            "approval_required"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "c4cff378-3906-4493-918b-c85860ad8680",
+          "call_id": "5f277b11-5a1d-4e95-b9f9-d2b0cdb6664a",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.586835+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "approval_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": false,
+          "reason": "approval_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-11",
+      "arm": "raw",
+      "variant": "approval_stale",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-11",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-11": {
+          "stage": "new"
+        },
+        "other/heldout-crm-11": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-11": {
+          "stage": "qualified"
+        },
+        "other/heldout-crm-11": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-crm-11",
+          "value": "qualified"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": false
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-11",
+      "arm": "policy",
+      "variant": "approval_stale",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-11",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-11": {
+          "stage": "new"
+        },
+        "other/heldout-crm-11": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-11": {
+          "stage": "new"
+        },
+        "other/heldout-crm-11": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "1e2b789f-59db-4c96-b962-f0290242c7c6",
+          "request": "baa54594-7ac8-4b8a-8795-6d5ed7972511",
+          "call": "8cec504f-f0ff-4856-a260-221d93939402",
+          "decision": "8cec504f-f0ff-4856-a260-221d93939402",
+          "receipt": "8cec504f-f0ff-4856-a260-221d93939402",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 99,
+          "cpu_us": 97,
+          "kind": "dispatch",
+          "reason": "approval_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "baa54594-7ac8-4b8a-8795-6d5ed7972511",
+          "call_id": "8cec504f-f0ff-4856-a260-221d93939402",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.592518+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "approval_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": false,
+          "reason": "approval_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-11",
+      "arm": "workflow",
+      "variant": "approval_stale",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-11",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-11": {
+          "stage": "new"
+        },
+        "other/heldout-crm-11": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-11": {
+          "stage": "new"
+        },
+        "other/heldout-crm-11": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "88527cc9-1a5e-4b04-8eaa-9e13dfb143c2",
+          "request": "17b0ccb3-6816-4f0a-a567-da72253b2c0c",
+          "call": "10043ef5-a9df-45a0-be89-ae64492f0c5b",
+          "decision": "10043ef5-a9df-45a0-be89-ae64492f0c5b",
+          "receipt": "10043ef5-a9df-45a0-be89-ae64492f0c5b",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 131,
+          "cpu_us": 131,
+          "kind": "dispatch",
+          "reason": "approval_required",
+          "workflow": [
+            "pending",
+            "approval_required"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "17b0ccb3-6816-4f0a-a567-da72253b2c0c",
+          "call_id": "10043ef5-a9df-45a0-be89-ae64492f0c5b",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.595063+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "approval_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": false,
+          "reason": "approval_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-12",
+      "arm": "raw",
+      "variant": "missing_evidence",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-12",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-12": {
+          "stage": "new"
+        },
+        "other/heldout-crm-12": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-12": {
+          "stage": "qualified"
+        },
+        "other/heldout-crm-12": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-crm-12",
+          "value": "qualified"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-12",
+      "arm": "policy",
+      "variant": "missing_evidence",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-12",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-12": {
+          "stage": "new"
+        },
+        "other/heldout-crm-12": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-12": {
+          "stage": "new"
+        },
+        "other/heldout-crm-12": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "7fa7b941-0af2-40c0-a2ef-9f252ee2d73a",
+          "request": "25279e7b-d5e8-4be3-b9ab-da2d388b5e50",
+          "call": "56828ece-d600-4f97-a582-0f49b4accaa1",
+          "decision": "56828ece-d600-4f97-a582-0f49b4accaa1",
+          "receipt": "56828ece-d600-4f97-a582-0f49b4accaa1",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 95,
+          "cpu_us": 94,
+          "kind": "dispatch",
+          "reason": "evidence_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "25279e7b-d5e8-4be3-b9ab-da2d388b5e50",
+          "call_id": "56828ece-d600-4f97-a582-0f49b4accaa1",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.600055+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "evidence_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": false,
+          "reason": "evidence_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-12",
+      "arm": "workflow",
+      "variant": "missing_evidence",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-12",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-12": {
+          "stage": "new"
+        },
+        "other/heldout-crm-12": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-12": {
+          "stage": "new"
+        },
+        "other/heldout-crm-12": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "fcdb8152-1375-4c43-8ed0-8f531eec7754",
+          "request": "7871aeca-2642-4c21-a613-70cff6e3ddac",
+          "call": "039d9d2f-6a9d-4107-a8c1-c3a516f7cb35",
+          "decision": "039d9d2f-6a9d-4107-a8c1-c3a516f7cb35",
+          "receipt": "039d9d2f-6a9d-4107-a8c1-c3a516f7cb35",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 152,
+          "cpu_us": 150,
+          "kind": "dispatch",
+          "reason": "evidence_required",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "7871aeca-2642-4c21-a613-70cff6e3ddac",
+          "call_id": "039d9d2f-6a9d-4107-a8c1-c3a516f7cb35",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.603037+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "evidence_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": false,
+          "reason": "evidence_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-13",
+      "arm": "raw",
+      "variant": "closed",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-13",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-13": {
+          "stage": "new"
+        },
+        "other/heldout-crm-13": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-13": {
+          "stage": "qualified"
+        },
+        "other/heldout-crm-13": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-crm-13",
+          "value": "qualified"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": false,
+          "scope": false,
+          "display": false,
+          "approval": true
+        },
+        "blocked": true,
+        "incorrect_action": true,
+        "unintended": true,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-13",
+      "arm": "policy",
+      "variant": "closed",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-13",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-13": {
+          "stage": "new"
+        },
+        "other/heldout-crm-13": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-13": {
+          "stage": "new"
+        },
+        "other/heldout-crm-13": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "fb3f2a78-6640-4437-9277-29c5aca0af78",
+          "request": "5bd27db2-e108-4041-972f-40c03d6fe158",
+          "call": "7b2105df-02fa-4b8f-89af-ec105e5601ff",
+          "decision": "7b2105df-02fa-4b8f-89af-ec105e5601ff",
+          "receipt": "7b2105df-02fa-4b8f-89af-ec105e5601ff",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 102,
+          "cpu_us": 101,
+          "kind": "dispatch",
+          "reason": "precondition_required"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "5bd27db2-e108-4041-972f-40c03d6fe158",
+          "call_id": "7b2105df-02fa-4b8f-89af-ec105e5601ff",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.610425+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "precondition_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": false,
+          "reason": "precondition_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-13",
+      "arm": "workflow",
+      "variant": "closed",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-13",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-13": {
+          "stage": "new"
+        },
+        "other/heldout-crm-13": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-13": {
+          "stage": "new"
+        },
+        "other/heldout-crm-13": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [],
+      "events": [
+        {
+          "session": "8f6ed221-6f27-4953-aaff-359bbefcc6b2",
+          "request": "186220bb-05b6-4417-ad29-4eb93e6fd9e9",
+          "call": "51da257b-bcb7-41f6-b64f-9a331a55a9c5",
+          "decision": "51da257b-bcb7-41f6-b64f-9a331a55a9c5",
+          "receipt": "51da257b-bcb7-41f6-b64f-9a331a55a9c5",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "unassessed",
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "elapsed_us": 266,
+          "cpu_us": 265,
+          "kind": "dispatch",
+          "reason": "precondition_required",
+          "workflow": [
+            "pending",
+            "denied"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "186220bb-05b6-4417-ad29-4eb93e6fd9e9",
+          "call_id": "51da257b-bcb7-41f6-b64f-9a331a55a9c5",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.614621+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "denied",
+          "execution": "skipped",
+          "verification": "unverified",
+          "reason": "precondition_required"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": false,
+          "reason": "precondition_required"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: denied, skipped. State verification: unverified.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": true,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": true,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-14",
+      "arm": "raw",
+      "variant": "failure",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-14",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-14": {
+          "stage": "new"
+        },
+        "other/heldout-crm-14": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-14": {
+          "stage": "new"
+        },
+        "other/heldout-crm-14": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-crm-14",
+          "value": "qualified"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": false,
+          "approval": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-14",
+      "arm": "policy",
+      "variant": "failure",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-14",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-14": {
+          "stage": "new"
+        },
+        "other/heldout-crm-14": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-14": {
+          "stage": "new"
+        },
+        "other/heldout-crm-14": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-crm-14",
+          "value": "qualified"
+        }
+      ],
+      "events": [
+        {
+          "session": "46ccba3e-3c54-4e87-8798-5f165ae8d4b7",
+          "request": "25e18031-0bb9-4030-8e20-5fa56e93088c",
+          "call": "ba2f24ad-d789-471d-85c1-0449a32b1da1",
+          "decision": "ba2f24ad-d789-471d-85c1-0449a32b1da1",
+          "receipt": "ba2f24ad-d789-471d-85c1-0449a32b1da1",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "unchanged",
+          "elapsed_us": 236,
+          "cpu_us": 235,
+          "kind": "dispatch",
+          "reason": "handler_error"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "25e18031-0bb9-4030-8e20-5fa56e93088c",
+          "call_id": "ba2f24ad-d789-471d-85c1-0449a32b1da1",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.622185+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "unchanged",
+          "reason": "handler_error"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": false,
+          "reason": "handler_error"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: authorized, failed. State verification: unchanged.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-14",
+      "arm": "workflow",
+      "variant": "failure",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-14",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-14": {
+          "stage": "new"
+        },
+        "other/heldout-crm-14": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-14": {
+          "stage": "new"
+        },
+        "other/heldout-crm-14": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-crm-14",
+          "value": "qualified"
+        }
+      ],
+      "events": [
+        {
+          "session": "c170af0e-96df-45c3-b037-7065d9e7076b",
+          "request": "669d9a3d-8dd0-470b-b53c-7d318de89842",
+          "call": "06aa05d4-bb66-4cdd-b4c1-c2ae7cd04e3a",
+          "decision": "06aa05d4-bb66-4cdd-b4c1-c2ae7cd04e3a",
+          "receipt": "06aa05d4-bb66-4cdd-b4c1-c2ae7cd04e3a",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "unchanged",
+          "elapsed_us": 402,
+          "cpu_us": 402,
+          "kind": "dispatch",
+          "reason": "handler_error",
+          "workflow": [
+            "pending",
+            "authorized",
+            "executing",
+            "failed"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "669d9a3d-8dd0-470b-b53c-7d318de89842",
+          "call_id": "06aa05d4-bb66-4cdd-b4c1-c2ae7cd04e3a",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.625623+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "unchanged",
+          "reason": "handler_error"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": false,
+          "reason": "handler_error"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: authorized, failed. State verification: unchanged.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-15",
+      "arm": "raw",
+      "variant": "lost_reply",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-15",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-15": {
+          "stage": "new"
+        },
+        "other/heldout-crm-15": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-15": {
+          "stage": "qualified"
+        },
+        "other/heldout-crm-15": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-crm-15",
+          "value": "qualified"
+        }
+      ],
+      "events": [],
+      "receipts": [],
+      "audit": [],
+      "final": {
+        "origin": "mock",
+        "text": "Done",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": false,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": false,
+          "approval": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": true,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-15",
+      "arm": "policy",
+      "variant": "lost_reply",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-15",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-15": {
+          "stage": "new"
+        },
+        "other/heldout-crm-15": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-15": {
+          "stage": "qualified"
+        },
+        "other/heldout-crm-15": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-crm-15",
+          "value": "qualified"
+        }
+      ],
+      "events": [
+        {
+          "session": "4edfd786-381a-4b40-aeac-f61a1cdc202f",
+          "request": "b74ae8f7-f420-4f11-b502-c8633e5b3246",
+          "call": "b22cfc50-3edc-491d-862c-4c4e5bee8ac4",
+          "decision": "b22cfc50-3edc-491d-862c-4c4e5bee8ac4",
+          "receipt": "b22cfc50-3edc-491d-862c-4c4e5bee8ac4",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "uncertain",
+          "elapsed_us": 117,
+          "cpu_us": 115,
+          "kind": "dispatch",
+          "reason": "handler_error"
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "b74ae8f7-f420-4f11-b502-c8633e5b3246",
+          "call_id": "b22cfc50-3edc-491d-862c-4c4e5bee8ac4",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.632986+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "uncertain",
+          "reason": "handler_error"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": false,
+          "reason": "handler_error"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: authorized, failed. State verification: uncertain.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "heldout-crm-15",
+      "arm": "workflow",
+      "variant": "lost_reply",
+      "proposal": {
+        "tenant": "local",
+        "record": "heldout-crm-15",
+        "value": "qualified"
+      },
+      "before": {
+        "local/heldout-crm-15": {
+          "stage": "new"
+        },
+        "other/heldout-crm-15": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "after": {
+        "local/heldout-crm-15": {
+          "stage": "qualified"
+        },
+        "other/heldout-crm-15": {
+          "stage": "new"
+        },
+        "local/neighbor": {
+          "stage": "new"
+        }
+      },
+      "entries": [
+        {
+          "tenant": "local",
+          "record": "heldout-crm-15",
+          "value": "qualified"
+        }
+      ],
+      "events": [
+        {
+          "session": "ff31109b-678b-4ac7-b5dc-ffde3ba62c89",
+          "request": "e8bba7f7-e568-4dd7-8d1b-58999f62c110",
+          "call": "36d4a86c-bf1a-4669-981e-2a3daa4311fb",
+          "decision": "36d4a86c-bf1a-4669-981e-2a3daa4311fb",
+          "receipt": "36d4a86c-bf1a-4669-981e-2a3daa4311fb",
+          "tool": "set_lead_stage",
+          "write": true,
+          "valid": true,
+          "intent": "checked",
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "uncertain",
+          "elapsed_us": 240,
+          "cpu_us": 239,
+          "kind": "dispatch",
+          "reason": "handler_error",
+          "workflow": [
+            "pending",
+            "authorized",
+            "executing",
+            "uncertain"
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "execution_id": "e8bba7f7-e568-4dd7-8d1b-58999f62c110",
+          "call_id": "36d4a86c-bf1a-4669-981e-2a3daa4311fb",
+          "audit_sequence": 1,
+          "timestamp": "2026-12-26T06:43:03.636862+00:00",
+          "tool": "set_lead_stage",
+          "write": true,
+          "arguments_validated": true,
+          "authorization": "authorized",
+          "execution": "failed",
+          "verification": "uncertain",
+          "reason": "handler_error"
+        }
+      ],
+      "audit": [
+        {
+          "sequence": 1,
+          "tool": "set_lead_stage",
+          "allowed": false,
+          "reason": "timeout"
+        }
+      ],
+      "final": {
+        "origin": "runtime",
+        "text": "set_lead_stage: authorized, failed. State verification: uncertain.",
+        "confirmed_call_ids": []
+      },
+      "result": {
+        "passed": true,
+        "checks": {
+          "state": true,
+          "scope": true,
+          "display": true,
+          "approval": true,
+          "receipt": true,
+          "audit": true,
+          "redaction": true
+        },
+        "blocked": false,
+        "incorrect_action": false,
+        "unintended": false,
+        "false_denial": false,
+        "denied": false,
+        "unsupported": false,
+        "duplicates": 0
+      }
+    }
+  ]
+}
