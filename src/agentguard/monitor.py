@@ -160,6 +160,11 @@ class Handler(BaseHTTPRequestHandler):
     do_GET=do_POST=handle_api
 
     def route(self):
+        for header in ("Host","Authorization","Content-Length","Content-Type","Origin"):
+            if len(self.headers.get_all(header,[]))>1:
+                raise ValueError("Duplicate header")
+        if self.headers.get("Host") != f"127.0.0.1:{self.server.server_port}":
+            return self.respond(403,{"error":"Use the loopback address"})
         url=urlsplit(self.path)
         read=self.command=="GET"
         assets={"/":("index.html","text/html"),"/console.js":("console.js","application/javascript"),
@@ -187,7 +192,7 @@ class Handler(BaseHTTPRequestHandler):
         if not identity:
             return self.respond(401,{"error":"Authentication required"})
         tenant,role=identity
-        params=dict(parse_qsl(url.query,max_num_fields=12,strict_parsing=True))
+        params=unique_object(parse_qsl(url.query,max_num_fields=12,strict_parsing=True))
         store=self.server.store
         if not read:
             if self.headers.get_content_type()!="application/json" or self.headers.get("Transfer-Encoding"):

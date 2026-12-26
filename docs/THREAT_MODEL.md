@@ -46,3 +46,9 @@ three tool interfaces, not Python execution or direct references to stores.
 - The local inference server is trusted. AgentGuard rejects remote model metadata
   but cannot prove that a malicious or reconfigured server performs inference locally.
 - `enforce=False` is intentionally insecure and is only for isolated synthetic experiments.
+
+## M7 durable execution boundary
+
+Protect against duplicate submissions of a host-assigned operation key by cooperating workers on one POSIX machine. Use one canonical local SQLite file with working file locks and a private, non-writable-by-others parent. Registration binds the tenant-scoped key to principal, tool and exact arguments. The host chooses stable opaque keys, controls policy versions and prevents alternate execution routes. Proposed calls, retrieved content and model prose cannot grant permissions. Running claims block redelivery. Only a trusted read-only status lookup may resolve an interrupted operation. A missing database fails closed on normal startup.
+
+A database commit and an external effect are separate transactions. A crash can lose a completion receipt or leave a claimed operation that never entered its handler. An unresolved operation must remain blocked. Journal records do not constitute a tamper-proof audit or guarantee exactly-once effects across machines, new keys, stale backups, storage rollback, external handler retries or compromised processes. Keep downstream idempotency and independent evidence. Do not infer universal safety from a finite synthetic matrix. [Review findings](../reports/m7/review.md)
