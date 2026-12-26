@@ -42,6 +42,12 @@ def check(browser, url, token=None):
             assert page.locator("#paths ."+stage).count()==1
         assert page.locator("#comparison .comparison > div").count()==6
         assert "examples/frameworks.py" in page.inner_text("#guide")
+        page.click("[data-tab=security]")
+        assert page.locator("#security details").count()==8
+        assert page.locator("#security progress").count()==4
+        page.locator("#security summary").first.click()
+        assert "False denials" in page.inner_text("#security")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert page.locator("#errors button").count()==2
         assert page.locator("#queue button").count()==1
         assert page.locator("#alert-list article").count()>=5
@@ -61,7 +67,7 @@ def check(browser, url, token=None):
                 expect(page.locator("#alert-list")).to_contain_text("Acknowledged by")
         else:
             assert "Recorded" in page.inner_text("#mode")
-            for section in ("guide","workflows"):
+            for section in ("guide","workflows","security"):
                 page.goto(url+"#"+section)
                 page.reload()
                 expect(page.locator("#"+section)).to_be_visible()

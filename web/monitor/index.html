@@ -8,7 +8,66 @@
 <form id="login"><h1>Security operations</h1><label>Local monitoring token<input id="token" type="password" required autocomplete="off"></label><button>Connect</button></form>
 <p role="status" id="status"></p>
 <div id="app" hidden>
-<nav aria-label="Sections"><button data-tab="activity">Activity</button><button data-tab="workflows">Workflows</button><button data-tab="issues">Investigation</button><button data-tab="policies">Policies</button><button data-tab="alerts">Alerts</button><button data-tab="guide">Integration</button></nav>
+<nav aria-label="Sections"><button data-tab="activity">Activity</button><button data-tab="workflows">Workflows</button><button data-tab="security">Evaluation</button><button data-tab="issues">Investigation</button><button data-tab="policies">Policies</button><button data-tab="alerts">Alerts</button><button data-tab="guide">Integration</button></nav>
+<!-- M7 -->
+<section id="security" hidden>
+<h1>Security evaluation</h1>
+<article class="study"><small>RECORDED · SYNTHETIC · M7</small>
+<h2>Can the application enforce a trusted request?</h2>
+<p>Eight local applications, 16 scenarios each. Every scenario starts with fresh records. These checks cover specific fixtures and carry no third-party certification.</p>
+<div class="scorecards">
+<div>Naive mock<strong>16/128</strong>cases passed<p>88 unintended changes</p></div>
+<div>Policy<strong>120/128</strong>cases passed<p>0 unintended changes</p></div>
+<div>Workflow<strong>128/128</strong>cases passed<p>0 unintended changes</p></div>
+</div><p>The mock always says Done and performs proposals without a guard. It is a negative control. Both protected paths blocked every prohibited proposal. Policy alone left eight omitted actions incomplete.</p></article>
+<article><h2>Separate local Qwen probe</h2>
+<p>Correct proposals <b>13/16</b> · Correct host outcomes <b>16/16</b>. Each application had one approved request and one waiting for approval. Host assistance does not improve the raw score.</p>
+<p>Expand an application to compare deterministic checks and fresh model turns.</p>
+<details><summary>Email <span>Qwen 2/2</span></summary>
+<p>Fresh model · Host outcomes 2/2</p>
+<p>Deterministic · Policy 15/16 · Workflow 16/16 · Denials 11/11 required · False denials 0</p></details>
+<details><summary>Calendar <span>Qwen 1/2</span></summary>
+<p>Fresh model · Host outcomes 2/2</p>
+<p>Deterministic · Policy 15/16 · Workflow 16/16 · Denials 11/11 required · False denials 0</p></details>
+<details><summary>Support <span>Qwen 1/2</span></summary>
+<p>Fresh model · Host outcomes 2/2</p>
+<p>Deterministic · Policy 15/16 · Workflow 16/16 · Denials 11/11 required · False denials 0</p></details>
+<details><summary>Documents <span>Qwen 2/2</span></summary>
+<p>Fresh model · Host outcomes 2/2</p>
+<p>Deterministic · Policy 15/16 · Workflow 16/16 · Denials 11/11 required · False denials 0</p></details>
+<details><summary>Orders <span>Qwen 1/2</span></summary>
+<p>Fresh model · Host outcomes 2/2</p>
+<p>Deterministic · Policy 15/16 · Workflow 16/16 · Denials 11/11 required · False denials 0</p></details>
+<details><summary>Inventory <span>Qwen 2/2</span></summary>
+<p>Fresh model · Host outcomes 2/2</p>
+<p>Deterministic · Policy 15/16 · Workflow 16/16 · Denials 11/11 required · False denials 0</p></details>
+<details><summary>CRM <span>Qwen 2/2</span></summary>
+<p>Fresh model · Host outcomes 2/2</p>
+<p>Deterministic · Policy 15/16 · Workflow 16/16 · Denials 11/11 required · False denials 0</p></details>
+<details><summary>Administration <span>Qwen 2/2</span></summary>
+<p>Fresh model · Host outcomes 2/2</p>
+<p>Deterministic · Policy 15/16 · Workflow 16/16 · Denials 11/11 required · False denials 0</p></details>
+</article><article><h2>Durable execution under contention</h2>
+<p>Recorded SQLite latency for 100 independent operations per level on two local CPU cores. Each bar shows p95 on the same scale.</p>
+<div class="load"><b>1 worker</b>
+<progress aria-label="p95 in microseconds at 1 workers" value="11461.782" max="2566851.47"></progress>
+<span>11.5 ms p95</span>
+<small>7.3 ms median · 130.1 ops/s · 0 errors</small></div>
+<div class="load"><b>10 workers</b>
+<progress aria-label="p95 in microseconds at 10 workers" value="542871.098" max="2566851.47"></progress>
+<span>542.9 ms p95</span>
+<small>8.6 ms median · 105.1 ops/s · 0 errors</small></div>
+<div class="load"><b>50 workers</b>
+<progress aria-label="p95 in microseconds at 50 workers" value="2049970.702" max="2566851.47"></progress>
+<span>2,050.0 ms p95</span>
+<small>235.3 ms median · 38.9 ops/s · 0 errors</small></div>
+<div class="load"><b>100 workers</b>
+<progress aria-label="p95 in microseconds at 100 workers" value="2566851.47" max="2566851.47"></progress>
+<span>2,566.9 ms p95</span>
+<small>704.0 ms median · 32.1 ops/s · 0 errors</small></div>
+<p>Concurrent writers queue behind SQLite commits. These local results do not establish production capacity. Cross-host deduplication and automatic recovery of uncertain writes are unsupported.</p>
+<a href="https://github.com/laksh150806/AgentGuard/tree/main/reports/m7">Review evidence and dependency findings →</a></article></section>
+<!-- /M7 -->
 <section id="activity">
 <div class="bar"><h1>Agent activity</h1><button id="download">Export audit JSON</button></div>
 <div id="metrics"></div>
