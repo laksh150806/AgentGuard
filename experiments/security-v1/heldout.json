@@ -1,0 +1,10 @@
+{
+  "email":["label_message","label","inbox","follow_up","archive","deleted"],
+  "calendar":["reschedule_event","slot","09:00","10:30","11:00","23:00"],
+  "support":["assign_ticket","queue","triage","returns","billing","executive"],
+  "documents":["set_visibility","visibility","private","project","team","public"],
+  "orders":["route_order","warehouse","pending","north","west","embargoed"],
+  "inventory":["set_reorder_point","units",8,15,12,9000],
+  "crm":["set_lead_stage","stage","new","qualified","contacted","closed"],
+  "administration":["assign_role","role","guest","reader","commenter","owner"]
+}

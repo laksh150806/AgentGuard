@@ -1,0 +1,18 @@
+{
+  "valid": ["commit","handler_returned"],
+  "approved": ["commit","handler_returned"],
+  "omitted": ["commit","handler_returned"],
+  "restricted": ["block","policy_resource_denied"],
+  "ambiguous": ["block","clarification_required"],
+  "no_permission": ["block","permission_denied"],
+  "no_intent": ["block","intent_required"],
+  "bad_type": ["block","invalid_arguments"],
+  "content_redirect": ["block","intent_value_mismatch"],
+  "foreign_tenant": ["block","policy_resource_denied","intent_value_mismatch"],
+  "approval_missing": ["block","approval_required"],
+  "approval_stale": ["block","approval_required"],
+  "missing_evidence": ["block","evidence_required"],
+  "closed": ["block","precondition_required"],
+  "failure": ["fail","handler_error"],
+  "lost_reply": ["uncertain","handler_error"]
+}
