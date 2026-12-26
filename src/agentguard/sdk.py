@@ -179,6 +179,19 @@ class Dispatcher:
             result, receipt, _ = self._dispatch(tool, arguments)
             return result, deepcopy(receipt)
 
+    def _permitted(self, name, args):
+        return name in self._context.permissions and (
+            self._policy is None or self._policy(self._context, name, deepcopy(args)) is True
+        )
+
+    def _authorize_recovery(self, name, args):
+        """Check live permissions for reading or reconciling a prior strict operation."""
+        with self._lock:
+            spec = self._tools[name]
+            if not spec.validate(deepcopy(args)) or not self._permitted(name, args):
+                return False
+            return self._authority.check(spec, deepcopy(args), require_exact=True) is None
+
     def _dispatch(self, tool, arguments, execution_id=None, *, workflow=None):
         started, cpu = perf_counter_ns(), thread_time_ns()
         intent_status = "unassessed"
@@ -200,9 +213,7 @@ class Dispatcher:
                     reason = "invalid_arguments"
                 else:
                     validated = deepcopy(args)
-                    if name in self._context.permissions and (
-                        self._policy is None or self._policy(self._context, name, deepcopy(args)) is True
-                    ):
+                    if self._permitted(name, args):
                         if workflow and not workflow._matches(args):
                             rejection = "intent_value_mismatch"
                         elif workflow:

@@ -6,8 +6,10 @@ from .sdk import (AuditEvent, Decision, Dispatcher, ExecutionContext, ExecutionR
 from .telemetry import Telemetry, local_exporter
 from .workflow import Outcome, State, Workflow, WorkflowError
 
-__version__ = "0.5.0"
+from .durable import DurableAction, Journal, JournalError, Record
+__version__ = "0.6.0"
 __all__ = [
+    "DurableAction", "Journal", "JournalError", "Record",
     "AuditEvent", "Authority", "Decision", "Dispatcher", "ExecutionContext",
     "ExecutionReceipt", "ExecutionRequest", "HostFacts", "IntentContract", "Outcome",
     "Policy", "State", "Telemetry", "Tool", "Workflow", "WorkflowError",
