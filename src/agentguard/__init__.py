@@ -7,8 +7,10 @@ from .telemetry import Telemetry, local_exporter
 from .workflow import Outcome, State, Workflow, WorkflowError
 
 from .durable import DurableAction, Journal, JournalError, Record
+from .ports import EventExporter, ExecutionStore, StoredAction
 __version__ = "0.6.0"
 __all__ = [
+    "EventExporter", "ExecutionStore", "StoredAction",
     "DurableAction", "Journal", "JournalError", "Record",
     "AuditEvent", "Authority", "Decision", "Dispatcher", "ExecutionContext",
     "ExecutionReceipt", "ExecutionRequest", "HostFacts", "IntentContract", "Outcome",

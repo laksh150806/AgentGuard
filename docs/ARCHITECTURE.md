@@ -74,3 +74,23 @@ The POSIX [durable API](SDK.md) wraps a registered Workflow. It changes no norma
 A shared local file lock spans claim through completion. Other workers see the committed claim and do not invoke the handler. Recovery takes an exclusive nonblocking lock, so it cannot mark a live cooperating worker abandoned. This also postpones recovery while unrelated operations run on that journal. Readback and reconciliation require current permissions, validated arguments, authority and policy. Cancellation requires the same bound identity and tool permission. The journal makes no cross-service atomicity promise. A lost commit leaves a blocked operation requiring independent application evidence.
 
 [Evaluation methodology](../experiments/security-v1/README.md) and [first-party assessment](../reports/m7/README.md) cover separate state checks and local contention.
+
+## M8 reference topology
+
+| Boundary | Implemented modules | Responsibility |
+| --- | --- | --- |
+| Host and enforcement | sdk, verified_tools | Authenticate outside the model, validate tool inputs, dispatch and verify state |
+| Trusted facts | intent, finance | Resolve intent from independent evidence and check current approval |
+| Rules | policy | Validate a declarative snapshot against registered tools |
+| Operation | workflow | Sequence one authorized action and classify uncertainty |
+| Persistence | durable, ports | Bind a tenant key and fence effects on one POSIX host |
+| Observability | telemetry, alerts | Export redacted events after dispatch and apply threshold rules |
+| Administration | monitor, management | Local role checks, tenant queries, versioned activation, rollback and acknowledgment |
+| Adapters | integrations, ollama | Convert untrusted proposals without supplying grants |
+| Research | scripts, experiments, agentdojo_bridge | Offline fixtures, replay and optional native suite with an isolated lock |
+
+The primary application imports no framework or database client outside the standard library. Use an ExecutionStore for application-owned operation registration, a StoredAction for claim, cancellation, history and recovery, and a callable EventExporter for delivery of validated metadata. Journal and local_exporter implement these structural interfaces. Protocol conformance verifies method presence only. Backends still need authorization, atomicity, tenant, crash and replay tests.
+
+**Working multi-worker design.** Give each process its own Journal after startup. Share one canonical local path and a stable host key. Bind tenant and identity outside model control. Workers submit via strict requests. A single local monitor consumes events and serves the authenticated loopback console. Policy activation takes effect when the application explicitly adopts a validated snapshot. No running request silently changes policy. Monitoring outages do not unlock or retry a write.
+
+**Proposed multi-host design.** Terminate authenticated requests at an application gateway. Derive tenant and grant scope there. A future transactional store must enforce unique tenant keys, compare-and-set revisions and fenced ownership. Require atomic idempotency at the downstream service. Commit reconciliation evidence before resolving ambiguity. Export through a tenant-authenticated queue with independent retry and deduplication. Deploy the administration service separately with encrypted transport and operator identity. Neither a remote store nor distributed consensus is implemented. Never put the SQLite journal on shared network storage.
