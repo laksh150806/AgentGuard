@@ -1,0 +1,4 @@
+**
+!src/agentguard/**
+!web/monitor/**
+**/__pycache__/**

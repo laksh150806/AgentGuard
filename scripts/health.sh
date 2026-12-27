@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+for path in health ready; do
+  curl --max-time 5 -fsS "http://127.0.0.1:8765/$path"
+done

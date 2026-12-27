@@ -1,0 +1,50 @@
+# Operate a private monitor on Linux
+
+Use a dedicated unprivileged account, local disk and Python 3.11+ with venv. The SDK and enforcement run without a monitor. Keep the existing Render site static. Never proxy this local HTTP server onto a network. It assumes trusted host administration and loopback transport.
+
+## Start from the checkout
+
+```sh
+sh scripts/install.sh
+sh scripts/start.sh
+# From another terminal
+sh scripts/health.sh
+```
+
+Open http://127.0.0.1:8765/ on this machine. The installer creates artifacts/private with owner-only permissions on first use. For another path export AG_DATA before both commands. An existing directory is left alone. Provision a new private directory explicitly with `.venv/bin/python -m agentguard.admin init artifacts/private`. Do not reinitialize a broken installation.
+
+Read tokens.json privately with a local editor. Each random key maps to a tenant and role. Give only the read key to a viewer, the ingest key to an event producer and the admin key to a policy operator. Never paste these into shell history, issues or URLs. Use [the monitoring guide](MONITORING.md) for the synthetic producer and version activation. File configuration supersedes environment credentials. Rotate a role with `.venv/bin/python -m agentguard.admin rotate artifacts/private read`. Replace client secrets. Old credentials fail on subsequent requests. Existing requests may finish. Operations record requests, not proof of filesystem replacement. The private directory owner controls all roles.
+
+## Optional Linux container
+
+After installation, stop the native server. Match the non-root UID and GID visible inside the container to the mounted directory owner. Copy .env.example to .env if needed. Compose uses host networking to preserve loopback binding without publishing ports. This grants access to host networking and assumes a trusted image. Rootless network namespaces may make host loopback inaccessible. Use native startup in that case.
+
+```sh
+docker compose config -q
+docker compose up --build -d --wait
+docker compose ps
+sh scripts/health.sh
+docker compose down
+```
+
+## Offline upgrade and recovery
+
+Stop all writers, including SDK workers. Keep snapshots on encrypted, restricted storage. This example stages a recovery drill with unused filenames.
+
+```sh
+. .venv/bin/activate
+cd artifacts/private
+python -m agentguard.admin backup monitor.db before.db
+python -m agentguard.admin restore before.db recovered.db
+python -m agentguard.admin migrate recovered.db
+python -m agentguard.monitor --db recovered.db --tokens-file tokens.json
+```
+
+Startup and migrate apply the additive monitor schema v1 to v0. Unknown versions fail closed. Check readiness, tenant-scoped history and active policies before switching database paths. Keep the original and sidecar files together, never overwrite a running database. Restore credentials separately or provision fresh ones in a new directory. The same backup and restore commands support journal files. **Never run monitor migration on a journal.** Fence workers and reconcile every potential effect since the snapshot with authoritative application records before resuming. A stale journal can forget completed writes. If evidence is unavailable, keep writes disabled.
+
+## Operator checks
+
+- Confirm private directory mode 0700 and credentials 0600. Review backups, host updates, pinned image security and access logs.
+- Verify /health and /ready and require a 401 on unauthenticated /api/events. If readiness fails check free space, local locks and credential ownership. Resolve port conflicts before restarting.
+- Set --days and --rate on the monitor command for local retention and request budgets. Review policy history and backups separately. Keep sensitive content out of fields and aliases.
+- Audit policy activation, configure trusted human approval independently, and drill restore before relying on persistence. Maintain a separate key revocation channel. No managed failover, remote administration or multi-host journal is provided.

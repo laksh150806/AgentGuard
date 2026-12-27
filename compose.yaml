@@ -1,0 +1,14 @@
+services:
+  monitor:
+    build: .
+    network_mode: host
+    user: "${AG_UID:-1000}:${AG_GID:-1000}"
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    volumes:
+      - type: bind
+        source: ${AG_DATA:-./artifacts/private}
+        target: /data
+        bind:
+          create_host_path: false
