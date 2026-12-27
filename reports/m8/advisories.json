@@ -1,0 +1,789 @@
+{
+  "source": "M7 pip-audit inventory and GitHub Advisory Database severity by GHSA",
+  "findings": [
+    {
+      "match": 1,
+      "package": "dnspython",
+      "affected": "2.9.0",
+      "id": "CVE-2026-128089",
+      "fix_versions": [
+        "2.9.2"
+      ],
+      "aliases": [
+        "GHSA-vvf4-9x63-8xvv"
+      ],
+      "severity": "high",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "2.9.2",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 2,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144352",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-v72p-9mx4-gh3c"
+      ],
+      "severity": "low",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 3,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144336",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-qg3h-xpfc-449f"
+      ],
+      "severity": "low",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 4,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144404",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-qhq2-c99f-cqjv"
+      ],
+      "severity": "low",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 5,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144391",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-q5j8-xrw5-8mhf"
+      ],
+      "severity": "low",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 6,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144393",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-jw9g-h6rh-jp8v"
+      ],
+      "severity": "low",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 7,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144386",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-x3f4-g3q6-f985"
+      ],
+      "severity": "low",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 8,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144385",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-vggp-mrgc-7g8j"
+      ],
+      "severity": "low",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 9,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144333",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-f65c-c2qh-wf3m"
+      ],
+      "severity": "low",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 10,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144382",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-7mx6-8qvh-pvc4"
+      ],
+      "severity": "low",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 11,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144335",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-cx2x-xp53-fq3w"
+      ],
+      "severity": "medium",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 12,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144342",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-jcqr-c9r9-vgjh"
+      ],
+      "severity": "low",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 13,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144350",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-gvhc-qmqx-22pq"
+      ],
+      "severity": "low",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 14,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144395",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-22wc-j8c9-7gxg"
+      ],
+      "severity": "medium",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 15,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144403",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-6w8w-m5rc-xhvp"
+      ],
+      "severity": "low",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 16,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144353",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-hjx8-83j4-9x3q"
+      ],
+      "severity": "low",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 17,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144340",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-c7vg-7rqj-fjhq"
+      ],
+      "severity": "medium",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 18,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144394",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-fff3-xpx8-wvvv"
+      ],
+      "severity": "low",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 19,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144349",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-jcf5-mpj4-xfg8"
+      ],
+      "severity": "medium",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 20,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144387",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-j77v-qg7h-37qr"
+      ],
+      "severity": "low",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 21,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144405",
+      "fix_versions": [
+        "4.2.12"
+      ],
+      "aliases": [
+        "GHSA-386w-3w6q-9c53"
+      ],
+      "severity": "low",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 22,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144383",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-8gxc-gmm5-cjc4"
+      ],
+      "severity": "low",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 23,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144384",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-h4mc-mqxc-5vrm"
+      ],
+      "severity": "low",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 24,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144389",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-6hxh-7x44-pwfg"
+      ],
+      "severity": "low",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 25,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144392",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-f37p-fqrx-f498"
+      ],
+      "severity": "low",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 26,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144351",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-69rv-9gxw-r2jh"
+      ],
+      "severity": "low",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 27,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144339",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-57mc-wxv7-332q"
+      ],
+      "severity": "low",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 28,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144334",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-fmp2-7mgr-gp5h"
+      ],
+      "severity": "medium",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 29,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144338",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-5qxg-3g64-7g62"
+      ],
+      "severity": "low",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 30,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144381",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-gqj6-5294-r46r"
+      ],
+      "severity": "low",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 31,
+      "package": "filelock",
+      "affected": "4.2.4",
+      "id": "CVE-2026-144388",
+      "fix_versions": [
+        "4.3.0"
+      ],
+      "aliases": [
+        "GHSA-8f2v-28m2-26xx"
+      ],
+      "severity": "low",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "4.7.0",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 32,
+      "package": "opentelemetry-api",
+      "affected": "1.45.1",
+      "id": "CVE-2026-126360",
+      "fix_versions": [
+        "1.45.2"
+      ],
+      "aliases": [
+        "GHSA-mf5v-w3w3-f6cg"
+      ],
+      "severity": "medium",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "1.46.2",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 33,
+      "package": "orjson",
+      "affected": "3.13.0",
+      "id": "PYSEC-2026-4404",
+      "fix_versions": [],
+      "aliases": [
+        "CVE-2026-111186",
+        "GHSA-gxwc-9pfr-x84p"
+      ],
+      "severity": "high",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": null,
+      "status": "removed with legacy dependency chain",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 34,
+      "package": "orjson",
+      "affected": "3.13.0",
+      "id": "PYSEC-2026-4405",
+      "fix_versions": [],
+      "aliases": [
+        "CVE-2026-111189",
+        "GHSA-xx49-6mph-j9xm"
+      ],
+      "severity": "medium",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": null,
+      "status": "removed with legacy dependency chain",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 35,
+      "package": "orjson",
+      "affected": "3.13.0",
+      "id": "PYSEC-2026-4403",
+      "fix_versions": [],
+      "aliases": [
+        "CVE-2026-111182",
+        "GHSA-8w9h-qcf8-jg86"
+      ],
+      "severity": "high",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": null,
+      "status": "removed with legacy dependency chain",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 36,
+      "package": "orjson",
+      "affected": "3.13.0",
+      "id": "PYSEC-2026-4406",
+      "fix_versions": [],
+      "aliases": [
+        "CVE-2026-120506",
+        "GHSA-x24x-6cph-g679"
+      ],
+      "severity": "critical",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": null,
+      "status": "removed with legacy dependency chain",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 37,
+      "package": "orjson",
+      "affected": "3.13.0",
+      "id": "PYSEC-2026-4406",
+      "fix_versions": [],
+      "aliases": [
+        "CVE-2026-120506",
+        "GHSA-x24x-6cph-g679"
+      ],
+      "severity": "critical",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": null,
+      "status": "removed with legacy dependency chain",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 38,
+      "package": "orjson",
+      "affected": "3.13.0",
+      "id": "PYSEC-2026-4403",
+      "fix_versions": [],
+      "aliases": [
+        "CVE-2026-111182",
+        "GHSA-8w9h-qcf8-jg86"
+      ],
+      "severity": "high",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": null,
+      "status": "removed with legacy dependency chain",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 39,
+      "package": "orjson",
+      "affected": "3.13.0",
+      "id": "PYSEC-2026-4404",
+      "fix_versions": [],
+      "aliases": [
+        "CVE-2026-111186",
+        "GHSA-gxwc-9pfr-x84p"
+      ],
+      "severity": "high",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": null,
+      "status": "removed with legacy dependency chain",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 40,
+      "package": "orjson",
+      "affected": "3.13.0",
+      "id": "PYSEC-2026-4405",
+      "fix_versions": [],
+      "aliases": [
+        "CVE-2026-111189",
+        "GHSA-xx49-6mph-j9xm"
+      ],
+      "severity": "medium",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": null,
+      "status": "removed with legacy dependency chain",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 41,
+      "package": "pyasn1",
+      "affected": "0.6.4",
+      "id": "CVE-2026-119196",
+      "fix_versions": [
+        "0.6.5"
+      ],
+      "aliases": [
+        "GHSA-2qm8-x737-gmw5"
+      ],
+      "severity": "high",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "0.6.5",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 42,
+      "package": "pyasn1",
+      "affected": "0.6.4",
+      "id": "CVE-2026-119194",
+      "fix_versions": [
+        "0.6.5"
+      ],
+      "aliases": [
+        "GHSA-fm9c-5rcf-2q5p"
+      ],
+      "severity": "high",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "0.6.5",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 43,
+      "package": "pyasn1",
+      "affected": "0.6.4",
+      "id": "CVE-2026-119197",
+      "fix_versions": [
+        "0.6.5"
+      ],
+      "aliases": [
+        "GHSA-mm57-4v3p-rchx"
+      ],
+      "severity": "high",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "0.6.5",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    },
+    {
+      "match": 44,
+      "package": "pyasn1",
+      "affected": "0.6.4",
+      "id": "CVE-2026-119195",
+      "fix_versions": [
+        "0.6.5"
+      ],
+      "aliases": [
+        "GHSA-9m75-vc3g-4x39"
+      ],
+      "severity": "high",
+      "core_runtime_dependency": false,
+      "production_reachability": "Absent from base SDK. Application dependencies must be evaluated separately.",
+      "research_version": "0.6.5",
+      "status": "updated",
+      "residual": "Exposed if the frozen historical environment is installed. Advisory reachability in a given execution was not tested."
+    }
+  ]
+}
