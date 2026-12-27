@@ -9,3 +9,7 @@ Privately provide the affected revision, observed impact, synthetic reproduction
 The SDK checks requests crossing its dispatcher. The host controls identity, grants, trusted facts, policy versions, evidence, approval expiry, snapshots and handler behavior. Protect the process and database directory. A local user able to modify code, records or policies is outside this boundary. Use synthetic data in this research project.
 
 See the [threat model](docs/THREAT_MODEL.md), [M7 software review](reports/m7/review.md) and [SDK limits](docs/SDK.md). Use the dependency-free core separately from historical research environments. There is no certification or independent external audit.
+
+## Candidate boundaries
+
+M8 review confirmed that GitHub private vulnerability reporting remains disabled. Establish a monitored private contact before external enrollment. See [data handling and deployment responsibilities](docs/BETA.md) and [the current advisory inventory](reports/m8/dependencies.md). Rotate any exposed credentials from the affected host, restrict access to private backups and preserve minimal incident evidence. Never attach a production database to an issue.

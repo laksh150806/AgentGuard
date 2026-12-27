@@ -1,0 +1,29 @@
+name: Synthetic beta feedback
+description: Report setup friction, a non-sensitive defect or a documentation gap
+title: "[Beta] "
+body:
+  - type: markdown
+    attributes:
+      value: Public issue. Never include secrets, private logs, personal data or vulnerability details. Follow SECURITY.md for security concerns.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Installation
+        - SDK and policy
+        - Recovery
+        - Monitoring
+        - Documentation
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SDK version and Python minor version
+  - type: textarea
+    id: observation
+    attributes:
+      label: Synthetic steps, expected outcome and actual outcome
+    validations:
+      required: true
