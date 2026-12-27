@@ -11,6 +11,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/check.py
+      - run: python3 scripts/verify_m8.py
       - run: python3 scripts/build_mobile.py
   historical:
     runs-on: ubuntu-latest

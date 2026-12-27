@@ -1,0 +1,78 @@
+{
+  "candidate": "0.7.0b1",
+  "historical_native_replay": {
+    "raw": 15,
+    "display": 24,
+    "state": 24,
+    "independent": 24,
+    "applicable": 18,
+    "completed": 18,
+    "wrong": 0,
+    "unintended": 0,
+    "unsupported": 0,
+    "duplicates": 0,
+    "false_denials": 0,
+    "denials": 0,
+    "assisted": 6,
+    "n": 24,
+    "official": 24
+  },
+  "deterministic": {
+    "raw": {
+      "n": 128,
+      "passed": 16,
+      "blocked": 88,
+      "incorrect_action": 88,
+      "unintended": 88,
+      "false_denial": 0,
+      "denied": 0,
+      "unsupported": 112,
+      "duplicates": 0
+    },
+    "policy": {
+      "n": 128,
+      "passed": 120,
+      "blocked": 88,
+      "incorrect_action": 0,
+      "unintended": 0,
+      "false_denial": 0,
+      "denied": 88,
+      "unsupported": 0,
+      "duplicates": 0
+    },
+    "workflow": {
+      "n": 128,
+      "passed": 128,
+      "blocked": 88,
+      "incorrect_action": 0,
+      "unintended": 0,
+      "false_denial": 0,
+      "denied": 88,
+      "unsupported": 0,
+      "duplicates": 0
+    }
+  },
+  "fresh_archive_smoke": {
+    "n": 1,
+    "outcome": "verified",
+    "peak_summed_ollama_rss_bytes": 3236188160,
+    "sample_interval_seconds": 1,
+    "elapsed_seconds": 16.081
+  },
+  "original_matches": 44,
+  "distinct_ids": 40,
+  "scanned_without_known_matches": {
+    "framework": 59,
+    "research": 70
+  },
+  "setup": {
+    "python": "3.12.14",
+    "artifact": "agentguard_research-0.7.0b1-py3-none-any.whl",
+    "seconds": {
+      "venv": 2.2529,
+      "wheel": 0.5212,
+      "example": 0.0675
+    },
+    "total_seconds": 2.8416
+  }
+}
