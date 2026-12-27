@@ -109,3 +109,19 @@ A local Ollama application can use `OllamaClient` from `agentguard.ollama` with 
 ## Receipts and monitoring
 
 `request.response(raw_text)` confirms only verified expected writes. Use exported receipts for logs. Private receipts include principal and validated arguments. The host retains the authoritative state. See [monitoring setup](MONITORING.md) for credentials and the runnable synthetic producer. Bind `telemetry=Telemetry(local_exporter(token), {"archive":"archive"})` when constructing the dispatcher. Use non-sensitive aliases only. Delivery failures increment the failure counter. Never retry a write to repair monitoring.
+
+## Public API by responsibility
+
+| Interface | Host responsibility |
+| --- | --- |
+| Tool, scalar_schema, Decision | Declare input types and supply a guarded handler with independent state verification. |
+| ExecutionContext, HostFacts, IntentContract, Authority | Bind authenticated identity, grants, permitted values, evidence, preconditions and approval. |
+| Policy.from_json | Validate the versioned declaration before constructing the dispatcher. Treat validation errors as a configuration stop. |
+| Dispatcher.request, ExecutionRequest.execute | Open a request and dispatch one exact proposal. Preserve the same request for its response. |
+| Workflow.run, cancel, reconcile | Inspect Outcome.state and receipt. Handle WorkflowError without guessing or reissuing effects. |
+| Journal.action, DurableAction, Record | Claim stable tenant-scoped keys on local disk. Handle JournalError by stopping writes. Recover using authoritative application evidence. |
+| ExecutionReceipt.export, AuditEvent | Export only reviewed redacted fields. Restrict access to private objects. |
+| ExecutionStore, StoredAction, EventExporter | Structural integration protocols. Custom implementations must preserve the documented semantics. |
+| Telemetry, local_exporter | Emit optional redacted events. Handle delivery failures independently. |
+
+Try the [guided installation](QUICKSTART.md), [uncertain example](../examples/uncertain.py) and [upgrade notes](../CHANGELOG.md). Built-in persistence and provisioning require POSIX.
