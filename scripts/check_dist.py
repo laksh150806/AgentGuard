@@ -14,6 +14,7 @@ def check_archive(path):
     if path.suffix==".whl":
         with zipfile.ZipFile(path) as wheel:
             names=wheel.namelist()
+            assert all(not n.endswith((".lock",".db","tokens.json","requirements.txt")) for n in names)
             assert len(names)==len(set(names)) and wheel.testzip() is None
             record,=[n for n in names if n.endswith(".dist-info/RECORD")]
             rows=list(csv.reader(wheel.read(record).decode().splitlines()))
@@ -51,7 +52,8 @@ with TemporaryDirectory() as tmp:
         invoke("-m","pip","install","--no-deps",str(artifact))
         invoke("-c", """import agentguard as ag
 from pathlib import Path
-from importlib.metadata import version
+from importlib.metadata import version, requires
+assert all("extra ==" in r for r in requires("agentguard-research") or [])
 assert version('agentguard-research') == ag.__version__
 assert all(getattr(ag, name) for name in ag.__all__)
 root = Path(ag.__file__).parent

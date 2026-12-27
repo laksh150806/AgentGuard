@@ -1,0 +1,10 @@
+{
+  "python": "3.12.14",
+  "artifact": "agentguard_research-0.7.0b1-py3-none-any.whl",
+  "seconds": {
+    "venv": 2.2529,
+    "wheel": 0.5212,
+    "example": 0.0675
+  },
+  "total_seconds": 2.8416
+}

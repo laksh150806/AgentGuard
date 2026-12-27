@@ -1,4 +1,4 @@
-# AgentGuard Python SDK 0.6.0
+# AgentGuard Python SDK 0.7.0b1
 
 ## Install and run
 

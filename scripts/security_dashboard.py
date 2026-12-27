@@ -44,6 +44,16 @@ for n in (1,10,50,100):
 <small>{m["median_us"]/1000:,.1f} ms median · {m["success_per_second"]:.1f} ops/s · {len(m["failures"])} errors</small></div>''')
 out.extend(['<p>Concurrent writers queue behind SQLite commits. These local results do not establish production capacity. Cross-host deduplication and automatic recovery of uncertain writes are unsupported.</p>',
             '<a href="https://github.com/laksh150806/AgentGuard/tree/main/reports/m7">Review evidence and dependency findings →</a></article></section>'])
+metrics=json.loads((root/"reports/m8/comparison.json").read_text())
+out[-1]=out[-1].removesuffix("</section>")
+out.append('<article class="study"><small>RECORDED · LOCAL SQLITE · M8</small><h2>Durable execution latency</h2><p>Same-machine control → queued writer admission. The handler runs outside the lock. Measurements include authorization and receipt handling.</p>')
+for n in (1,10,50,100):
+    a,b=[metrics[k][f"sessions_{n}"] for k in ("control","optimized")]
+    out.append(f"""<div class="load"><b>{n} workers</b>
+<progress aria-label="Optimized p95 in microseconds, {n} workers" value="{b['p95_us']}" max="{metrics['control']['sessions_100']['p95_us']}"></progress>
+<span>{a['p95_us']/1000:.2f} → {b['p95_us']/1000:.2f} ms p95</span>
+<small>Median {a['median_us']/1000:.2f} → {b['median_us']/1000:.2f} ms · {b['success_per_second']:.1f} ops/s</small></div>""")
+out.append('<p>Median latency increased at 1, 10 and 50 workers. These synthetic measurements cover a single host.</p><a href="https://github.com/laksh150806/AgentGuard/tree/main/reports/m8">Inspect the control and candidate →</a></article></section>')
 path=root/"web/monitor/index.html"
 html=path.read_text()
 start,end="<!-- M7 -->","<!-- /M7 -->"

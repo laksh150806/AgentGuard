@@ -1,0 +1,724 @@
+{
+  "profile": "framework",
+  "python": "3.12.14",
+  "components": [
+    {
+      "name": "agentguard-research",
+      "version": "0.7.0b1",
+      "declared_license": "NOASSERTION",
+      "requirements": [
+        "langchain-core<2,>=1; extra == \"langchain\"",
+        "langgraph<2,>=1; extra == \"langgraph\"",
+        "openai-agents<1,>=0.4; extra == \"agents\""
+      ]
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "declared_license": "MIT",
+      "requirements": []
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "declared_license": "MIT",
+      "requirements": [
+        "exceptiongroup>=1.0.2; python_version < \"3.11\"",
+        "idna>=2.8",
+        "typing_extensions>=4.16.0; python_version < \"3.15\"",
+        "trio>=0.32.0; extra == \"trio\""
+      ]
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "declared_license": "MIT",
+      "requirements": []
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "declared_license": "Mozilla Public License 2.0 (MPL 2.0)",
+      "requirements": []
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "declared_license": "MIT-0",
+      "requirements": [
+        "pycparser; implementation_name != \"PyPy\""
+      ]
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "declared_license": "MIT",
+      "requirements": []
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "declared_license": "BSD-3-Clause",
+      "requirements": []
+    },
+    {
+      "name": "cryptography",
+      "version": "51.0.1",
+      "declared_license": "Apache-2.0 OR BSD-3-Clause",
+      "requirements": [
+        "cffi>=2.0.0 ; platform_python_implementation != 'PyPy'",
+        "cffi>=2.1.1 ; python_full_version >= '3.15' and platform_python_implementation != 'PyPy'",
+        "typing-extensions>=4.13.2 ; python_full_version < '3.11'",
+        "bcrypt>=3.1.5 ; extra == 'ssh'"
+      ]
+    },
+    {
+      "name": "distro",
+      "version": "1.9.0",
+      "declared_license": "Apache Software License",
+      "requirements": []
+    },
+    {
+      "name": "griffelib",
+      "version": "2.5.0",
+      "declared_license": "ISC",
+      "requirements": [
+        "prune-source>=0.1.6; extra == 'faster'",
+        "pip>=24.0; extra == 'pypi'",
+        "platformdirs>=4.2; extra == 'pypi'",
+        "wheel>=0.42; extra == 'pypi'"
+      ]
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "declared_license": "MIT License",
+      "requirements": []
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "declared_license": "BSD-3-Clause",
+      "requirements": [
+        "certifi",
+        "h11>=0.16",
+        "anyio<5.0,>=4.0; extra == 'asyncio'",
+        "h2<5,>=3; extra == 'http2'",
+        "socksio==1.*; extra == 'socks'",
+        "trio<1.0,>=0.22.0; extra == 'trio'"
+      ]
+    },
+    {
+      "name": "httpcore2",
+      "version": "2.18.1",
+      "declared_license": "BSD-3-Clause",
+      "requirements": [
+        "h11>=0.16",
+        "truststore>=0.10",
+        "anyio<5.0,>=4.5.0; extra == 'asyncio'",
+        "h2<5,>=3; extra == 'http2'",
+        "socksio==1.*; extra == 'socks'",
+        "trio<1.0,>=0.34.0; extra == 'trio'"
+      ]
+    },
+    {
+      "name": "httpx",
+      "version": "0.29.0",
+      "declared_license": "BSD-3-Clause",
+      "requirements": [
+        "anyio",
+        "certifi",
+        "httpcore==1.*",
+        "idna",
+        "brotli; (platform_python_implementation == 'CPython') and extra == 'brotli'",
+        "brotlicffi; (platform_python_implementation != 'CPython') and extra == 'brotli'",
+        "click==8.*; extra == 'cli'",
+        "pygments==2.*; extra == 'cli'",
+        "rich<15,>=10; extra == 'cli'",
+        "h2<5,>=3; extra == 'http2'",
+        "socksio==1.*; extra == 'socks'",
+        "zstandard>=0.18.0; extra == 'zstd'"
+      ]
+    },
+    {
+      "name": "httpx2",
+      "version": "2.18.1",
+      "declared_license": "BSD-3-Clause",
+      "requirements": [
+        "anyio>=4.10; sys_platform != 'emscripten'",
+        "httpcore2==2.18.1; sys_platform != 'emscripten'",
+        "httpx2-jsfetch; sys_platform == 'emscripten' and python_version >= '3.12'",
+        "idna>=3.18",
+        "truststore>=0.10; sys_platform != 'emscripten'",
+        "typing-extensions>=4.5.0; python_version < '3.13'",
+        "brotli>=1.2.0; (platform_python_implementation == 'CPython') and extra == 'brotli'",
+        "brotlicffi>=1.2.0.2; (platform_python_implementation != 'CPython') and extra == 'brotli'",
+        "click>=8.4.2; extra == 'cli'",
+        "pygments==2.*; extra == 'cli'",
+        "rich<16,>=10; extra == 'cli'",
+        "h2<5,>=3; extra == 'http2'",
+        "socksio==1.*; extra == 'socks'",
+        "wsproto>=1.2; extra == 'ws'",
+        "backports-zstd>=1.0.0; (python_version <= '3.13') and extra == 'zstd'"
+      ]
+    },
+    {
+      "name": "idna",
+      "version": "3.22",
+      "declared_license": "BSD-3-Clause",
+      "requirements": [
+        "ruff >= 0.16.0 ; extra == \"all\"",
+        "mypy >= 1.11.2 ; extra == \"all\"",
+        "ty >= 0.0.37 ; extra == \"all\"",
+        "pytest >= 8.3.2 ; extra == \"all\"",
+        "hypothesis >= 6.141.1 ; extra == \"all\"",
+        "coverage >= 7.10.0 ; extra == \"all\""
+      ]
+    },
+    {
+      "name": "jiter",
+      "version": "0.21.0",
+      "declared_license": "MIT",
+      "requirements": []
+    },
+    {
+      "name": "jsonpatch",
+      "version": "1.49",
+      "declared_license": "BSD-3-Clause",
+      "requirements": [
+        "jsonpointer>=3.8"
+      ]
+    },
+    {
+      "name": "jsonpointer",
+      "version": "3.12",
+      "declared_license": "BSD-3-Clause",
+      "requirements": []
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "declared_license": "MIT",
+      "requirements": [
+        "attrs>=22.2.0",
+        "jsonschema-specifications>=2023.03.6",
+        "referencing>=0.28.4",
+        "rpds-py>=0.25.0",
+        "fqdn; extra == 'format'",
+        "idna; extra == 'format'",
+        "isoduration; extra == 'format'",
+        "jsonpointer>1.13; extra == 'format'",
+        "rfc3339-validator; extra == 'format'",
+        "rfc3987; extra == 'format'",
+        "uri-template; extra == 'format'",
+        "webcolors>=1.11; extra == 'format'",
+        "fqdn; extra == 'format-nongpl'",
+        "idna; extra == 'format-nongpl'",
+        "isoduration; extra == 'format-nongpl'",
+        "jsonpointer>1.13; extra == 'format-nongpl'",
+        "rfc3339-validator; extra == 'format-nongpl'",
+        "rfc3986-validator>0.1.0; extra == 'format-nongpl'",
+        "rfc3987-syntax>=1.1.0; extra == 'format-nongpl'",
+        "uri-template; extra == 'format-nongpl'",
+        "webcolors>=24.6.0; extra == 'format-nongpl'"
+      ]
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "declared_license": "MIT",
+      "requirements": [
+        "referencing>=0.31.0"
+      ]
+    },
+    {
+      "name": "langchain-core",
+      "version": "1.9.6",
+      "declared_license": "MIT License",
+      "requirements": [
+        "certifi>=2026.10.19",
+        "httpx>=0.23.0",
+        "jsonpatch>=1.33.0",
+        "jsonpointer>=1.9",
+        "langchain-protocol>=0.0.22",
+        "langsmith<1.0.0,>=0.16.12",
+        "packaging>=23.2.0",
+        "pydantic<3.0.0,>=2.7.4",
+        "pyyaml>=5.3.0",
+        "tenacity!=8.4.0,>=8.1.0",
+        "typing-extensions>=4.7.0",
+        "uuid-utils>=0.12.0"
+      ]
+    },
+    {
+      "name": "langchain-protocol",
+      "version": "0.0.22",
+      "declared_license": "MIT License",
+      "requirements": [
+        "typing-extensions<5.0.0,>=4.13.0"
+      ]
+    },
+    {
+      "name": "langgraph",
+      "version": "1.3.6",
+      "declared_license": "MIT",
+      "requirements": [
+        "langchain-core<2,>=1.4.7",
+        "langgraph-checkpoint<5.0.0,>=4.4.2",
+        "langgraph-prebuilt<1.3.0,>=1.2.0",
+        "langgraph-sdk<0.5.0,>=0.4.16",
+        "pydantic>=2.7.4",
+        "xxhash>=3.5.0"
+      ]
+    },
+    {
+      "name": "langgraph-checkpoint",
+      "version": "4.4.2",
+      "declared_license": "MIT",
+      "requirements": [
+        "langchain-core>=0.2.38",
+        "ormsgpack>=1.12.0"
+      ]
+    },
+    {
+      "name": "langgraph-prebuilt",
+      "version": "1.2.0",
+      "declared_license": "MIT",
+      "requirements": [
+        "langchain-core>=1.3.1",
+        "langgraph-checkpoint<5.0.0,>=2.1.0"
+      ]
+    },
+    {
+      "name": "langgraph-sdk",
+      "version": "0.4.17",
+      "declared_license": "MIT",
+      "requirements": [
+        "httpx>=0.25.2",
+        "langchain-core<2,>=1.4.0",
+        "langchain-protocol>=0.0.15",
+        "meteorjson>=3.13.0",
+        "websockets>=14"
+      ]
+    },
+    {
+      "name": "langsmith",
+      "version": "0.18.2",
+      "declared_license": "MIT",
+      "requirements": [
+        "anyio<5,>=3.5.0",
+        "distro<2,>=1.7.0",
+        "httpx2<3,>=2",
+        "meteorjson>=3.13.0; platform_python_implementation != 'PyPy'",
+        "packaging>=23.2",
+        "pydantic<3,>=2",
+        "requests-toolbelt>=1.0.0",
+        "requests>=2.0.0",
+        "sniffio",
+        "typing-extensions<5,>=4.14",
+        "uuid-utils<2.0,>=0.12.0",
+        "websockets>=15.0",
+        "xxhash>=3.0.0",
+        "zstandard>=0.23.0",
+        "aiohttp<4,>=3.14.3; extra == 'aiohttp'",
+        "httpx-aiohttp>=0.1.9; extra == 'aiohttp'",
+        "claude-agent-sdk>=0.1.0; extra == 'claude-agent-sdk'",
+        "google-genai>=1.75; extra == 'gemini-live'",
+        "google-adk>=1.0.0; extra == 'google-adk'",
+        "wrapt>=1.16.0; extra == 'google-adk'",
+        "google-adk>=2.3.0; extra == 'google-adk-live'",
+        "langsmith-pyo3>=0.1.0rc2; extra == 'langsmith-pyo3'",
+        "cachetools>=5.0.0; extra == 'livekit'",
+        "livekit-agents<2,>=1.9.0; extra == 'livekit'",
+        "opentelemetry-api>=1.45.2; extra == 'livekit'",
+        "opentelemetry-exporter-otlp-proto-http>=1.30.0; extra == 'livekit'",
+        "opentelemetry-sdk>=1.30.0; extra == 'livekit'",
+        "openai-agents>=0.0.3; extra == 'openai-agents'",
+        "openai-agents>=0.0.3; extra == 'openai-realtime'",
+        "openai>=1.50; extra == 'openai-realtime'",
+        "opentelemetry-api>=1.45.2; extra == 'otel'",
+        "opentelemetry-exporter-otlp-proto-http>=1.30.0; extra == 'otel'",
+        "opentelemetry-sdk>=1.30.0; extra == 'otel'",
+        "cachetools>=5.0.0; extra == 'pipecat'",
+        "opentelemetry-api>=1.45.2; extra == 'pipecat'",
+        "opentelemetry-exporter-otlp-proto-http>=1.30.0; extra == 'pipecat'",
+        "opentelemetry-sdk>=1.30.0; extra == 'pipecat'",
+        "pipecat-ai>=1.0; extra == 'pipecat'",
+        "pytest>=7.0.0; extra == 'pytest'",
+        "rich>=13.9.4; extra == 'pytest'",
+        "vcrpy>=7.0.0; extra == 'pytest'",
+        "pyjwt[crypto]>=2.8.0; extra == 'sandbox-auth'",
+        "opentelemetry-api>=1.45.2; extra == 'strands-agents'",
+        "opentelemetry-exporter-otlp-proto-http>=1.30.0; extra == 'strands-agents'",
+        "opentelemetry-sdk>=1.30.0; extra == 'strands-agents'",
+        "strands-agents-tools<0.10,>=0.2.0; extra == 'strands-agents'",
+        "strands-agents>=0.1.0; extra == 'strands-agents'",
+        "vcrpy>=7.0.0; extra == 'vcr'"
+      ]
+    },
+    {
+      "name": "mcp",
+      "version": "2.4.1",
+      "declared_license": "MIT License",
+      "requirements": [
+        "anyio>=4.10; python_version >= '3.14'",
+        "anyio>=4.9; python_version < '3.14'",
+        "httpx2>=2.10.0",
+        "jsonschema>=4.20.0",
+        "mcp-types==2.4.1",
+        "opentelemetry-api>=1.28.0",
+        "pydantic>=2.12.0; python_version < '3.15'",
+        "pydantic>=2.14.0; python_version >= '3.15'",
+        "pyjwt[crypto]>=2.10.1",
+        "python-multipart>=0.0.9",
+        "pywin32>=311; sys_platform == 'win32' and python_version < '3.15'",
+        "pywin32>=312; sys_platform == 'win32' and python_version >= '3.15'",
+        "sse-starlette>=3.0.0",
+        "starlette>=0.27; python_version < '3.14'",
+        "starlette>=0.48.0; python_version >= '3.14'",
+        "typing-extensions>=4.13.0",
+        "typing-inspection>=0.4.1",
+        "uvicorn>=0.31.1; sys_platform != 'emscripten'",
+        "python-dotenv>=1.0.0; extra == 'cli'",
+        "typer>=0.16.0; extra == 'cli'",
+        "rich>=13.9.4; extra == 'rich'",
+        "pyyaml>=6.0.2; extra == 'skills'"
+      ]
+    },
+    {
+      "name": "mcp-types",
+      "version": "2.4.1",
+      "declared_license": "MIT License",
+      "requirements": [
+        "pydantic>=2.12.0; python_version < '3.15'",
+        "pydantic>=2.14.0; python_version >= '3.15'",
+        "typing-extensions>=4.13.0"
+      ]
+    },
+    {
+      "name": "meteorjson",
+      "version": "3.13.0",
+      "declared_license": "MPL-2.0 AND (Apache-2.0 OR MIT)",
+      "requirements": [
+        "meteorjson-orjson~=0.1.0 ; extra == 'orjson'"
+      ]
+    },
+    {
+      "name": "openai",
+      "version": "3.76.1",
+      "declared_license": "Apache-2.0",
+      "requirements": [
+        "anyio<5,>=4.10.0",
+        "httpx2<3,>=2.12.0",
+        "jiter<1,>=0.16.0",
+        "pydantic!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,<3,>=1.10.13",
+        "sniffio",
+        "typing-extensions<5,>=4.14",
+        "aiohttp>=3.14.4; extra == 'aiohttp'",
+        "multidict>=6.9.1; extra == 'aiohttp'",
+        "yarl>=1.25.1; extra == 'aiohttp'",
+        "botocore<2,>=1.40.0; extra == 'bedrock'",
+        "urllib3<3,>=2.7.0; extra == 'bedrock'",
+        "numpy>=1; extra == 'datalib'",
+        "pandas>=1.2.3; extra == 'datalib'",
+        "websockets<18,>=13; extra == 'realtime'",
+        "google-auth[requests]<3,>=2.36; extra == 'vertex'",
+        "numpy>=2.0.2; extra == 'voice-helpers'",
+        "sounddevice>=0.5.1; extra == 'voice-helpers'"
+      ]
+    },
+    {
+      "name": "openai-agents",
+      "version": "0.29.0",
+      "declared_license": "MIT",
+      "requirements": [
+        "certifi>=2026.10.19",
+        "griffelib<3,>=2",
+        "httpx2>=2.12.0",
+        "mcp!=2.0.*,!=2.1.*,<3,>=1.30.0; python_version >= '3.10'",
+        "openai<4,>=3.48.0",
+        "pydantic<3,>=2.12.2",
+        "pyjwt>=2.15.0",
+        "python-multipart>=0.0.31",
+        "requests<3,>=2.0",
+        "starlette>=1.3.1",
+        "typing-extensions<5,>=4.12.2",
+        "urllib3>=2.8.0",
+        "websockets<18,>=15.0",
+        "a2a-sdk[http-server]<2,>=1.4.0; extra == 'a2a'",
+        "protobuf!=6.30.*,!=6.31.*,!=6.32.*,!=6.33.0.*,!=6.33.1.*,!=6.33.2.*,!=6.33.3.*,!=6.33.4.*,>=5.29.6; extra == 'a2a'",
+        "any-llm-sdk<2,>=1.11.0; (python_version >= '3.11') and extra == 'any-llm'",
+        "pygments>=2.20.0; (python_version >= '3.11') and extra == 'any-llm'",
+        "aiohttp<4,>=3.14.3; extra == 'blaxel'",
+        "blaxel>=0.2.50; extra == 'blaxel'",
+        "aiohttp<4,>=3.14.3; extra == 'cloudflare'",
+        "aiohttp<4,>=3.14.3; extra == 'dapr'",
+        "dapr>=1.16.0; extra == 'dapr'",
+        "grpcio>=1.60.0; extra == 'dapr'",
+        "protobuf!=6.30.*,!=6.31.*,!=6.32.*,!=6.33.0.*,!=6.33.1.*,!=6.33.2.*,!=6.33.3.*,!=6.33.4.*,>=5.29.6; extra == 'dapr'",
+        "aiohttp<4,>=3.14.3; extra == 'daytona'",
+        "daytona<1,>=0.226.1; extra == 'daytona'",
+        "protobuf!=6.30.*,!=6.31.*,!=6.32.*,!=6.33.0.*,!=6.33.1.*,!=6.33.2.*,!=6.33.3.*,!=6.33.4.*,>=5.29.6; extra == 'daytona'",
+        "docker>=6.1; extra == 'docker'",
+        "e2b-code-interpreter==2.8.1; extra == 'e2b'",
+        "e2b==2.31.0; extra == 'e2b'",
+        "h2>=4.4.1; extra == 'e2b'",
+        "protobuf!=6.30.*,!=6.31.*,!=6.32.*,!=6.33.0.*,!=6.33.1.*,!=6.33.2.*,!=6.33.3.*,!=6.33.4.*,>=5.29.6; extra == 'e2b'",
+        "pygments>=2.20.0; extra == 'e2b'",
+        "cryptography<51,>=45.0; extra == 'encrypt'",
+        "aiohttp<4,>=3.14.3; extra == 'litellm'",
+        "filelock>=3.20.3; extra == 'litellm'",
+        "litellm>=1.83.0; extra == 'litellm'",
+        "aiohttp<4,>=3.14.3; extra == 'modal'",
+        "cbor2>=5.9.0; extra == 'modal'",
+        "h2>=4.4.1; extra == 'modal'",
+        "modal==1.4.3; extra == 'modal'",
+        "protobuf!=6.30.*,!=6.31.*,!=6.32.*,!=6.33.0.*,!=6.33.1.*,!=6.33.2.*,!=6.33.3.*,!=6.33.4.*,>=5.29.6; extra == 'modal'",
+        "pygments>=2.20.0; extra == 'modal'",
+        "pymongo>=4.18.3; extra == 'mongodb'",
+        "websockets<18,>=15.0; extra == 'realtime'",
+        "redis>=7; extra == 'redis'",
+        "boto3>=1.34; extra == 's3'",
+        "asyncpg>=0.29.0; extra == 'sqlalchemy'",
+        "sqlalchemy[asyncio]>=2.0; extra == 'sqlalchemy'",
+        "protobuf!=6.30.*,!=6.31.*,!=6.32.*,!=6.33.0.*,!=6.33.1.*,!=6.33.2.*,!=6.33.3.*,!=6.33.4.*,>=5.29.6; extra == 'temporal'",
+        "pygments>=2.20.0; extra == 'temporal'",
+        "temporalio==1.34.0; extra == 'temporal'",
+        "textual<8.3,>=8.2.3; extra == 'temporal'",
+        "cbor2>=5.9.0; extra == 'vercel'",
+        "vercel-sandbox<0.9,>=0.7.0; extra == 'vercel'",
+        "graphviz>=0.17; extra == 'viz'",
+        "numpy<3,>=2.2.0; (python_version >= '3.10') and extra == 'voice'",
+        "websockets<18,>=15.0; extra == 'voice'"
+      ]
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.46.2",
+      "declared_license": "Apache-2.0",
+      "requirements": [
+        "typing-extensions>=4.5.0"
+      ]
+    },
+    {
+      "name": "ormsgpack",
+      "version": "1.13.1",
+      "declared_license": "Apache-2.0 OR MIT",
+      "requirements": []
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "declared_license": "Apache-2.0 OR BSD-2-Clause",
+      "requirements": []
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "declared_license": "BSD-3-Clause",
+      "requirements": []
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "declared_license": "MIT",
+      "requirements": [
+        "annotated-types>=0.6.0",
+        "pydantic-core==2.50.5",
+        "typing-extensions>=4.16.0",
+        "typing-inspection>=0.4.4",
+        "email-validator>=2.0.0; extra == 'email'",
+        "tzdata; (platform_system == 'Windows') and extra == 'timezone'"
+      ]
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "declared_license": "MIT",
+      "requirements": [
+        "typing-extensions>=4.16.0"
+      ]
+    },
+    {
+      "name": "PyJWT",
+      "version": "2.15.1",
+      "declared_license": "MIT",
+      "requirements": [
+        "typing_extensions>=4.0; python_version < \"3.11\"",
+        "cryptography>=3.4.0; extra == \"crypto\""
+      ]
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.37",
+      "declared_license": "Apache-2.0",
+      "requirements": []
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.5",
+      "declared_license": "MIT License",
+      "requirements": []
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "declared_license": "MIT",
+      "requirements": [
+        "attrs>=22.2.0",
+        "rpds-py>=0.7.0",
+        "typing-extensions>=4.4.0; python_version < '3.13'"
+      ]
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2",
+      "declared_license": "Apache Software License",
+      "requirements": [
+        "charset_normalizer<4,>=2",
+        "idna<4,>=2.5",
+        "urllib3<3,>=1.26",
+        "certifi>=2023.5.7",
+        "PySocks!=1.5.7,>=1.5.6; extra == \"socks\"",
+        "chardet<8,>=3.0.2; extra == \"use-chardet-on-py3\""
+      ]
+    },
+    {
+      "name": "requests-toolbelt",
+      "version": "1.0.0",
+      "declared_license": "Apache Software License",
+      "requirements": [
+        "requests (<3.0.0,>=2.0.1)"
+      ]
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "declared_license": "MIT",
+      "requirements": []
+    },
+    {
+      "name": "sniffio",
+      "version": "1.3.1",
+      "declared_license": "MIT License, Apache Software License",
+      "requirements": []
+    },
+    {
+      "name": "sse-starlette",
+      "version": "4.0.1",
+      "declared_license": "BSD-3-Clause",
+      "requirements": [
+        "starlette>=0.49.1",
+        "anyio>=4.7.0",
+        "uvicorn>=0.34.0; extra == \"examples\"",
+        "fastapi>=0.115.12; extra == \"examples\"",
+        "pydantic>=2; extra == \"examples\"",
+        "sqlalchemy[asyncio]>=2.0.41; extra == \"examples-db\"",
+        "aiosqlite>=0.21.0; extra == \"examples-db\"",
+        "uvicorn>=0.34.0; extra == \"uvicorn\"",
+        "granian>=2.3.1; extra == \"granian\"",
+        "daphne>=4.2.0; extra == \"daphne\""
+      ]
+    },
+    {
+      "name": "starlette",
+      "version": "1.11.2",
+      "declared_license": "BSD-3-Clause",
+      "requirements": [
+        "anyio<5,>=4.0.0",
+        "typing-extensions>=4.10.0; python_version < '3.13'",
+        "httpx2>=2.0.0; extra == 'full'",
+        "httpx<0.29.0,>=0.27.0; extra == 'full'",
+        "itsdangerous; extra == 'full'",
+        "jinja2; extra == 'full'",
+        "opentelemetry-api; extra == 'full'",
+        "python-multipart>=0.0.18; extra == 'full'",
+        "pyyaml; extra == 'full'"
+      ]
+    },
+    {
+      "name": "tenacity",
+      "version": "9.2.1",
+      "declared_license": "Apache-2.0",
+      "requirements": [
+        "reno; extra == 'doc'",
+        "sphinx; extra == 'doc'",
+        "pytest; extra == 'test'",
+        "tornado>=6.0; extra == 'test'"
+      ]
+    },
+    {
+      "name": "truststore",
+      "version": "0.10.5",
+      "declared_license": "MIT",
+      "requirements": []
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "declared_license": "MIT",
+      "requirements": [
+        "typing-extensions>=4.15.0"
+      ]
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "declared_license": "PSF-2.0",
+      "requirements": []
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.1",
+      "declared_license": "MIT",
+      "requirements": [
+        "brotli>=1.2.0; (platform_python_implementation == 'CPython') and extra == 'brotli'",
+        "brotlicffi>=1.2.1.0; (platform_python_implementation != 'CPython') and extra == 'brotli'",
+        "h2<5,>=4; extra == 'h2'",
+        "pysocks!=1.5.7,<2.0,>=1.5.6; extra == 'socks'",
+        "backports-zstd>=1.0.0; (python_version < '3.14') and extra == 'zstd'"
+      ]
+    },
+    {
+      "name": "uuid_utils",
+      "version": "1.3.0",
+      "declared_license": "BSD-3-Clause",
+      "requirements": []
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.58.0",
+      "declared_license": "BSD-3-Clause",
+      "requirements": [
+        "click>=7.0",
+        "h11>=0.8",
+        "httptools>=0.8.0; extra == 'standard'",
+        "python-dotenv>=0.13; extra == 'standard'",
+        "pyyaml>=5.1; extra == 'standard'",
+        "uvloop>=0.15.1; (sys_platform != 'win32' and (sys_platform != 'cygwin' and platform_python_implementation != 'PyPy')) and extra == 'standard'",
+        "watchfiles>=0.20; extra == 'standard'",
+        "websockets>=13.0; extra == 'standard'"
+      ]
+    },
+    {
+      "name": "websockets",
+      "version": "17.4",
+      "declared_license": "BSD-3-Clause",
+      "requirements": []
+    },
+    {
+      "name": "xxhash",
+      "version": "4.1.0",
+      "declared_license": "BSD-2-Clause",
+      "requirements": []
+    },
+    {
+      "name": "zstandard",
+      "version": "0.26.0",
+      "declared_license": "BSD-3-Clause",
+      "requirements": [
+        "cffi>=2.1.0; platform_python_implementation != \"PyPy\" and extra == \"cffi\""
+      ]
+    }
+  ]
+}

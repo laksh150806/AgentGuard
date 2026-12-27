@@ -4,14 +4,21 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentguard-research"
-version = "0.6.0"
+version = "0.7.0b1"
 description = "Local-first tool authorization, verified execution and agent monitoring"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
+classifiers = ["Development Status :: 4 - Beta", "Typing :: Typed", "Programming Language :: Python :: 3 :: Only"]
+
+[project.urls]
+Repository = "https://github.com/laksh150806/AgentGuard"
+Documentation = "https://github.com/laksh150806/AgentGuard/blob/main/docs/SDK.md"
 
 [project.scripts]
 agentguard = "agentguard.cli:main"
+agentguard-admin = "agentguard.admin:main"
+agentguard-monitor = "agentguard.monitor:main"
 
 [project.optional-dependencies]
 langchain = ["langchain-core>=1,<2"]
