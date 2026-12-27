@@ -44,7 +44,8 @@ def check(browser, url, token=None):
         assert "examples/frameworks.py" in page.inner_text("#guide")
         page.click("[data-tab=security]")
         assert page.locator("#security details").count()==8
-        assert page.locator("#security progress").count()==4
+        assert page.locator("#security progress").count()==8
+        assert "643.76" in page.inner_text("#security")
         page.locator("#security summary").first.click()
         assert "False denials" in page.inner_text("#security")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

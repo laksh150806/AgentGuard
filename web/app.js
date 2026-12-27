@@ -183,3 +183,10 @@ function showPolicy() {
 }
 policyPicker.addEventListener('change', showPolicy);
 showPolicy();
+
+$('adapter').addEventListener('change', event => {
+  const name = event.target.value;
+  const install = ['agents','langgraph','langchain'].includes(name)
+    ? "python -m pip install '.[" + name + "]'\n" : '';
+  $('snippet').textContent = install + "python examples/frameworks.py " + name;
+});

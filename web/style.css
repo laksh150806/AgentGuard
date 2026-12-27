@@ -2,3 +2,44 @@
 .receipt-card{margin:14px 0;padding:14px 18px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
 .receipt-card h3{margin:0 0 8px;overflow-wrap:anywhere}.receipt-card dl{display:grid;grid-template-columns:max-content 1fr;gap:5px 18px;margin:0;font-size:14px}
 .receipt-card dt{color:var(--muted)}.receipt-card dd{margin:0}.receipt-answer,#receipt-raw{white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Product pages and recorded console share the same palette. */
+:root{--bg:#080f16;--card:#101d27;--line:#243541;--mint:#68efd2;--muted:#a4b7c6;--ink:#f2f7fc}
+body{background:radial-gradient(ellipse at 75% 300px,#0c272c,transparent 530px),var(--bg)}
+.skip{position:absolute;top:-100px}.skip:focus{top:10px;background:var(--bg);padding:10px}
+main,header{max-width:1220px;padding-inline:48px}
+header{padding-block:21px;gap:22px}.brand{font-size:22px}.links,.cta{display:flex;align-items:center;gap:28px}
+.links a,.repo,.cta a{color:var(--ink);font-size:14px;font-weight:550}.links a{color:#c3d1dd}
+.repo,.cta a{padding:10px 18px;border-radius:7px;border:1px solid #344553}
+.cta{gap:12px;flex-wrap:wrap}.cta a{padding:13px 21px}.cta a:first-child{background:var(--mint);border-color:transparent;color:#071916;font-weight:700}
+.cta a:hover,.repo:hover{text-decoration:none;border-color:var(--mint);box-shadow:0 0 20px #68efd21a}
+.mast{display:grid;grid-template-columns:1.22fr 1fr;gap:4%;align-items:center;padding:82px 0}
+.eyebrow{font-size:12px;letter-spacing:1.5px}.mast i{display:inline-block;width:7px;height:7px;background:var(--mint);border-radius:50%;margin-right:8px}
+h1{font-size:clamp(38px,5.32vw,68px);letter-spacing:-.065em;font-weight:630;line-height:1.07;margin:24px 0}
+h1 span{color:var(--mint)}.lead{max-width:490px;font-size:18px;line-height:1.65;color:#b2c2d0;margin:0 0 32px}
+.circuit{margin:0;background:linear-gradient(150deg,#102832ab,#091520);border:1px solid #2e4851;border-radius:16px;padding:22px;box-shadow:0 28px 84px #0003}
+.circuit svg{display:block;width:100%}.circuit figcaption,.circuit div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.circuit figcaption{font:11px monospace;letter-spacing:1px;color:var(--muted)}.circuit figcaption span,.circuit strong{color:var(--mint)}
+.circuit div{border-top:1px solid #29424b;padding-top:14px;font-size:15px}.circuit strong{font-size:13px}.circuit a{font-size:12px;color:var(--muted)}
+#results,.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+#results{border-block:1px solid var(--line);padding:30px 0}
+#results a{color:var(--ink);font-size:14px;font-weight:550}
+#results b{display:block;font-size:36px;letter-spacing:-1.6px;line-height:1.2;margin-bottom:9px;font-weight:580}
+#results span{color:var(--mint)}#results small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.block{padding:68px 0}.block h2{font-size:clamp(29px,3.4vw,42px);letter-spacing:-.05em;font-weight:580}
+.flow{margin:30px 0 14px}.flow article{border-top:1px solid #3d6161;padding-top:22px}
+.flow b{color:var(--mint)}.flow p,.block p:not(.eyebrow){color:#b8cad7}.flow p{font-size:15px;margin-top:8px}
+.block+.block{border-top:1px solid var(--line)}#sdk pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#demo,#sdk,#results,#architecture{scroll-margin-top:22px}
+@media(max-width:940px){
+main,header{padding-inline:26px}.links{gap:14px}.mast{padding:50px 0}.circuit{padding:15px}.circuit figcaption{font-size:10px}.lead{font-size:16px}
+#results,.flow{grid-template-columns:1fr 1fr}.cta a{padding:11px 15px}}
+@media(max-width:760px){
+main,header{padding-inline:18px}header{flex-wrap:wrap;gap:16px;padding-block:16px}.brand{font-size:20px}.repo{padding:8px 12px}
+.links{order:3;width:100%;justify-content:space-between;gap:5px}.links a{font-size:clamp(11px,3vw,14px);padding-block:6px}
+.mast{display:flex;flex-direction:column;align-items:stretch;gap:36px;padding:44px 0 30px}
+h1{font-size:clamp(33px,10.5vw,64px);margin:18px 0}.eyebrow{font-size:10px;letter-spacing:1px}
+.lead{margin-bottom:22px}.cta a{padding:12px;font-size:13px}.block{padding:42px 0}
+#results{gap:24px 14px}#results b{font-size:28px}#results a{font-size:13px}#results small{font-size:12px}
+.flow{grid-template-columns:1fr;gap:8px}.flow article{padding-top:14px}.circuit figcaption{letter-spacing:.3px}.circuit code{font-size:13px}
+}

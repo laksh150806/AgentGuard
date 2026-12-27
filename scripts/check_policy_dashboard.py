@@ -25,6 +25,12 @@ def main():
                 if monotonic() >= deadline:
                     raise RuntimeError("Deadline waiting for the requested live revision")
                 sleep(5)
+            assert page.locator("#results a").count()==4
+            assert "RECORDED" in page.locator(".circuit").inner_text()
+            for adapter in ("python","generic","ollama","langchain","langgraph","agents"):
+                page.select_option("#adapter",adapter)
+                assert page.inner_text("#snippet").endswith("frameworks.py "+adapter)
+            page.click(".cta a[href=\"#demo\"]")
             page.locator("#next").click()
             assert page.locator("#step-count").inner_text()=="2 / 4"
             page.locator("[data-panel=evidence]").click()
