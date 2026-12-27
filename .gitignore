@@ -19,3 +19,4 @@ artifacts/
 *.db-*
 *.sqlite-*
 *.guard
+tokens.json

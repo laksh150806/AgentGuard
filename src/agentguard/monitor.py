@@ -13,6 +13,7 @@ from threading import Lock
 import time
 from urllib.parse import urlsplit, parse_qsl
 
+from agentguard.admin import credentials, read_tokens
 from agentguard.telemetry import validate
 from agentguard.policy import unique_object
 from agentguard.management import Management
@@ -28,9 +29,17 @@ class Store(Management, Alerts):
             raise ValueError("invalid alert configuration")
         self.ttl = retention_days * 86400
         with self.db() as db:
+            version=db.execute("PRAGMA user_version").fetchone()[0]
+            tables={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            if version>1 or (tables and not {"events","policies","changes","alerts"}<=tables):
+                raise ValueError("Unsupported monitoring schema")
             self.initialize_management(db)
             self.initialize_alerts(db,{} if alert_config is None else alert_config)
             db.executescript("""
+                CREATE TABLE IF NOT EXISTS operations(
+                    id INTEGER PRIMARY KEY, tenant TEXT, action TEXT, actor TEXT, scope TEXT,
+                    timestamp TEXT DEFAULT CURRENT_TIMESTAMP);
+                PRAGMA user_version=1;
                 CREATE TABLE IF NOT EXISTS events(
                     id INTEGER PRIMARY KEY AUTOINCREMENT, tenant TEXT, ts REAL, kind TEXT,
                     call TEXT, session TEXT, request TEXT, tool TEXT, authorization TEXT,
@@ -95,18 +104,22 @@ class Store(Management, Alerts):
 class Monitor(ThreadingHTTPServer):
     daemon_threads=True
 
-    def __init__(self, store, tokens, port=8765, rate=600):
-        if type(rate) is not int or rate<=0 or type(tokens) is not dict or not tokens:
+    def identities(self):
+        if self.token_file is None:
+            return self.tokens
+        return self._index(read_tokens(self.token_file))
+
+    @staticmethod
+    def _index(tokens):
+        return {hashlib.sha256(token.encode()).digest():tuple(identity)
+                for token,identity in credentials(tokens).items()}
+
+    def __init__(self, store, tokens, port=8765, rate=600, *, token_file=None):
+        if type(rate) is not int or rate<=0 or (tokens is None)==(token_file is None):
             raise ValueError("invalid configuration")
         self.store=store
-        self.tokens={}
-        for token, identity in tokens.items():
-            if not isinstance(identity,(tuple,list)) or len(identity)!=2 or not re.fullmatch(r"[A-Za-z0-9_-]{32,128}",token):
-                raise ValueError("invalid token configuration")
-            tenant,role=identity
-            if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}",tenant) or role not in ("read","ingest","admin"):
-                raise ValueError("invalid identity")
-            self.tokens[hashlib.sha256(token.encode()).digest()]=(tenant,role)
+        self.token_file=token_file
+        self.tokens=self._index(tokens) if tokens is not None else self.identities()
         self.lock=Lock()
         self.rate=rate
         self.window=0
@@ -184,9 +197,19 @@ class Handler(BaseHTTPRequestHandler):
             with self.server.store.db() as db:
                 db.execute("SELECT id FROM events LIMIT 1")
             return self.respond(200,{"ok":True})
+        if read and url.path=="/ready":
+            try:
+                self.server.identities()
+                with self.server.store.db() as db:
+                    db.execute("BEGIN IMMEDIATE")
+                    db.execute("UPDATE events SET ts=ts WHERE 0")
+                    db.execute("SELECT revision FROM changes LIMIT 1")
+            except (ValueError,sqlite3.Error,OSError):
+                return self.respond(503,{"ready":False})
+            return self.respond(200,{"ready":True})
         auth=self.headers.get("Authorization","")
         key=hashlib.sha256(auth[7:].encode()).digest() if auth.startswith("Bearer ") else None
-        identity=self.server.tokens.get(key)
+        identity=self.server.identities().get(key)
         if not self.server.permitted(key if identity else None):
             return self.respond(429,{"error":"Rate limit"})
         if not identity:
@@ -224,14 +247,15 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--db",required=True)
+    parser.add_argument("--tokens-file")
     parser.add_argument("--port",type=int,default=8765)
     parser.add_argument("--days",type=int,default=30)
     parser.add_argument("--rate",type=int,default=600)
     args=parser.parse_args()
     os.umask(0o077)
-    tokens=json.loads(os.environ["AGENTGUARD_TOKENS"],object_pairs_hook=unique_object)
+    tokens=None if args.tokens_file else json.loads(os.environ["AGENTGUARD_TOKENS"],object_pairs_hook=unique_object)
     rules=json.loads(os.environ.get("AGENTGUARD_ALERTS","{}"),object_pairs_hook=unique_object)
-    with Monitor(Store(args.db,args.days,alert_config=rules),tokens,args.port,args.rate) as service:
+    with Monitor(Store(args.db,args.days,alert_config=rules),tokens,args.port,args.rate,token_file=args.tokens_file) as service:
         service.serve_forever()
 
 
