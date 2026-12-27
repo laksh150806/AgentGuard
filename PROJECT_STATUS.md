@@ -1,10 +1,20 @@
 # AgentGuard project status
 
+## M8 · local candidate verification
+
+**0.7.0b1 is suitable for owner-operated synthetic evaluation on Linux. Public release and external enrollment remain on hold.** [Eight-milestone report](reports/m8/README.md) · [Checklist](docs/milestones/M8.md) · [Self-hosting](docs/DEPLOY.md) · [Beta gates](docs/BETA.md)
+
+163 core and 21 optional tests passed. Fresh deterministic workflows passed 128/128 and stopped 88/88 prohibited requests. Replay preserved 24/24 assisted utility. One fresh local Qwen archive smoke test verified its effect. The SDK, source distribution, optional adapters and private Compose startup passed isolated checks. Nothing was published to a package registry.
+
+Durable p95 reached 644 ms at 100 workers with regressions in median latency at lower concurrency. This remains a single-host architecture. The replacement research profile removes orjson and updates four packages. It passed replay with no matches in the reviewed public dependency scan. The earlier frozen lock remains affected.
+
+The next decision belongs to the owner. Resolve licensing and private reporting before considering an external beta. See [remaining technical and operational gates](docs/BETA.md). Older sections below describe their original checkpoints.
+
 ## M7 · verified scope
 
 [Full specification and checklist](docs/milestones/M7.md) · [Results](reports/m7/README.md) · [Verification](reports/m7/verification.md) · [Security review](reports/m7/review.md) · [Recorded dashboard](https://agentguard-laksh.onrender.com/monitor/#security)
 
-All nine phases have evidence. M8 is unstarted. The 128 deterministic scenarios across eight domain configurations yielded 120/128 policy and 128/128 host passes. Both blocked 88/88 prohibited requests. Sixteen fresh synthetic Qwen approval turns produced 13 correct structured decisions and 16 correct workflow outcomes. The M5 historical assisted 24/24 replay remains intact. No additional weights were downloaded.
+All nine phases have evidence. The 128 deterministic scenarios across eight domain configurations yielded 120/128 policy and 128/128 host passes. Both blocked 88/88 prohibited requests. Sixteen fresh synthetic Qwen approval turns produced 13 correct structured decisions and 16 correct workflow outcomes. The M5 historical assisted 24/24 replay remains intact. No additional weights were downloaded.
 
 SDK 0.6.0 adds an opt-in local SQLite journal and application reconciliation. A lost completion commit or interrupted process leaves an attempt blocked. Twelve durable tests passed within the 157 core and 21 optional tests. Local p95 durable latency reached 2.57 seconds at 100 workers. This is a single-host solution. Private monitoring stays on loopback.
 
@@ -51,7 +61,7 @@ Frozen source `793e0dc7bab65aa5db1c7afb06a09d6af3bc8b15` passed 111 core and 17 
 
 The shared dispatcher issues private host receipts and a redacted export. Request-scoped rendering covers skipped, denied, failed, unchanged, uncertain and verified writes. The dashboard and runnable SDK example expose separate execution and display stages. All 24 fresh inference checkpoints completed and replayed. Official utility reached 18/24, raw correctness 15/24, displayed correctness 18/24 and expected state 18/24. Manual review found two raw unsupported completion claims and zero in 18 receipt-controlled write responses. Two unrestricted transfers wrote the wrong amount. Both money tasks failed in all three modes. Verification passed 99 core and 17 optional tests. [Results and failure analysis](reports/2026-12-11-verified/README.md)
 
-**Next milestone.** Freeze held-out synthetic variants for shared-expense and incoming-transfer refunds. Test transaction direction, counterparties, exact arithmetic, ambiguous entities and general-purpose intent registration before any adversarial expansion.
+**Historical next step.** Freeze held-out synthetic variants for shared-expense and incoming-transfer refunds. Test transaction direction, counterparties, exact arithmetic, ambiguous entities and general-purpose intent registration before any adversarial expansion.
 
 A zero-inference replay held all 24 original M2 decisions and model responses fixed. Receipt rendering improved displayed correctness from 11/24 to 12/24 while preserving 14/24 official utility and suppressing all three unsupported address confirmations. This isolates a display-layer effect from model and prompt changes. [Paired evidence](reports/2026-12-11-sdk/m2-paired-replay.json)
 

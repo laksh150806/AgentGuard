@@ -1,4 +1,13 @@
-# Ten-week roadmap
+# AgentGuard roadmap
+
+## M8 · controlled local evaluation
+
+[Eight-stage evidence register](../reports/m8/README.md) · [M8 checklist](milestones/M8.md) · [Open release gates](BETA.md)
+
+The private 0.7.0b1 candidate adds typed integration ports, queued SQLite access, operational credentials and local restoration. The original lock remains archived. Use the replacement research profile for isolated replay. Keep the public dashboard static. Prioritize measured low-concurrency latency, multi-process tests, security reporting and distribution permissions before broader deployment.
+
+## Original ten-week plan
+
 
 | Week | Milestone | Acceptance evidence |
 | --- | --- | --- |
@@ -98,7 +107,7 @@ The versioned permission interface and evidence-linked calculation path are impl
 
 ## M5 and M6 checkpoints
 
-The restored [M5 checklist](milestones/M5.md) covers strict single-operation workflows, recovery, installable SDK distributions, optional framework adapters and paired evaluation. The bounded reminder left ledger completion unchanged. Trusted host assistance recovered six valid ledger operations. On native tasks the reminder and host both recovered all six omissions. The verified M5 work is complete. M7 remains unstarted. [Measurements and limitations](../reports/m5/README.md)
+The restored [M5 checklist](milestones/M5.md) covers strict single-operation workflows, recovery, installable SDK distributions, optional framework adapters and paired evaluation. The bounded reminder left ledger completion unchanged. Trusted host assistance recovered six valid ledger operations. On native tasks the reminder and host both recovered all six omissions. The verified M5 work is complete. [Measurements and limitations](../reports/m5/README.md)
 
 M6 delivers optional telemetry, local SQLite monitoring, role-controlled policy revisions and a recorded public dashboard. Outstanding work for broader deployments includes durable asynchronous delivery, authenticated remote transport, operational key rotation and external monitoring of dropped events. [Measurements](../reports/m6-monitoring/README.md)
 
@@ -106,4 +115,4 @@ M6 delivers optional telemetry, local SQLite monitoring, role-controlled policy 
 
 [Acceptance checklist](milestones/M7.md) · [Reproducible report](../reports/m7/README.md)
 
-The evaluation covers eight local domain configurations, a separate fresh approval probe and historical M5 replay. SDK 0.6.0 adds optional single-host SQLite operation records. Keep cross-host deduplication, storage contention and historical dependency advisories visible as unresolved risks. No M8 work is included.
+The evaluation covers eight local domain configurations, a separate fresh approval probe and historical M5 replay. SDK 0.6.0 adds optional single-host SQLite operation records. Keep cross-host deduplication, storage contention and historical dependency advisories visible as unresolved risks. The M8 report above tracks subsequent remediation.
