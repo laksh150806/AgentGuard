@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+from threading import Lock
 from typing import Callable
 
 from .sdk import ExecutionRequest
@@ -37,6 +38,8 @@ class Journal:
             raise JournalError("A private local file and trusted tenant are required")
         self._path = Path(path).resolve()
         self._tenant = tenant
+        # Queue local writers before SQLite busy backoff. Never span a handler.
+        self._writer = Lock()
         if not initialize:
             with self._transaction() as db:
                 db.execute("SELECT sequence FROM transitions LIMIT 1")
@@ -51,7 +54,7 @@ class Journal:
 
     @contextmanager
     def _transaction(self):
-        with closing(sqlite3.connect(self._path.as_uri()+"?mode=rw",uri=True,timeout=15)) as db, db:
+        with self._writer, closing(sqlite3.connect(self._path.as_uri()+"?mode=rw",uri=True,timeout=15)) as db, db:
             db.execute("PRAGMA synchronous=FULL")
             db.execute("BEGIN IMMEDIATE")
             yield db
