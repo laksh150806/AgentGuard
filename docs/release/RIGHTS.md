@@ -1,6 +1,8 @@
 # Owner decision on distribution
 
-**Recommendation for consideration only — Apache-2.0 for the SDK**, subject to a rights review. An explicit contributor patent grant, established commercial adoption and clear downstream notice rules suit a library embedded in other applications. This memo grants no rights. No selection or license change has been made.
+The owner authorized [Apache-2.0](../../LICENSE) for original AgentGuard contributions. Copyright 2026 Laksh Nagori. See [NOTICE](../../NOTICE) for research attribution. Upstream materials and historical research artifacts remain outside this grant. Preserve license and notice files in redistributions and mark modified files as required by section 4. Release approval governs official project channels.
+
+## Historical comparison and pre-grant review
 
 | Option | Distribution and integration | Commercial implications |
 |---|---|---|

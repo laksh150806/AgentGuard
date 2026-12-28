@@ -2,6 +2,8 @@
 
 ## Current release gate · local evaluation only
 
+**0.7.0b2** applies [Apache-2.0](LICENSE) to original AgentGuard contributions under owner authorization. [NOTICE](NOTICE) preserves third-party attribution. Historical research materials retain separate terms. See [build evidence](reports/rights-b2/README.md). Official releases and external enrollment remain on hold.
+
 [Storage and recovery evidence](reports/storage-review/README.md) · [Incident response](docs/release/INCIDENT.md) · [Private rehearsal](docs/release/ONBOARDING.md) · [Remaining decisions](docs/release/MATRIX.md)
 
 201 tests passed, including 13 additional regressions. The hardened deployment refuses missing or replaced storage. The archived assisted utility replay remains 24/24. The new deterministic summary matched M7. Keep active recovery single-host, with independent downstream reconciliation.
@@ -12,7 +14,7 @@
 
 **Local exercise passed.** The [synthetic monitor drill](reports/operations/notification-drill.json) delivered a denied-action alert via loopback HTTP. A viewer could read it but could not acknowledge it. An administrator acknowledgement persisted after restart. No GitHub report, external notification or vulnerability was created.
 
-**Independent assessment pending.** The [review checklist](docs/release/CHECKLIST.md) and [assessment plan](docs/release/ASSESSMENT.md) prioritize OWASP Chennai, then Chennaipy, then a faculty-supervised lab. Requests are private drafts only. No one has been contacted or enrolled. Legal authorization, redistribution review, reviewer access, support and privacy decisions, independent assessment and separate enrollment and publication approvals remain open. Prior entries below are historical.
+**Independent assessment pending.** The [review checklist](docs/release/CHECKLIST.md) and [assessment plan](docs/release/ASSESSMENT.md) prioritize OWASP Chennai, then Chennaipy, then a faculty-supervised lab. Requests are private drafts only. No one has been contacted or enrolled. Final artifact approval, reviewer access, support and privacy decisions, independent assessment and separate enrollment and publication approvals remain open. Prior entries below are historical.
 
 ## Controlled developer beta · owner review only
 

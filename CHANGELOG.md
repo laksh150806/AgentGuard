@@ -1,5 +1,10 @@
 # Change log
 
+
+## 0.7.0b2 · private packaging candidate
+
+Original contributions now carry Apache-2.0 metadata, LICENSE and NOTICE. Third-party terms remain separate. No runtime or storage migration from b1. Install in a fresh environment to avoid mixing candidates. Publication and enrollment remain on hold.
+
 ## 0.7.0b1 · private evaluation candidate
 
 PEP 440 prerelease corresponding to SemVer 0.7.0-beta.1. No public distribution authorized.

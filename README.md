@@ -1,10 +1,12 @@
 # AgentGuard
 
+Copyright 2026 Laksh Nagori. Original AgentGuard contributions are licensed under [Apache 2.0](https://github.com/laksh150806/AgentGuard/blob/main/LICENSE). See [NOTICE](https://github.com/laksh150806/AgentGuard/blob/main/NOTICE) for third-party terms. Historical research artifacts, upstream tasks and model weights are excluded from this grant.
+
 **Control which tools an AI agent can use and verify what changed.** The Python SDK checks host intent, evidence, approvals and policy before dispatch. A host-generated receipt reports the observed outcome. Core enforcement has no third-party runtime dependencies.
 
 [Recorded demo](https://agentguard-laksh.onrender.com) · [Five-minute quickstart](docs/QUICKSTART.md) · [SDK](docs/SDK.md) · [Self-hosting](docs/DEPLOY.md) · [Evidence across eight milestones](reports/m8/README.md) · [Roadmap](docs/ROADMAP.md)
 
-## Private beta candidate · 0.7.0b1
+## Private beta candidate · 0.7.0b2
 
 Install from a reviewed checkout on Linux with Python 3.11–3.13. This candidate has no public package release. Use synthetic data only.
 

@@ -1,0 +1,22 @@
+{
+  "profile": "core",
+  "python": "3.11.18",
+  "components": [
+    {
+      "name": "agentguard-research",
+      "version": "0.7.0b2",
+      "declared_license": "Apache-2.0",
+      "requirements": [
+        "langchain-core<2,>=1; extra == \"langchain\"",
+        "langgraph<2,>=1; extra == \"langgraph\"",
+        "openai-agents<1,>=0.4; extra == \"agents\""
+      ]
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "declared_license": "Apache-2.0 OR BSD-2-Clause",
+      "requirements": []
+    }
+  ]
+}

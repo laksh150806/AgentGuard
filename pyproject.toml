@@ -1,10 +1,12 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentguard-research"
-version = "0.7.0b1"
+version = "0.7.0b2"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 description = "Local-first tool authorization, verified execution and agent monitoring"
 readme = "README.md"
 requires-python = ">=3.11"

@@ -1,4 +1,6 @@
-# AgentGuard Python SDK 0.7.0b1
+# AgentGuard Python SDK 0.7.0b2
+
+Copyright 2026 Laksh Nagori. Original AgentGuard contributions are licensed under [Apache 2.0](https://github.com/laksh150806/AgentGuard/blob/main/LICENSE). See [NOTICE](https://github.com/laksh150806/AgentGuard/blob/main/NOTICE) for third-party terms. Historical research artifacts, upstream tasks and model weights are excluded from this grant.
 
 ## Install and run
 

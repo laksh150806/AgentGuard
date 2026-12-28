@@ -16,7 +16,8 @@ Events and alerts default to a 30-day window. Cleanup runs during database activ
 - [x] Authenticated loopback monitoring, tenant scoping, rotation, backup and non-overwriting restore checks.
 - [x] Separate archived dependencies, reviewed inventories and repeatable local regression commands.
 - [x] Recorded site with explicit limits and a structured feedback template.
-- [ ] Legal authorization to apply the selected license, redistribution review and release approval.
+- [x] Apache-2.0 applied to original contributions with owner authorization.
+- [ ] Review exact release hashes and redistribution scope before official publication.
 - [x] GitHub private vulnerability reporting enabled and confirmed in settings and via API.
 - [ ] Responder approval, private notification delivery, backup handoff and support expectations.
 - [ ] Independent security review, application-specific reconciliation and disaster recovery exercise before consequential use.

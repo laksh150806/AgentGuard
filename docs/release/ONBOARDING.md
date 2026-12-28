@@ -1,6 +1,6 @@
 # Private evaluation rehearsal
 
-Owner-only preparation. There is no enrollment, license grant, supported registry installation or permission to share the candidate. External evaluators must wait for explicit clearance. Keep fictional records on one trusted Linux host with Python 3.11–3.13 and a local disk. No model, API key or cloud account is needed.
+Owner-only preparation. Apache-2.0 covers original contributions. Official enrollment, registry publication and sharing of private review materials await separate approval. Keep fictional records on one trusted Linux host with Python 3.11–3.13 and a local disk. No model, API key or cloud account is needed.
 
 ## Disposable first session
 
