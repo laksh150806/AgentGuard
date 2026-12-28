@@ -58,7 +58,14 @@ def provision(directory, tenant, role=None):
         for scope in roles:
             tokens[secrets.token_urlsafe(32)]=[tenant,scope]
         credentials(tokens)
-        store=Store(root/"monitor.db")
+        database = root/"monitor.db"
+        if role is None:
+            # Initialization alone may create a store. Never rebind existing data
+            # to a fresh credential set after an incomplete restore.
+            if any(Path(str(database)+suffix).exists() for suffix in ("-wal","-shm","-journal")):
+                raise FileExistsError("Restore the original database before provisioning")
+            os.close(os.open(database, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600))
+        store=Store(database, require_existing=role is not None)
         with tempfile.NamedTemporaryFile(dir=root,mode="w",delete=False) as stream:
             json.dump(tokens,stream)
             stream.flush()

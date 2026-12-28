@@ -37,7 +37,7 @@ cd artifacts/private
 python -m agentguard.admin backup monitor.db before.db
 python -m agentguard.admin restore before.db recovered.db
 python -m agentguard.admin migrate recovered.db
-python -m agentguard.monitor --db recovered.db --tokens-file tokens.json
+python -m agentguard.monitor --require-existing --db recovered.db --tokens-file tokens.json
 ```
 
 Startup and migrate apply the additive monitor schema v1 to v0. Unknown versions fail closed. Check readiness, tenant-scoped history and active policies before switching database paths. Keep the original and sidecar files together, never overwrite a running database. Restore credentials separately or provision fresh ones in a new directory. The same backup and restore commands support journal files. **Never run monitor migration on a journal.** Fence workers and reconcile every potential effect since the snapshot with authoritative application records before resuming. A stale journal can forget completed writes. If evidence is unavailable, keep writes disabled.
@@ -65,3 +65,11 @@ Before any network variant, require evidence for each control below in a separat
 ### Synthetic recovery exercise
 
 Run `PYTHONPATH=src python tests/test_release_drill.py` from the checkout. It creates a private temporary directory, terminates a child after a synthetic effect, restores both database types and inspects policy, receipt and tenant boundaries. [Reference timings](../reports/release/recovery.json) exclude human investigation, snapshot transfer and unavailable-host time. Treat a missing receipt as missing even after successful reconciliation. Do not infer permission from an old approval. Never retry an unresolved write.
+
+## Missing or replaced private storage
+
+The Docker image and scripts/start.sh pass --require-existing. Use the same flag for a manual service restart. It requires a provisioned SQLite store in an owner-only directory, with a regular owner-only database file and no extra hard links. Only initialization should create a store. The general SDK Store constructor still supports new synthetic stores. The direct CLI without this flag retains its previous initialization behavior.
+
+If the service refuses to start, stop every writer. Check the intended mount, ownership and available storage. Do not create empty files or run init on an existing deployment. The presence of a database without its credential file, or vice versa, requires a deliberate restore. Preserve both generations for investigation. Never switch a running process to a replacement file. Restore into a new private directory, verify the database and matching credentials separately, restart, then confirm tenant-specific policies, audit events and credentials. Rotate credentials if custody was lost. A device/inode check can detect ordinary replacements during operation. It cannot identify every stale snapshot or a malicious local administrator.
+
+For the offline drill above, use --require-existing with recovered.db as well. Credential rotation will refuse an unavailable store. Proxy settings are bypassed by the local health checks. Validate with `PYTHONPATH=src:tests python -m unittest test_monitor test_operations`.

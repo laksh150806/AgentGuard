@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import re
 import sqlite3
+import stat
 from threading import Lock
 import time
 from urllib.parse import urlsplit, parse_qsl
@@ -21,17 +22,18 @@ from agentguard.alerts import Alerts
 
 
 class Store(Management, Alerts):
-    def __init__(self, path, retention_days=30, *, alert_config=None):
+    def __init__(self, path, retention_days=30, *, alert_config=None, require_existing=False):
         if type(retention_days) is not int or not 1 <= retention_days <= 3650:
             raise ValueError("invalid retention")
         self.path = path
+        self._identity = self._private_identity() if require_existing else None
         if not isinstance(alert_config,(dict,type(None))):
             raise ValueError("invalid alert configuration")
         self.ttl = retention_days * 86400
         with self.db() as db:
             version=db.execute("PRAGMA user_version").fetchone()[0]
             tables={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-            if version>1 or (tables and not {"events","policies","changes","alerts"}<=tables):
+            if version not in (0, 1) or ((tables or require_existing) and not {"events","policies","changes","alerts"}<=tables):
                 raise ValueError("Unsupported monitoring schema")
             self.initialize_management(db)
             self.initialize_alerts(db,{} if alert_config is None else alert_config)
@@ -49,9 +51,24 @@ class Store(Management, Alerts):
                 CREATE INDEX IF NOT EXISTS by_session ON events(tenant,session,id);
             """)
 
+    def _private_identity(self):
+        path = Path(self.path)
+        directory, file = path.parent.lstat(), path.lstat()
+        if (not stat.S_ISDIR(directory.st_mode) or not stat.S_ISREG(file.st_mode)
+                or file.st_nlink != 1 or any(info.st_uid != os.geteuid() or info.st_mode & 0o077
+                                          for info in (directory, file))):
+            raise PermissionError("Private database and directory required")
+        return file.st_dev, file.st_ino
+
     @contextmanager
     def db(self):
-        with closing(sqlite3.connect(self.path,timeout=5)) as db:
+        target = self.path
+        existing = self._identity is not None
+        if existing:
+            if self._private_identity() != self._identity:
+                raise OSError("Database replaced. Stop and verify the restore before restarting.")
+            target = Path(self.path).absolute().as_uri() + "?mode=rw"
+        with closing(sqlite3.connect(target, timeout=5, uri=existing)) as db:
             db.row_factory=sqlite3.Row
             with db:
                 yield db
@@ -248,6 +265,8 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--db",required=True)
     parser.add_argument("--tokens-file")
+    parser.add_argument("--require-existing", action="store_true",
+                        help="Require a provisioned owner-only database on local disk")
     parser.add_argument("--port",type=int,default=8765)
     parser.add_argument("--days",type=int,default=30)
     parser.add_argument("--rate",type=int,default=600)
@@ -255,7 +274,7 @@ def main():
     os.umask(0o077)
     tokens=None if args.tokens_file else json.loads(os.environ["AGENTGUARD_TOKENS"],object_pairs_hook=unique_object)
     rules=json.loads(os.environ.get("AGENTGUARD_ALERTS","{}"),object_pairs_hook=unique_object)
-    with Monitor(Store(args.db,args.days,alert_config=rules),tokens,args.port,args.rate,token_file=args.tokens_file) as service:
+    with Monitor(Store(args.db,args.days,alert_config=rules,require_existing=args.require_existing),tokens,args.port,args.rate,token_file=args.tokens_file) as service:
         service.serve_forever()
 
 

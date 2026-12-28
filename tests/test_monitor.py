@@ -18,7 +18,7 @@ class MonitorTests(unittest.TestCase):
         self.path=tmp.name+"/test.db"
         self.store=Store(self.path)
         self.server=Monitor(self.store,{"a"*32:["one","admin"],"i"*32:["one","ingest"],
-                            "r"*32:["two","read"],"v"*32:["one","read"]},0)
+                            "b"*32:["two","admin"],"j"*32:["two","ingest"],"r"*32:["two","read"],"v"*32:["one","read"]},0)
         Thread(target=self.server.serve_forever,kwargs={"poll_interval":0.01},daemon=True).start()
         self.addCleanup(self.server.server_close)
         self.addCleanup(self.server.shutdown)
@@ -134,3 +134,36 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(self.api("i",body=dict(self.event,verification="verified")),400)
         self.assertEqual(self.api("i",body=dict(self.event,authorization=None)),400)
         self.assertEqual(len(self.api("v")),1)
+
+    def test_same_call_different_tenants(self):
+        with ThreadPoolExecutor(2) as pool:
+            replies=list(pool.map(lambda key:self.api(key,body=self.event),("i","j")))
+        self.assertEqual([row["duplicate"] for row in replies],[False,False])
+        first, = self.api("v","events?call="+self.event["call"])
+        second, = self.api("r","events?call="+self.event["call"])
+        self.assertNotEqual(first["id"],second["id"])
+        self.assertEqual(self.api("r","events?tenant=one"),400)
+        self.assertEqual(self.api("i",body=dict(self.event,tenant="two")),400)
+        self.assertEqual(self.api("r","events?before="+str(second["id"])),[])
+        self.assertTrue(self.api("j",body=self.event)["duplicate"])
+
+    def test_cross_tenant_alert_acknowledgment(self):
+        self.api("i",body=self.event)
+        alert=self.api("a","alerts")[0]
+        self.assertEqual(self.api("b","alerts"),[])
+        self.assertEqual(self.api("b","alerts",{"id":alert["id"]}),400)
+        self.assertEqual(self.api("v","alerts",{"id":alert["id"]}),403)
+        self.assertIsNone(self.api("a","alerts")[0]["acknowledged"])
+        self.assertTrue(self.api("a","alerts",{"id":alert["id"]})["acknowledged"])
+
+    def test_policy_revision_not_transferable(self):
+        body=dict(action="save",source='{"version":1,"tools":{}}')
+        first=self.api("a","policies",body)["revision"]
+        second=self.api("b","policies",body)["revision"]
+        self.api("a","policies",dict(action="activate",revision=first,expected=0))
+        self.api("b","policies",dict(action="activate",revision=second,expected=0))
+        before=self.api("b","policies")
+        for action in ("activate","rollback"):
+            self.assertEqual(self.api("b","policies",dict(action=action,revision=first,expected=second)),400)
+        self.assertEqual(self.api("b","policies"),before)
+        self.assertEqual(self.api("a","policies")["active"],first)

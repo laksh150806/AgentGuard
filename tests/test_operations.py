@@ -89,3 +89,44 @@ class Operations(unittest.TestCase):
         self.assertFalse(restored.with_suffix(".effects").exists())
         with self.assertRaises(ValueError):
             Store(old)
+
+    def test_missing_database_cannot_rotate_or_restart(self):
+        database = self.root/"monitor.db"
+        before = read_tokens(self.file)
+        database.rename(self.root/"offline")
+        with self.assertRaises(FileNotFoundError):
+            provision(self.root,"demo","admin")
+        with self.assertRaises(FileNotFoundError):
+            Store(database, require_existing=True)
+        self.assertEqual(read_tokens(self.file),before)
+        self.assertFalse(database.exists())
+
+    def test_missing_tokens_cannot_reinitialize_over_data(self):
+        self.file.unlink()
+        with self.assertRaises(FileExistsError):
+            provision(self.root,"other")
+        self.assertFalse(self.file.exists())
+
+    def test_replaced_store_requires_explicit_restart(self):
+        database = self.root/"monitor.db"
+        store = Store(database,require_existing=True)
+        database.rename(self.root/"offline")
+        snapshot(self.root/"offline",database)
+        with self.assertRaises(OSError):
+            store.query("demo",{})
+        self.assertEqual(Store(database,require_existing=True).query("demo",{}),[])
+
+    def test_private_storage_requirements(self):
+        database = self.root/"monitor.db"
+        database.chmod(0o644)
+        with self.assertRaises(PermissionError):
+            Store(database,require_existing=True)
+        database.chmod(0o600)
+        alias = self.root/"alias"
+        alias.symlink_to(database)
+        with self.assertRaises(PermissionError):
+            Store(alias,require_existing=True)
+        empty = self.root/"empty"
+        empty.touch(mode=0o600)
+        with self.assertRaises(ValueError):
+            Store(empty,require_existing=True)
