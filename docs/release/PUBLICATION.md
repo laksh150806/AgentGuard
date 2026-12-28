@@ -1,5 +1,7 @@
 # Proposed owner release procedure — no authorization granted
 
+See the [0.7.0b2 channel decisions and evidence](B2.md). Use the original archives only for verification. Keep rebuilds in fresh directories.
+
 The reviewed private rebuild is 0.7.0b2. The [changelog](../../CHANGELOG.md) covers upgrades and current restrictions. Use a fresh environment. Retain the old environment and a matched backup of both stores. Stop workers before migration and reconcile external effects before restoring service. [Deployment drill](../DEPLOY.md).
 
 ## Rehearse without publishing

@@ -1,5 +1,7 @@
 # Independent assessment plan · proposed, zero budget
 
+[Candidate handoff and unsent referral draft](B2.md) · [Data handling](../../PRIVACY.md)
+
 **No reviewer has been appointed or contacted.** No external assessment or certification has occurred. Existing results are first-party. The owner must clear access rights, approve the scope and verify private intake before sharing any review materials. Review access is separate from beta enrollment.
 
 ## Volunteer options in priority order

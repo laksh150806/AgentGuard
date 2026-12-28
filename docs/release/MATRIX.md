@@ -1,6 +1,6 @@
 # Release decisions
 
-Storage rehearsal following a26efe5. [Scope](../milestones/RELEASE_READINESS.md) · [M8](../milestones/M8.md) · [First-party security review](../../reports/m7/review.md). Recheck each gate on the exact proposed revision.
+[0.7.0b2 release checklist](B2.md) · [Operating agreement](OPERATIONS.md) · [Privacy notice](../../PRIVACY.md). [Scope](../milestones/RELEASE_READINESS.md) · [M8](../milestones/M8.md) · [First-party security review](../../reports/m7/review.md). Recheck each gate on the exact proposed revision.
 
 | Category and requirement | Evidence and status | Residual risk and decision |
 |---|---|---|
@@ -13,8 +13,8 @@ Storage rehearsal following a26efe5. [Scope](../milestones/RELEASE_READINESS.md)
 | Operations · private reporting setting | VERIFIED. Owner checked the settings and GitHub API returned enabled=true | [Private reporting instructions](../../SECURITY.md). Recheck after configuration changes |
 | Operations · assignments | OPEN. [Laksh Nagori proposed as primary](INCIDENT.md). No backup assigned | Obtain explicit primary approval and separate backup consent and approval |
 | Operations · local alert delivery | PASS. [Isolated HTTP drill](../../reports/operations/notification-drill.json) | Automated roles only. Viewer acknowledgement rejected and administrator acknowledgement persisted |
-| Operations · GitHub notifications | OPEN. Account subscription read denied by integration. No preference changes verified | Confirm watch and email settings, legitimate private notification receipt, reply and handoff |
-| Operations · support and privacy | OPEN. [Private rehearsal](ONBOARDING.md) and [response procedure](INCIDENT.md) prepared | Owner must accept support scope, retention, offboarding and escalation duties |
-| External · independent review | OPEN. [Zero-cost plan](ASSESSMENT.md) and [review checklist](CHECKLIST.md) prepared. No outreach. First-party results only | Authorize limited review access separately, obtain findings and verify remediation before enrollment |
+| Operations · GitHub notifications | OPEN. Subscription and notifications APIs returned 403. Browser unavailable. Delivery unverified | Confirm watch and email settings, legitimate private notification receipt, reply and handoff |
+| Operations · support and privacy | PREPARED. [Support, feedback and exit](OPERATIONS.md) and [retention rules](../../PRIVACY.md) documented. Adoption pending | Owner must accept support scope, retention, offboarding and escalation duties |
+| External · independent review | OPEN. [Zero-cost plan](ASSESSMENT.md) and [review checklist](CHECKLIST.md) prepared. [Request and pinned kit](B2.md) prepared. No outreach. First-party results only | Authorize limited review access separately, obtain findings and verify remediation before enrollment |
 | Release · artifacts and documentation | [Licensed b2 candidate](../../reports/rights-b2/README.md) verified | Official artifact approval pending. Rebuild and verify if contents change |
-| Owner · invitations and publishing | OPEN. No approvals | Separate decisions for review access, external enrollment, GitHub release and PyPI |
+| Owner · invitations and publishing | OPEN. [Channel checklists](B2.md) ready. No approvals | Separate decisions for review access, external enrollment, GitHub release and PyPI |

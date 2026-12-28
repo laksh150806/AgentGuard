@@ -2,6 +2,10 @@
 
 ## Current release gate · local evaluation only
 
+[Operational decisions](docs/release/OPERATIONS.md) · [Privacy notice](PRIVACY.md) · [Reviewer kit and separate channel checklists](docs/release/B2.md)
+
+The 985a977 source snapshot and revision checksums passed locally. The request remains unsent. Owner adoption of the responder schedule, support and retention rules is pending. No reviewer, registry, release or cohort action was taken. The reporting API returned enabled. Both personal subscription and notification reads returned HTTP 403.
+
 **0.7.0b2** applies [Apache-2.0](LICENSE) to original AgentGuard contributions under owner authorization. [NOTICE](NOTICE) preserves third-party attribution. Historical research materials retain separate terms. See [build evidence](reports/rights-b2/README.md). Official releases and external enrollment remain on hold.
 
 [Storage and recovery evidence](reports/storage-review/README.md) · [Incident response](docs/release/INCIDENT.md) · [Private rehearsal](docs/release/ONBOARDING.md) · [Remaining decisions](docs/release/MATRIX.md)
