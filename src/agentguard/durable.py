@@ -40,6 +40,7 @@ class Journal:
         self._tenant = tenant
         # Queue local writers before SQLite busy backoff. Never span a handler.
         self._writer = Lock()
+        self._identity = None
         if not initialize:
             with self._transaction() as db:
                 db.execute("SELECT sequence FROM transitions LIMIT 1")
@@ -55,6 +56,14 @@ class Journal:
     @contextmanager
     def _transaction(self):
         with self._writer, closing(sqlite3.connect(self._path.as_uri()+"?mode=rw",uri=True,timeout=15)) as db, db:
+            # A live worker must never attach its previous operation keys to
+            # a different file after an offline restore or mount replacement.
+            info = self._path.stat()
+            identity = (info.st_dev, info.st_ino)
+            if self._identity is None:
+                self._identity = identity
+            elif self._identity != identity:
+                raise JournalError("Journal replaced. Fence workers and reconcile before restart.")
             db.execute("PRAGMA synchronous=FULL")
             db.execute("BEGIN IMMEDIATE")
             yield db
@@ -157,5 +166,7 @@ class DurableAction:
                 return current
             self._authorize()
             with self._journal._transaction() as db:
+                if self._records(db)[-1] != current:
+                    raise JournalError("Operation changed during reconciliation")
                 return self._append(db,State.VERIFIED if status else State.FAILED,
                                     "host_reconciled",current.receipt_id)

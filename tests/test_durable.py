@@ -164,3 +164,90 @@ class DurableTests(unittest.TestCase):
         self.assertEqual(operation(self.path,allowed=False).run().state,State.DENIED)
         self.assertEqual(operation(self.path).run().state,State.DENIED)
         self.assertFalse(self.effects.exists())
+
+    def test_stale_snapshot_does_not_reopen_claim_on_live_worker(self):
+        from agentguard.admin import snapshot
+        action = operation(self.path)
+        backup = self.path.with_suffix(".pending")
+        snapshot(self.path,backup)
+        self.assertEqual(action.run().state,State.VERIFIED)
+        self.path.rename(self.path.with_suffix(".latest"))
+        backup.rename(self.path)
+        with self.assertRaises(JournalError):
+            action.run()
+        self.assertEqual(self.effects.read_text(),"1")
+
+    def test_reconciliation_failure_and_inconclusive_evidence(self):
+        def timeout():
+            raise TimeoutError()
+        def unavailable(_):
+            raise OSError("Synthetic evidence outage")
+        original = operation(self.path,timeout).run()
+        self.assertEqual(original.state,State.UNCERTAIN)
+        with self.assertRaises(OSError):
+            operation(self.path).recover(unavailable)
+        for value in (None,1,"yes",{"ok":True}):
+            self.assertEqual(operation(self.path).recover(lambda _:value),original)
+        self.assertEqual(operation(self.path).run(),original)
+        self.assertEqual(self.effects.read_text(),"1")
+
+    def test_recovery_requires_authority_after_lookup(self):
+        def timeout():
+            raise TimeoutError()
+        current = [HostFacts(IntentContract("save",{"value":1}))]
+        action = operation(self.path,timeout,facts=lambda:current[0])
+        original = action.run()
+        def revoked(_):
+            current[0] = HostFacts()
+            return True
+        with self.assertRaises(JournalError):
+            action.recover(revoked)
+        self.assertEqual(operation(self.path).history()[-1],original)
+        self.assertEqual(original.state,State.UNCERTAIN)
+        self.assertEqual(self.effects.read_text(),"1")
+
+    def test_concurrent_reconciliation_is_exclusive(self):
+        entered,release = Event(),Event()
+        def timeout():
+            raise TimeoutError()
+        def resolve(_):
+            entered.set()
+            return release.wait(5) and self.effects.read_text()=="1"
+        action = operation(self.path,timeout)
+        original = action.run()
+        with ThreadPoolExecutor(1) as pool:
+            task = pool.submit(action.recover,resolve)
+            try:
+                self.assertTrue(entered.wait(3))
+                with self.assertRaises(JournalError):
+                    operation(self.path).recover(lambda _:False)
+            finally:
+                release.set()
+        resolved = task.result()
+        self.assertEqual(resolved.state,State.VERIFIED)
+        self.assertEqual(resolved.receipt_id,original.receipt_id)
+        self.assertEqual(operation(self.path).recover(lambda _:False),resolved)
+        self.assertEqual(self.effects.read_text(),"1")
+
+    def test_negative_reconciliation_after_pre_effect_crash(self):
+        import multiprocessing
+        process = multiprocessing.get_context("spawn").Process(target=exit_before_effect,args=(self.path,))
+        process.start()
+        process.join(15)
+        self.assertEqual(process.exitcode,33)
+        restored = operation(self.path)
+        self.assertEqual(restored.recover().state,State.UNCERTAIN)
+        # Only this isolated marker can contain an effect in this fixture.
+        negative = restored.recover(lambda _:self.effects.exists())
+        self.assertEqual(negative.state,State.FAILED)
+        self.assertIsNone(negative.receipt_id)
+        self.assertEqual(operation(self.path).run(),negative)
+        self.assertFalse(self.effects.exists())
+
+
+def exit_before_effect(path):
+    from unittest.mock import patch
+    from agentguard import Workflow
+    action = operation(path)
+    with patch.object(Workflow,"run",side_effect=lambda *_:os._exit(33)):
+        action.run()
