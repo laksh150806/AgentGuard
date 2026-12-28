@@ -7,3 +7,11 @@ include examples/frameworks.py
 include docs/SDK.md
 include examples/durable.py
 include SECURITY.md
+include examples/beta_walkthrough.py
+include examples/uncertain.py
+include docs/QUICKSTART.md
+include docs/DEPLOY.md
+include CHANGELOG.md
+include scripts/install.sh
+include scripts/start.sh
+include scripts/health.sh

@@ -12,8 +12,10 @@ Install from a reviewed checkout on Linux with Python 3.11–3.13. This candidat
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install --no-deps .
-python examples/workflow.py
+python examples/beta_walkthrough.py
 ```
+
+The walkthrough creates an isolated loopback monitor, executes a synthetic approved action and a denial, checks their receipts against four audit events and cleans up. No external developer enrollment is open. See [release decisions](docs/release/MATRIX.md) and [review instructions](docs/release/REVIEW.md).
 
 M8 adds scoped credential rotation, SQLite backups, readiness probes and queued writer admission. Local p95 at 100 workers fell from 3.57 s in the same-machine control to 644 ms. Median latency increased at 1, 10 and 50 workers. See [all measurements](reports/m8/comparison.json) and [dependency dispositions](reports/m8/dependencies.md). The journal requires a single host. Keep private monitoring on loopback. The public site serves synthetic recordings and stored benchmark evidence.
 

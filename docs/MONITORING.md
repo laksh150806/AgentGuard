@@ -1,6 +1,10 @@
 # Local monitoring and SDK integration
 
-Run from a source checkout with Python 3.11 or 3.12. The authenticated service binds to 127.0.0.1. Use a private local directory for its database. The commands below use Bash. They generate separate random administration, viewing and ingestion credentials. Keep tokens in the local shell and out of issue reports and commits.
+For a disposable first run follow the [walkthrough](QUICKSTART.md). For persistent use follow the [file-based setup](DEPLOY.md), which supports credential rotation. Choose one setup per directory and port.
+
+## Alternative ephemeral environment credentials
+
+Run from a Linux source checkout with Python 3.11–3.13. The authenticated service binds to 127.0.0.1. Use a private local directory for its database. The commands below use Bash. They generate separate random administration, viewing and ingestion credentials. Keep tokens in the local shell and out of issue reports and commits.
 
 ```bash
 export PYTHONPATH=src

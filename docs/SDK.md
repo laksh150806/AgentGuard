@@ -2,12 +2,13 @@
 
 ## Install and run
 
-Start in a checkout of this repository with Python 3.11 or newer. The core has no runtime package dependencies. There is no public release.
+Start in a checkout of this repository with Python 3.11–3.13 on Linux. The core has no runtime package dependencies. There is no public release.
 
 ```sh
 python -m venv .venv
 . .venv/bin/activate
 python -m pip install .
+python examples/beta_walkthrough.py
 python examples/workflow.py
 python examples/frameworks.py python generic ollama
 ```

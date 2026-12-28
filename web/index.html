@@ -16,7 +16,7 @@
 <section class="mast">
 <div><p class="eyebrow"><i></i> PYTHON SDK &nbsp; / &nbsp; PRIVATE BETA CANDIDATE</p>
 <h1>Give agents tools.<br><span>Keep control.</span></h1>
-<p class="lead">Check each proposed action against trusted intent and policy. Confirm completion only after your application verifies the result.</p>
+<p class="lead">AgentGuard helps Python developers check AI tool calls against trusted intent and policy, then verify what changed before confirming success.</p>
 <div class="cta"><a href="#demo">Explore demo &nbsp; ↓</a><a href="#sdk">Get started &nbsp; →</a></div></div>
 <figure class="circuit">
 <figcaption>EXECUTION TRACE <span>RECORDED · SYNTHETIC</span></figcaption>
@@ -107,11 +107,11 @@
 </section>
 </div>
 <section class="block" id="sdk"><p class="eyebrow">03 / DEVELOPERS</p><h2>Protect your first tool</h2>
-<p>Start with a reviewed checkout and Python 3.11–3.13 on Linux. Run a synthetic approval, verified write and denied request without API keys.</p>
+<p>Start with a reviewed checkout and Python 3.11–3.13 on Linux. Run a synthetic approval, verified write and denial. Inspect four audit events on a temporary local monitor without API keys.</p>
 <pre>python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install --no-deps .
-python examples/workflow.py</pre>
+python examples/beta_walkthrough.py</pre>
 <label for="adapter">Try a local integration</label>
 <select id="adapter"><option value="python">Plain Python</option><option value="generic">Generic tool call</option><option value="ollama">Ollama protocol fixture</option><option value="langchain">LangChain</option><option value="langgraph">LangGraph</option><option value="agents">OpenAI Agents SDK</option></select>
 <pre id="snippet" aria-live="polite">python examples/frameworks.py python</pre>
@@ -119,7 +119,7 @@ python examples/workflow.py</pre>
 <section class="block"><p class="eyebrow">04 / BETA &amp; LIMITS</p><h2>Frequently asked questions</h2>
 <details><summary>Is this dashboard live?</summary><p>The public site serves recorded synthetic data. Authenticated private monitoring runs locally. No actions or model requests are sent by this demo.</p></details>
 <details><summary>What does AgentGuard trust?</summary><p>Your host controls identity, evidence, permissions, approvals and verification. Tools that bypass the dispatcher remain outside its protection. Receipts cannot validate arbitrary model claims. <a href="https://github.com/laksh150806/AgentGuard/blob/main/docs/THREAT_MODEL.md">Read the threat model →</a></p></details>
-<details><summary>Can I deploy this in production?</summary><p>Version 0.7.0b1 is a private evaluation candidate. There is no public package release or external certification. Use synthetic workloads on one trusted host. <a href="https://github.com/laksh150806/AgentGuard/tree/main/reports/m8">Review readiness and limitations →</a></p></details>
+<details><summary>Can I deploy this in production?</summary><p>Version 0.7.0b1 is a private evaluation candidate. There is no public package release or external certification. External enrollment is closed. Use synthetic workloads on one trusted Linux host with loopback monitoring. <a href="https://github.com/laksh150806/AgentGuard/tree/main/reports/m8">Review readiness and limitations →</a></p></details>
 <details><summary>Does the SDK require a model or cloud account?</summary><p>No. Core enforcement runs locally with the Python standard library. Framework integrations are optional.</p></details></section>
 <noscript><p>Enable JavaScript for the interactive replay. All research results are also available in the GitHub repository below.</p></noscript>
 <footer><span>AgentGuard / Recorded evaluation · 0.7.0b1</span><a href="https://github.com/laksh150806/AgentGuard">Source & methodology →</a><span id="source-version"></span></footer>

@@ -3,6 +3,7 @@ from pathlib import Path
 from subprocess import run
 from tempfile import TemporaryDirectory
 import sys
+import os
 import base64
 import csv
 import hashlib
@@ -69,6 +70,6 @@ assert all((root/'_console'/name).is_file() for name in ('index.html','console.c
             else:
                 invoke(str(example))
         print("Verified",artifact.name,flush=True)
-        dest = root/"dist"
-        dest.mkdir(exist_ok=True)
+        dest = root/os.environ.get("AGENTGUARD_DIST_DIR","dist/owner-review")
+        dest.mkdir(exist_ok=True,parents=True)
         (dest/artifact.name).write_bytes(artifact.read_bytes())

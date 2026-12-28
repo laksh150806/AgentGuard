@@ -22,3 +22,7 @@ Events and alerts default to a 30-day window. Cleanup runs during database activ
 - [ ] Before network deployment review transport security, identity, tenant isolation, abuse controls, persistent infrastructure and capacity under representative workloads.
 
 The SDK cannot contain compromised host code or tools invoked outside its dispatcher. Remote administration, active-active writers, automatic retry of uncertain writes, guaranteed delivery and general verification of generated prose are unsupported.
+
+## Release preparation update
+
+[Review matrix](release/MATRIX.md) · [Security review handoff](release/REVIEW.md) · [Rehearsal results](../reports/release/README.md). The owner-review archives remain private under dist/owner-review. The retained 0.7.0b1 identifier belongs to an unpublished build. Verify exact hashes because earlier private builds have different contents. No change in external enrollment or distribution permissions.

@@ -11,10 +11,10 @@ python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install --no-deps .
 python -c 'import agentguard as ag; print(ag.__version__)'
-python examples/workflow.py
+python examples/beta_walkthrough.py
 ```
 
-Expect 0.7.0b1 and a transition from approval_required to verified. A second request proposing a different item ends in denial. The timed [local trial](../reports/m8/onboarding.json) took 2.84 seconds with an existing wheel, including virtual environment creation, installation and the first example. It excludes checkout, build and reading time.
+Expect 0.7.0b1, two redacted receipts and “Local audit events 4”. The [walkthrough](../examples/beta_walkthrough.py) starts a temporary loopback monitor, checks approvals on two requests and uses different role credentials for delivery and audit. The first receipt shows authorized, executed and verified. The mismatched proposal shows denied and skipped. The temporary database and tokens are removed at exit. For a persistent browser session see step 5. The earlier workflow-only [local trial](../reports/m8/onboarding.json) took 2.84 seconds with an existing wheel, including virtual environment creation, installation and the first example. It excludes checkout, build and reading time.
 
 ## 2. Inspect the host boundary
 

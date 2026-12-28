@@ -1,0 +1,25 @@
+{
+  "python": "3.12.14",
+  "checkout": {
+    "seconds": {
+      "venv": 2.9364,
+      "install": 2.653,
+      "walkthrough": 0.2628
+    },
+    "total_seconds": 5.8522,
+    "verified": 1,
+    "denied": 1,
+    "audit_events": 4
+  },
+  "wheel": {
+    "seconds": {
+      "venv": 2.585,
+      "install": 0.3767,
+      "walkthrough": 0.2345
+    },
+    "total_seconds": 3.1962,
+    "verified": 1,
+    "denied": 1,
+    "audit_events": 4
+  }
+}
