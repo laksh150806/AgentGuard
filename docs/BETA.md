@@ -16,7 +16,7 @@ Events and alerts default to a 30-day window. Cleanup runs during database activ
 - [x] Authenticated loopback monitoring, tenant scoping, rotation, backup and non-overwriting restore checks.
 - [x] Separate archived dependencies, reviewed inventories and repeatable local regression commands.
 - [x] Recorded site with explicit limits and a structured feedback template.
-- [ ] Owner license decision, redistribution review and release approval.
+- [ ] Legal authorization to apply the selected license, redistribution review and release approval.
 - [ ] Monitored private reporting channel, incident owner and support expectations.
 - [ ] Independent security review, application-specific reconciliation and disaster recovery exercise before consequential use.
 - [ ] Before network deployment review transport security, identity, tenant isolation, abuse controls, persistent infrastructure and capacity under representative workloads.
@@ -26,3 +26,8 @@ The SDK cannot contain compromised host code or tools invoked outside its dispat
 ## Release preparation update
 
 [Review matrix](release/MATRIX.md) · [Security review handoff](release/REVIEW.md) · [Rehearsal results](../reports/release/README.md). The owner-review archives remain private under dist/owner-review. The retained 0.7.0b1 identifier belongs to an unpublished build. Verify exact hashes because earlier private builds have different contents. No change in external enrollment or distribution permissions.
+
+
+## Storage hardening rehearsal
+
+[Owner-only onboarding](release/ONBOARDING.md) · [Incident response](release/INCIDENT.md). Keep new private rehearsals separate from the previous owner-review artifacts. Current scripts and container expect a provisioned, private database. A missing or replaced file requires operator review. External enrollment remains closed.

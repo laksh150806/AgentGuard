@@ -22,3 +22,20 @@ For original files verify `(cd dist/owner-review && sha256sum -c ../../reports/r
 4. Verify package metadata and hashes from a clean installation after any approved distribution. If a problem is found halt rollout, preserve evidence, follow private triage, consider yanking the affected version and release a separately reviewed corrective version. Never reuse a published version.
 
 No upload workflow, tag, registry reservation or public announcement is included.
+
+### Rehearse without replacing previous evidence
+
+Use new, empty paths per build. The SDK version is unchanged and filenames alone are insufficient to distinguish these private builds. From the repository root, with build installed, run the following in Bash.
+
+```sh
+run=$(mktemp -d)
+export AGENTGUARD_DIST_DIR="$run/archives"
+export AGENTGUARD_EVIDENCE_DIR="$run/verification"
+mkdir "$AGENTGUARD_EVIDENCE_DIR"
+python scripts/check_dist.py
+python scripts/release_manifest.py --record
+(cd "$AGENTGUARD_DIST_DIR" && sha256sum -c "$AGENTGUARD_EVIDENCE_DIR/SHA256SUMS")
+python scripts/onboarding.py
+```
+
+Use no registry or upload steps. Do not reuse old private archives with a changed checkout. Archive comparison requires the exact corresponding source files.

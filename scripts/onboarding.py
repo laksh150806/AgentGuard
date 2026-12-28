@@ -4,6 +4,7 @@ from tempfile import TemporaryDirectory
 from time import perf_counter
 from subprocess import run, PIPE
 import json
+import os
 import sys
 
 root = Path(__file__).resolve().parents[1]
@@ -38,6 +39,6 @@ def trial(source):
 
 
 if __name__ == "__main__":
-    wheel, = (root/"dist/owner-review").glob("*.whl")
+    wheel, = (root/os.environ.get("AGENTGUARD_DIST_DIR","dist/owner-review")).glob("*.whl")
     print(json.dumps(dict(python=sys.version.split()[0], checkout=trial(root),
                           wheel=trial(wheel)),indent=2))

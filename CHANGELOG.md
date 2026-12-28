@@ -16,3 +16,7 @@ Single-host journal, application reconciliation, synthetic domain evaluation and
 ### Owner-review rebuild of 0.7.0b1
 
 The SDK runtime is unchanged from the M8 checkpoint. The source archive includes a disposable monitoring walkthrough, recovery regression tests and updated operator documentation. Use the new manifest to identify this private rebuild. Preserve previous archives separately. For evaluation install in a new environment and follow the existing offline upgrade procedure. Keep the service on loopback, restrict to synthetic data and reconcile unresolved writes before resuming. No public release is authorized.
+
+### Private storage hardening rehearsal
+
+Deployed monitors require an existing owner-only store. Replacements stop active journal and monitor operations until the host verifies the restore and restarts. Credential rotation requires the existing database. Review [upgrade and recovery](docs/DEPLOY.md) before migrating from earlier builds. Keep old archives separate and identify private builds by hash. No new package has been published.

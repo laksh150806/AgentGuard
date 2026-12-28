@@ -72,4 +72,5 @@ assert all((root/'_console'/name).is_file() for name in ('index.html','console.c
         print("Verified",artifact.name,flush=True)
         dest = root/os.environ.get("AGENTGUARD_DIST_DIR","dist/owner-review")
         dest.mkdir(exist_ok=True,parents=True)
-        (dest/artifact.name).write_bytes(artifact.read_bytes())
+        with (dest/artifact.name).open("xb") as output:
+            output.write(artifact.read_bytes())

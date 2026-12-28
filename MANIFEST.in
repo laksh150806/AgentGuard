@@ -15,3 +15,7 @@ include CHANGELOG.md
 include scripts/install.sh
 include scripts/start.sh
 include scripts/health.sh
+include docs/release/INCIDENT.md
+include docs/release/ONBOARDING.md
+include docs/BETA.md
+include docs/THREAT_MODEL.md

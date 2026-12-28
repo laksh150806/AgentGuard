@@ -1,5 +1,13 @@
 # AgentGuard project status
 
+## Current release gate · local evaluation only
+
+[Storage and recovery evidence](reports/storage-review/README.md) · [Incident response](docs/release/INCIDENT.md) · [Private rehearsal](docs/release/ONBOARDING.md) · [Remaining decisions](docs/release/MATRIX.md)
+
+201 tests passed, including 13 additional regressions. The hardened deployment refuses missing or replaced storage. The archived assisted utility replay remains 24/24. The new deterministic summary matched M7. Keep active recovery single-host, with independent downstream reconciliation.
+
+GitHub private reporting is disabled. The connected integration was refused Administration write access. A repository administrator must enable it and verify private delivery, then assign primary and backup responders. License authorization, controlled reviewer access, external assessment and explicit enrollment and publication decisions remain open. No license, release or enrollment change was made. Prior entries below are historical.
+
 ## Controlled developer beta · owner review only
 
 [Acceptance and unresolved decisions](docs/milestones/RELEASE_READINESS.md) · [Verification](reports/release/README.md) · [Release matrix](docs/release/MATRIX.md)

@@ -3,13 +3,14 @@ from pathlib import Path
 import argparse
 import hashlib
 import json
+import os
 import tarfile
 import zipfile
 from email.parser import BytesParser
 
 root = Path(__file__).resolve().parents[1]
-dist = root/"dist/owner-review"
-report = root/"reports/release"
+dist = root/os.environ.get("AGENTGUARD_DIST_DIR","dist/owner-review")
+report = root/os.environ.get("AGENTGUARD_EVIDENCE_DIR","reports/release")
 
 
 def inventory():

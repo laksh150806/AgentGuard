@@ -58,3 +58,24 @@ The browser check requires Playwright and Chromium. For historical replay use th
 3. Inspect lost acknowledgements, storage failure, stale restoration and verification errors. Document which downstream guarantees are required.
 4. Check logs, generated reports and packaged files for sensitive or unlicensed content. Record the exact scope of dependency scans.
 5. Report unresolved findings and retest fixes on their final hashes. Do not infer deployment approval from a passing suite.
+
+## Storage and incident review worksheet
+
+Use [the latest storage rehearsal](../../reports/storage-review/README.md) as a first-party baseline. External review has not occurred. The owner must authorize access, scope and private intake before sharing materials. Reviewers should record deviations independently, including any failure that a test assertion misses.
+
+```sh
+PYTHONPATH=src:tests python -m unittest -v test_monitor test_operations test_durable test_release_drill
+```
+
+| Exercise | Independent observation | Stop condition |
+|---|---|---|
+| Two synthetic tenants use the same call ID | One row per tenant with separate database IDs. Reader queries see only their tenant, even with cursor or call filters | Cross-tenant read or deduplication |
+| Second administrator uses the first tenant's alert or revision | Compare stored acknowledgement and active policy before and after | Foreign change or exposure |
+| Move the synthetic monitor database offline | Both health checks return 503. No file reappears. Rotate and restart fail closed | Empty replacement database, unearned readiness or credential rotation |
+| Restore older pending journal while a worker is alive | Original action cannot attach to the ordinary replacement file. Inspect independent marker count | Any repeated effect |
+| Terminate before and after the handler effect | A missing observation stays uncertain. Resolve only using the application marker | Automatic retry, false receipt or wrong effect count |
+| Run two reconciliations or revoke authority during evidence lookup | Check durable history for the sole authorized terminal record or continued uncertainty | Stale authority or conflicting terminal outcomes |
+
+These scenarios do not demonstrate protection against a malicious host, mount races, all inode reuse, stale data opened by a new process or filesystem corruption. A service operator must fence every worker. An API status code alone cannot establish state integrity.
+
+**Private finding template.** Record kit digest, revision, runtime, test identifier, trusted inputs, expected and observed application state, sanitized decision codes, impact, reproducibility, severity rationale, affected versions, proposed fix and reviewer retest. Keep unresolved findings open. Use the [incident runbook](INCIDENT.md) for containment. Provide only a sanitized summary for owner-approved publication.
