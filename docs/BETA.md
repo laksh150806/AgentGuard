@@ -19,7 +19,8 @@ Events and alerts default to a 30-day window. Cleanup runs during database activ
 - [x] Apache-2.0 applied to original contributions with owner authorization.
 - [ ] Review exact release hashes and redistribution scope before official publication.
 - [x] GitHub private vulnerability reporting enabled and confirmed in settings and via API.
-- [ ] Responder approval, private notification delivery, backup handoff and support expectations.
+- [x] Primary responder and privacy, telemetry, retention, deletion and support policies approved.
+- [ ] Verify notification delivery, obtain backup consent and approval, and test handoff.
 - [ ] Independent security review, application-specific reconciliation and disaster recovery exercise before consequential use.
 - [ ] Before network deployment review transport security, identity, tenant isolation, abuse controls, persistent infrastructure and capacity under representative workloads.
 

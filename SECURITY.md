@@ -1,6 +1,6 @@
 # Reporting a security concern
 
-**[Report a vulnerability privately on GitHub](https://github.com/laksh150806/AgentGuard/security/advisories/new).** Sign in and use the private form, also available through the [Security tab](https://github.com/laksh150806/AgentGuard/security). GitHub private vulnerability reporting is enabled. Responder coverage and notification delivery are still being verified.
+**[Report a vulnerability privately on GitHub](https://github.com/laksh150806/AgentGuard/security/advisories/new).** Sign in and use the private form, also available through the [Security tab](https://github.com/laksh150806/AgentGuard/security). GitHub private vulnerability reporting is enabled. Laksh Nagori is the approved primary responder. Backup coverage and notification delivery remain unverified.
 
 Do not post vulnerability details in public issues or discussions. If the private form is unavailable, open a public issue titled “Private security contact requested” with only the contact request. Wait for a confirmed private channel before sharing details.
 
@@ -18,7 +18,7 @@ Establish a monitored private contact before external enrollment. See [data hand
 
 ## Controlled evaluation procedure
 
-Maintainers should follow the [incident response runbook](docs/release/INCIDENT.md) for the proposed responder assignments, notification checks, triage, containment and closure. No responder schedule or response deadline has been approved. Use the private advisory thread for coordination. Keep technical evidence out of public feedback forms.
+Maintainers should follow the [incident response runbook](docs/release/INCIDENT.md) for the active primary assignment, notification checks, triage, containment and closure. The primary checks the private queue at 10:00 IST on working days. This internal checkpoint carries no response deadline. Use the private advisory thread for coordination. Keep technical evidence out of public feedback forms.
 
 ### Handling a report
 

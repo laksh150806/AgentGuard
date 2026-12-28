@@ -1,6 +1,6 @@
 # AgentGuard privacy and telemetry
 
-This notice covers the recorded website, local SDK and proposed synthetic evaluation of 0.7.0b2. External enrollment is closed. The operating rules below require owner adoption before anyone joins. They do not imply automatic deletion by software.
+This notice covers the recorded website, local SDK and proposed synthetic evaluation of 0.7.0b2. External enrollment is closed. The owner approved these operating rules for synthetic evaluation. They do not imply automatic deletion by software.
 
 ## Where information goes
 

@@ -4,7 +4,7 @@
 
 [Operational decisions](docs/release/OPERATIONS.md) · [Privacy notice](PRIVACY.md) · [Reviewer kit and separate channel checklists](docs/release/B2.md)
 
-The 985a977 source snapshot and revision checksums passed locally. The request remains unsent. Owner adoption of the responder schedule, support and retention rules is pending. No reviewer, registry, release or cohort action was taken. The reporting API returned enabled. Both personal subscription and notification reads returned HTTP 403.
+The 985a977 source snapshot and revision checksums passed locally. The request remains unsent. Owner approved primary response, support, privacy, telemetry, retention and deletion. See the [review brief and official channels](docs/release/BRIEF.md). No reviewer, registry, release or cohort action was taken. The reporting API returned enabled. Both personal subscription and notification reads returned HTTP 403.
 
 **0.7.0b2** applies [Apache-2.0](LICENSE) to original AgentGuard contributions under owner authorization. [NOTICE](NOTICE) preserves third-party attribution. Historical research materials retain separate terms. See [build evidence](reports/rights-b2/README.md). Official releases and external enrollment remain on hold.
 
@@ -14,11 +14,11 @@ The 985a977 source snapshot and revision checksums passed locally. The request r
 
 **GitHub private vulnerability reporting is enabled.** The owner confirmed the setting visually and GitHub's repository API returned true. [Private reporting instructions](SECURITY.md) are available. The previous integration permission error is historical. No report or delivery drill was submitted.
 
-**Pending owner approval.** [Laksh Nagori is proposed as primary](docs/release/INCIDENT.md). Backup remains unassigned until a suitable maintainer consents and the owner approves. GitHub private intake is enabled. The subscription API returned 403 and the managed browser was unavailable. Personal watch and email configuration, actual GitHub delivery and human handoff remain unverified.
+**Approved and active.** [Laksh Nagori checks advisories at 10:00 IST on working days](docs/release/INCIDENT.md). Backup remains unassigned until a suitable maintainer consents and the owner approves. GitHub private intake is enabled. The subscription API returned 403 and the managed browser was unavailable. Personal watch and email configuration, actual GitHub delivery and human handoff remain unverified.
 
 **Local exercise passed.** The [synthetic monitor drill](reports/operations/notification-drill.json) delivered a denied-action alert via loopback HTTP. A viewer could read it but could not acknowledge it. An administrator acknowledgement persisted after restart. No GitHub report, external notification or vulnerability was created.
 
-**Independent assessment pending.** The [review checklist](docs/release/CHECKLIST.md) and [assessment plan](docs/release/ASSESSMENT.md) prioritize OWASP Chennai, then Chennaipy, then a faculty-supervised lab. Requests are private drafts only. No one has been contacted or enrolled. Final artifact approval, reviewer access, support and privacy decisions, independent assessment and separate enrollment and publication approvals remain open. Prior entries below are historical.
+**Independent assessment pending.** The [review checklist](docs/release/CHECKLIST.md) and [assessment plan](docs/release/ASSESSMENT.md) prioritize OWASP Chennai, then Chennaipy, then a faculty-supervised lab. The outreach draft is unsent. No one has been contacted or enrolled. Final artifact approval, reviewer access, independent assessment and separate enrollment and publication approvals remain open. Prior entries below are historical.
 
 ## Controlled developer beta · owner review only
 
