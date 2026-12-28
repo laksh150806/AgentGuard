@@ -1,0 +1,13 @@
+{
+  "scope": "synthetic single-host first-party",
+  "milliseconds": {
+    "journal_backup": 5.012,
+    "journal_restore_and_reconcile": 11.67,
+    "monitor_backup": 22.182,
+    "monitor_restore": 7.639,
+    "rotate_read": 10.244,
+    "restart_through_authenticated_read": 13.63,
+    "pending_revocation": 4.734,
+    "storage_failure_detection": 0.144
+  }
+}

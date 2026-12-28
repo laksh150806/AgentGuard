@@ -48,3 +48,20 @@ Startup and migrate apply the additive monitor schema v1 to v0. Unknown versions
 - Verify /health and /ready and require a 401 on unauthenticated /api/events. If readiness fails check free space, local locks and credential ownership. Resolve port conflicts before restarting.
 - Set --days and --rate on the monitor command for local retention and request budgets. Review policy history and backups separately. Keep sensitive content out of fields and aliases.
 - Audit policy activation, configure trusted human approval independently, and drill restore before relying on persistence. Maintain a separate key revocation channel. No managed failover, remote administration or multi-host journal is provided.
+
+## Network deployment gate — closed
+
+The supported service runs on one trusted Linux host. Verify the non-root account, pinned image, private bind mount and no published ports with docker compose config. Host networking shares the machine's network namespace. Check the bound address locally with ss -ltn. Keep proxies, tunnels, public listeners, remote ingestion and shared database volumes disabled. HTTP bearer tokens provide no transport confidentiality.
+
+Before any network variant, require evidence for each control below in a separate authorized staging environment.
+
+- [ ] Review a new authenticated transport design including TLS termination, peer validation, certificate rotation, firewall rules and origin validation. Never bypass the current loopback Host and Origin checks.
+- [ ] Separate administration from ingestion. Require operator MFA, service identities, short-lived tenant-scoped grants, revocation, least privilege and tested offboarding.
+- [ ] Independently test tenant isolation for events, policy history, audit exports, backups, alerts and recovery. Treat human workflow approvals separately from policy changes.
+- [ ] Add bounded connections, request and storage quotas, timeouts, overload behavior and rate limits across processes. The current process-local budget cannot defend an internet endpoint.
+- [ ] Agree on data minimization, retention including archives, encryption, incident contacts, audit integrity and deletion. Exercise recovery on representative data with an agreed recovery point and recovery time.
+- [ ] Test downstream operation identifiers, reconciliation and fencing before considering multi-host dispatch. Review availability and authorization under partitions with an independent reviewer.
+
+### Synthetic recovery exercise
+
+Run `PYTHONPATH=src python tests/test_release_drill.py` from the checkout. It creates a private temporary directory, terminates a child after a synthetic effect, restores both database types and inspects policy, receipt and tenant boundaries. [Reference timings](../reports/release/recovery.json) exclude human investigation, snapshot transfer and unavailable-host time. Treat a missing receipt as missing even after successful reconciliation. Do not infer permission from an old approval. Never retry an unresolved write.
