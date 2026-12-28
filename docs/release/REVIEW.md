@@ -1,5 +1,7 @@
 # Reviewer handoff
 
+See the [independent assessment plan](ASSESSMENT.md) for reviewer selection, authorization and completion criteria.
+
 **First-party preparation only.** Review access, third-party assessment, redistribution rights and publication are pending. Use an isolated Linux account, synthetic inputs and a temporary local disk. Do not test any deployed service. Record the inspected revision, environment, evidence, observed effects, severity, limitations and recommended disposition. Share security findings privately through [the agreed procedure](../../SECURITY.md).
 
 ## Trust boundaries

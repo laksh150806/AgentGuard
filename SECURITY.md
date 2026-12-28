@@ -1,6 +1,8 @@
 # Reporting a security concern
 
-**Do not post vulnerability details in public issues or discussions.** At the latest check, GitHub private reporting was disabled. If the [Security tab](https://github.com/laksh150806/AgentGuard/security) now offers “Report a vulnerability”, use that private form. If no private channel appears, ask the maintainer for one through a public issue titled “Private security contact requested”. Include only the contact request. Wait for a confirmed private channel before sharing technical details.
+**[Report a vulnerability privately on GitHub](https://github.com/laksh150806/AgentGuard/security/advisories/new).** Sign in and use the private form, also available through the [Security tab](https://github.com/laksh150806/AgentGuard/security). GitHub private vulnerability reporting is enabled. Responder coverage and notification delivery are still being verified.
+
+Do not post vulnerability details in public issues or discussions. If the private form is unavailable, open a public issue titled “Private security contact requested” with only the contact request. Wait for a confirmed private channel before sharing details.
 
 Privately provide the affected revision, observed impact, synthetic reproduction, expected behavior and any suggested remediation. Remove credentials, personal records and private logs. Never test a deployed service without authorization. Coordinate disclosure with the maintainer. No bounty or response-time commitment is offered.
 
@@ -16,9 +18,7 @@ Establish a monitored private contact before external enrollment. See [data hand
 
 ## Controlled evaluation procedure
 
-Maintainers should follow the [incident response runbook](docs/release/INCIDENT.md) for activation, scope checks, containment, restoration and closure. A repository administrator can open Settings → Security and analysis or Advanced Security → Private vulnerability reporting → Enable. Confirm the Security tab offers “Report a vulnerability” from a non-maintainer view, verify private notifications with a consenting test account and record a responsible primary and fallback before invitations. [GitHub instructions](https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/configuring-private-vulnerability-reporting-for-a-repository). No setting was changed here.
-
-Once enabled, use Security → Advisories → Report a vulnerability. If unavailable, request a private contact as described above. A maintainer can use a private draft repository security advisory for coordination. A restricted, owner-approved existing mailbox is an alternative only after access and retention checks. Public issues, discussions and feedback forms are unsuitable. No private address or guaranteed response time has been established.
+Maintainers should follow the [incident response runbook](docs/release/INCIDENT.md) for the proposed responder assignments, notification checks, triage, containment and closure. No responder schedule or response deadline has been approved. Use the private advisory thread for coordination. Keep technical evidence out of public feedback forms.
 
 ### Handling a report
 

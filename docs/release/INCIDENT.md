@@ -1,13 +1,28 @@
 # Private incident and disclosure runbook
 
-Scope is the owner-operated synthetic evaluation. Intake is **not operational** until the owner verifies a private channel, assigns a primary responder and a backup, and confirms notifications. No service deadline or staffed on-call function is implied. Follow [SECURITY.md](../../SECURITY.md) for reporting. Keep incident records out of this public repository.
+**Reporting enabled. Operational coverage awaits owner approval and a delivery test.** The owner verified the setting visually and GitHub's API returned true. No test report was submitted. Follow [SECURITY.md](../../SECURITY.md) to report a concern. Keep private records outside this repository.
 
-## Establish intake
+## Proposed designations for approval
 
-1. A repository administrator opens [security settings](https://github.com/laksh150806/AgentGuard/settings/security_analysis), selects Advanced Security or Code security and enables Private vulnerability reporting. This free public-repository feature does not require buying a security plan. Do not enable paid products.
-2. Check `gh api repos/laksh150806/AgentGuard/private-vulnerability-reporting --jq .enabled` returns true. If the GitHub integration can read settings but cannot change them, use the owner's settings page. Do not send credentials to anyone.
-3. Check the reporting button from a non-maintainer view. In a separately authorized exercise, submit only an agreed harmless identifier privately and confirm the intended maintainers receive it, can reply, and can close it. Never use a public issue to test confidentiality. Record the result privately. Enabling alone does not verify delivery.
-4. If unavailable, pause external intake until the owner approves an alternative restricted channel with access, revocation and deletion controls. A public contact request must contain no details.
+| Role | Proposed assignment | Responsibility |
+|---|---|---|
+| Primary responder | Repository owner, pending acceptance | Check advisories, acknowledge reports, classify severity and coordinate containment |
+| Backup responder | Unassigned. Owner to nominate a consenting eligible maintainer | Check independently, take unattended cases and confirm handoffs |
+| Fix reviewer | Unassigned. Select a qualified person separate from the fix author | Verify fixes and residual risk privately on synthetic fixtures |
+| Disclosure decision | Repository owner | Approve communications, timing and any separate release decision |
+
+Do not grant broad repository privileges solely for notifications. If no suitable backup is available, record that gap and keep enrollment on hold.
+
+**Private approval record.** Record primary and backup handles, consent, verified access, private fallback route, review cadence, time zone, handoff threshold, absence coverage, alternate reviewer, decision date and next review. Keep addresses and private report links out of Git. Assignments require acceptance and owner approval.
+
+## Proposed notification and handoff workflow
+
+1. Recheck with `gh api repos/laksh150806/AgentGuard/private-vulnerability-reporting --jq .enabled`. If false, notify the administrator and verify a private alternative before relying on intake.
+2. Each eligible administrator or security manager enables repository notifications and chooses **Watch → Custom → Security alerts** or **All Activity**. For email, enable **Notifications → Subscriptions → Watching → Email** in personal settings. Subscribing does not grant private advisory access. See [GitHub notification requirements](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository).
+3. Proposed internal checks are 10:00 IST each working day for the primary and 14:00 IST for the backup. Check the private advisory queue even without a notification. Escalate suspected critical or high impact to the owner immediately on discovery. These checkpoints are not a public SLA.
+4. The primary records ownership privately. If unavailable or the case is unclaimed at the backup check, the backup takes ownership and alerts the owner through the agreed private route using only the case identifier. Confirm transfer before relinquishing responsibility. Pause affected evaluation during coverage gaps.
+5. After separate authorization, use a consenting reporter and a harmless drill identifier. Verify both intended recipients receive notifications, can access the private thread and demonstrate backup takeover. Confirm the reporter receives the acknowledgement. Close the drill privately without publishing an advisory.
+6. Record delivery route, UTC timestamps, result per recipient, corrective actions and sign-off privately. Repeat after role or notification changes and before enrollment. Any missed delivery leaves the gate open.
 
 ## During a report
 

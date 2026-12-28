@@ -291,7 +291,8 @@ Start implementation immediately and push verified progress throughout the sessi
 - [x] 10. [Zero-cost adoption sequence](../release/ADOPTION.md) documented.
 - [x] 11. [First-party verification](../../reports/release/README.md) and release status recorded.
 - [ ] Owner confirms source rights, notices and approved license or limited reviewer terms.
-- [ ] Administrator enables and tests private reporting and assigns incident and support responsibility.
+- [x] GitHub private vulnerability reporting enabled and confirmed in settings and via API.
+- [ ] Owner approves responders and support responsibilities and verifies private delivery and handoff.
 - [ ] Authorized third-party review completed and findings resolved or explicitly dispositioned.
 - [ ] Owner approves beta scope, feedback handling, participant access and exact candidate hashes.
 - [ ] Separate GitHub and PyPI publication decisions. No public distribution authorized.

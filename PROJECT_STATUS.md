@@ -6,7 +6,11 @@
 
 201 tests passed, including 13 additional regressions. The hardened deployment refuses missing or replaced storage. The archived assisted utility replay remains 24/24. The new deterministic summary matched M7. Keep active recovery single-host, with independent downstream reconciliation.
 
-GitHub private reporting is disabled. The connected integration was refused Administration write access. A repository administrator must enable it and verify private delivery, then assign primary and backup responders. License authorization, controlled reviewer access, external assessment and explicit enrollment and publication decisions remain open. No license, release or enrollment change was made. Prior entries below are historical.
+**GitHub private vulnerability reporting is enabled.** The owner confirmed the setting visually and GitHub's repository API returned true. [Private reporting instructions](SECURITY.md) are available. The previous integration permission error is historical. No report or delivery drill was submitted.
+
+**Pending owner approval.** Review the [primary and backup designation and notification workflow](docs/release/INCIDENT.md). Confirm responder consent, private access, coverage and fallback contacts, then authorize a harmless end-to-end delivery and handoff drill. No response schedule is in force.
+
+**Independent review pending.** The [zero-cost assessment plan](docs/release/ASSESSMENT.md) proposes qualified volunteers with no implementation involvement. No outreach, appointment, external testing or enrollment has occurred. Legal authorization, redistribution review, reviewer access, support and privacy decisions, external assessment and explicit enrollment and publication approvals remain open. Prior entries below are historical.
 
 ## Controlled developer beta · owner review only
 
