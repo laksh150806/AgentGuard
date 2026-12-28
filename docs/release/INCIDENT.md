@@ -6,8 +6,8 @@
 
 | Role | Proposed assignment | Responsibility |
 |---|---|---|
-| Primary responder | Repository owner, pending acceptance | Check advisories, acknowledge reports, classify severity and coordinate containment |
-| Backup responder | Unassigned. Owner to nominate a consenting eligible maintainer | Check independently, take unattended cases and confirm handoffs |
+| Primary responder | Laksh Nagori, proposed only. Explicit approval pending | Check advisories, acknowledge reports, classify severity and coordinate containment |
+| Backup responder | Unassigned until an eligible maintainer consents and the owner approves | Check independently, take unattended cases and confirm handoffs |
 | Fix reviewer | Unassigned. Select a qualified person separate from the fix author | Verify fixes and residual risk privately on synthetic fixtures |
 | Disclosure decision | Repository owner | Approve communications, timing and any separate release decision |
 
@@ -21,8 +21,21 @@ Do not grant broad repository privileges solely for notifications. If no suitabl
 2. Each eligible administrator or security manager enables repository notifications and chooses **Watch → Custom → Security alerts** or **All Activity**. For email, enable **Notifications → Subscriptions → Watching → Email** in personal settings. Subscribing does not grant private advisory access. See [GitHub notification requirements](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository).
 3. Proposed internal checks are 10:00 IST each working day for the primary and 14:00 IST for the backup. Check the private advisory queue even without a notification. Escalate suspected critical or high impact to the owner immediately on discovery. These checkpoints are not a public SLA.
 4. The primary records ownership privately. If unavailable or the case is unclaimed at the backup check, the backup takes ownership and alerts the owner through the agreed private route using only the case identifier. Confirm transfer before relinquishing responsibility. Pause affected evaluation during coverage gaps.
-5. After separate authorization, use a consenting reporter and a harmless drill identifier. Verify both intended recipients receive notifications, can access the private thread and demonstrate backup takeover. Confirm the reporter receives the acknowledgement. Close the drill privately without publishing an advisory.
-6. Record delivery route, UTC timestamps, result per recipient, corrective actions and sign-off privately. Repeat after role or notification changes and before enrollment. Any missed delivery leaves the gate open.
+5. Verify delivery only with an authorized, legitimate private notification. Do not invent a vulnerability or create a public issue, advisory or mention as a test. On the next genuine report, confirm delivery privately, verify access, acknowledge receipt and record the reply. After a backup consents, verify coverage through a confidential handoff. Preserve the open status if any step is unobserved.
+6. Record the route, UTC timestamps, result per recipient, corrective actions and sign-off privately. Repeat after role or notification changes and before enrollment. Missed delivery leaves the gate open.
+
+### Approval and verification record
+
+The owner may approve the primary role independently of the backup. Record the following privately. No designation follows from repository ownership, a commit or this proposal.
+
+- Primary decision by Laksh Nagori — approve, revise or decline. Record date, availability, daily queue check, approved escalation route and authority to pause evaluation.
+- Backup — leave blank pending consent. Record acceptance and owner approval before granting duties. Until then the primary must flag absence and suspend affected evaluation during gaps. Do not assume someone covers the second checkpoint.
+- Delivery settings — on the [repository](https://github.com/laksh150806/AgentGuard), keep existing subscriptions and verify Security alerts or All Activity. Reopen the menu to check persistence. Verify the chosen route under [personal notification settings](https://github.com/settings/notifications). Email for watched projects can affect other repositories. Keep the selected address private.
+- Delivery observation — record the time a genuine report reached GitHub and any approved email route, who acknowledged it, who confirmed the handoff and what remains unverified. No personal contact data in Git.
+
+### Completed local exercise
+
+Run `python scripts/notification_drill.py` from the checkout. It uses an ephemeral synthetic tenant, automated role credentials and loopback HTTP. The [recorded observation](../../reports/operations/notification-drill.json) covers the application's own alert feed, read-only access, acknowledgement and restart. The observed interval ends at the first immediate API read. It excludes dashboard polling and human response. GitHub private reporting was enabled. The integration could not read the repository subscription (403), and the managed browser was unavailable. Account settings and external delivery are unverified.
 
 ## During a report
 

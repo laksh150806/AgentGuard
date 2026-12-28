@@ -12,6 +12,8 @@
 
 These are potential referral routes. No organization has committed, endorsed the project or promised free work. Select someone who did not author the implementation or its tests. Record conflicts, qualifications and scope limits. Seek a second specialist if one reviewer cannot cover both security and recovery. Keep uncovered areas open. If a qualified volunteer is unavailable, defer the review without spending money.
 
+Approach only after specific owner approval, one route at a time in the order above. For the university route, a potential referral source is the [IIT Madras Centre for Responsible AI](https://cerai.iitm.ac.in/) for independent evaluation methodology. For implementation review seek a faculty-supervised systems or software security laboratory with Python and transactional storage expertise. Confirm competence and willingness before assigning scope. Do not imply institutional endorsement. Use the [assessment checklist](CHECKLIST.md) to track evidence, skipped areas and independent retest.
+
 ## Proposed first assessment
 
 1. **Approve scope.** Privately record the reviewer, conflict declaration, zero-fee agreement, permitted materials, authorized local environment, retention and deletion terms, private reporting route and stop conditions. No production access, credentials or repository administration privileges are needed.

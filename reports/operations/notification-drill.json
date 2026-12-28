@@ -1,0 +1,12 @@
+{
+  "scope": "synthetic loopback HTTP, automated roles",
+  "rule": "unexpected_tool",
+  "execution": "skipped",
+  "dispatch_to_first_read_ms": 29.443,
+  "evidence_linked": true,
+  "viewer_ack_status": 403,
+  "admin_ack_persisted": true,
+  "github_delivery": "untested",
+  "email_delivery": "untested",
+  "human_handoff": "untested"
+}

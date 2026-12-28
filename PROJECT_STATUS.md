@@ -8,9 +8,11 @@
 
 **GitHub private vulnerability reporting is enabled.** The owner confirmed the setting visually and GitHub's repository API returned true. [Private reporting instructions](SECURITY.md) are available. The previous integration permission error is historical. No report or delivery drill was submitted.
 
-**Pending owner approval.** Review the [primary and backup designation and notification workflow](docs/release/INCIDENT.md). Confirm responder consent, private access, coverage and fallback contacts, then authorize a harmless end-to-end delivery and handoff drill. No response schedule is in force.
+**Pending owner approval.** [Laksh Nagori is proposed as primary](docs/release/INCIDENT.md). Backup remains unassigned until a suitable maintainer consents and the owner approves. GitHub private intake is enabled. The subscription API returned 403 and the managed browser was unavailable. Personal watch and email configuration, actual GitHub delivery and human handoff remain unverified.
 
-**Independent review pending.** The [zero-cost assessment plan](docs/release/ASSESSMENT.md) proposes qualified volunteers with no implementation involvement. No outreach, appointment, external testing or enrollment has occurred. Legal authorization, redistribution review, reviewer access, support and privacy decisions, external assessment and explicit enrollment and publication approvals remain open. Prior entries below are historical.
+**Local exercise passed.** The [synthetic monitor drill](reports/operations/notification-drill.json) delivered a denied-action alert via loopback HTTP. A viewer could read it but could not acknowledge it. An administrator acknowledgement persisted after restart. No GitHub report, external notification or vulnerability was created.
+
+**Independent assessment pending.** The [review checklist](docs/release/CHECKLIST.md) and [assessment plan](docs/release/ASSESSMENT.md) prioritize OWASP Chennai, then Chennaipy, then a faculty-supervised lab. Requests are private drafts only. No one has been contacted or enrolled. Legal authorization, redistribution review, reviewer access, support and privacy decisions, independent assessment and separate enrollment and publication approvals remain open. Prior entries below are historical.
 
 ## Controlled developer beta · owner review only
 
