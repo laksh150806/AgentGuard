@@ -130,3 +130,12 @@ class Operations(unittest.TestCase):
         empty.touch(mode=0o600)
         with self.assertRaises(ValueError):
             Store(empty,require_existing=True)
+
+    def test_background_prune_and_health_never_recreate_missing_store(self):
+        database = self.root/"monitor.db"
+        database.rename(self.root/"offline")
+        with self.assertRaises(OSError):
+            self.store.prune()
+        self.assertEqual(self.get("ready"),503)
+        self.assertEqual(self.get("health"),503)
+        self.assertFalse(database.exists())

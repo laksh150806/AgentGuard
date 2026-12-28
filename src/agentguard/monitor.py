@@ -26,7 +26,8 @@ class Store(Management, Alerts):
         if type(retention_days) is not int or not 1 <= retention_days <= 3650:
             raise ValueError("invalid retention")
         self.path = path
-        self._identity = self._private_identity() if require_existing else None
+        self._private = require_existing
+        self._identity = self._file_identity() if require_existing else None
         if not isinstance(alert_config,(dict,type(None))):
             raise ValueError("invalid alert configuration")
         self.ttl = retention_days * 86400
@@ -51,8 +52,16 @@ class Store(Management, Alerts):
                 CREATE INDEX IF NOT EXISTS by_session ON events(tenant,session,id);
             """)
 
-    def _private_identity(self):
+        # Only initial bootstrap can create the file, never a later prune,
+        # API request or readiness check on this Store instance.
+        if self._identity is None:
+            self._identity = self._file_identity()
+
+    def _file_identity(self):
         path = Path(self.path)
+        if not self._private:
+            file = path.stat()
+            return file.st_dev, file.st_ino
         directory, file = path.parent.lstat(), path.lstat()
         if (not stat.S_ISDIR(directory.st_mode) or not stat.S_ISREG(file.st_mode)
                 or file.st_nlink != 1 or any(info.st_uid != os.geteuid() or info.st_mode & 0o077
@@ -65,7 +74,7 @@ class Store(Management, Alerts):
         target = self.path
         existing = self._identity is not None
         if existing:
-            if self._private_identity() != self._identity:
+            if self._file_identity() != self._identity:
                 raise OSError("Database replaced. Stop and verify the restore before restarting.")
             target = Path(self.path).absolute().as_uri() + "?mode=rw"
         with closing(sqlite3.connect(target, timeout=5, uri=existing)) as db:
@@ -158,7 +167,7 @@ class Monitor(ThreadingHTTPServer):
             self.next_prune=time.monotonic()+60
             try:
                 self.store.prune()
-            except sqlite3.Error:
+            except (sqlite3.Error, OSError):
                 self.next_prune=time.monotonic()+5
 
 
