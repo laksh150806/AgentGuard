@@ -1,5 +1,13 @@
 # AgentGuard project status
 
+## Controlled developer beta · owner review only
+
+[Acceptance and unresolved decisions](docs/milestones/RELEASE_READINESS.md) · [Verification](reports/release/README.md) · [Release matrix](docs/release/MATRIX.md)
+
+Private candidate source 20acd84 retains the M8 runtime. 188 tests passed, including four additional recovery exercises. New deterministic evaluation matched the M7 aggregate. Assisted historical utility remained 24/24. The isolated monitored walkthrough took 5.85 s from a local checkout and 3.20 s from a prebuilt wheel. No new inference was needed.
+
+**Hold enrollment and publication.** Next obtain owner confirmation of contributor rights, private intake and support responsibility, then arrange authorized external review before any cohort decision. No license grant or independent certification is implied. Keep operation on a single trusted Linux host with synthetic data. The older sections below are historical.
+
 ## M8 · local candidate verification
 
 **0.7.0b1 is suitable for owner-operated synthetic evaluation on Linux. Public release and external enrollment remain on hold.** [Eight-milestone report](reports/m8/README.md) · [Checklist](docs/milestones/M8.md) · [Self-hosting](docs/DEPLOY.md) · [Beta gates](docs/BETA.md)

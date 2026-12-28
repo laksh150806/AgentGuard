@@ -276,3 +276,23 @@ Complete all independently actionable work. Where owner approval or external ver
 Do not mark unresolved release gates as completed.
 
 Start implementation immediately and push verified progress throughout the session.
+
+## Evidence checklist
+
+- [x] 1. Baseline and open-gate assessment in the [matrix](../release/MATRIX.md).
+- [x] 2. [Rights review and options](../release/RIGHTS.md) and archive manifest prepared.
+- [x] 3. [Disclosure and support workflow](../../SECURITY.md) documented.
+- [x] 4. [Review handoff](../release/REVIEW.md), diagrams and additional first-party checks.
+- [x] 5. Timed [synthetic disaster recovery](../../reports/release/recovery.json).
+- [x] 6. [Local configuration and network exclusions](../DEPLOY.md) reviewed.
+- [x] 7. Private archives verified and [proposed release procedure](../release/PUBLICATION.md) prepared.
+- [x] 8. Measured [monitored onboarding](../../reports/release/onboarding.json).
+- [x] 9. Product copy updated. Seven launch drafts prepared privately, excluded from Git.
+- [x] 10. [Zero-cost adoption sequence](../release/ADOPTION.md) documented.
+- [x] 11. [First-party verification](../../reports/release/README.md) and release status recorded.
+- [ ] Owner confirms source rights, notices and approved license or limited reviewer terms.
+- [ ] Administrator enables and tests private reporting and assigns incident and support responsibility.
+- [ ] Authorized third-party review completed and findings resolved or explicitly dispositioned.
+- [ ] Owner approves beta scope, feedback handling, participant access and exact candidate hashes.
+- [ ] Separate GitHub and PyPI publication decisions. No public distribution authorized.
+- [ ] Network or multi-host service review. Outside current beta scope.
