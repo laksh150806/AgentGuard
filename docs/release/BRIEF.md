@@ -38,11 +38,11 @@ python scripts/security_matrix.py heldout reports/m7/security --verify
 
 For the optional 21 tests use the [isolated replacement research profile](../../reports/m8/dependencies.md) and pinned upstream checkout in [CI](../../.github/workflows/core.yml), then run `PYTHONPATH=src:tests python -m unittest discover -s tests_optional -v`. Keep optional dependencies separate from the SDK. Use a verified Git checkout of the same SHA for commands requiring Git metadata. Record skipped checks and any differing results.
 
-Return a private report covering revision, environment, tested assumptions, evidence, impact, exclusions, suggested fixes and independent retest. Use [private reporting](../../SECURITY.md) for findings. Agree on confidentiality and disposal before access. The owner must authorize outreach and material transfer separately.
+Return a private report covering revision, environment, tested assumptions, evidence, impact, exclusions, suggested fixes and independent retest. Use [private reporting](../../SECURITY.md) for findings. Agree on confidentiality and disposal before access. Any further contact or material transfer requires separate owner approval.
 
 ## Referral channels
 
-These official listings were checked without sending any messages. They establish a published contact route only. Availability, affiliation of respondents, delivery and willingness to work without fees remain unconfirmed. Send the [referral request](B2.md#unsent-request-for-owner-approval) to one approved route at a time. Never post findings to lists or general forms.
+The owner reported outreach to OWASP Chennai on December 30, 2026. These public listings are referral options only. Availability, affiliation of respondents, delivery and willingness to work without fees remain unconfirmed. See the [handoff checklist](B2.md#independent-review-handoff) before taking any further action. Never post findings to lists or general forms.
 
 1. [OWASP Chennai](https://owasp.org/chapters/chennai) — the [chapter directory](https://github.com/OWASP/www-chapter-chennai/blob/master/info.md) lists owasp-chennai@owasp.org. Treat this as a mailing list. For a direct inquiry choose a [listed chapter lead](https://github.com/OWASP/www-chapter-chennai/blob/master/leaders.md) instead.
 2. [Chennaipy list owners](https://mail.python.org/mailman3/lists/chennaipy.python.org/) — chennaipy-owner@python.org for an organizer referral to a Python maintainer familiar with SQLite and concurrency.
